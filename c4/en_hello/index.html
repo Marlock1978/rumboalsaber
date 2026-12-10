@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Hello! Saludar y presentarse · Rumbo al Saber</title><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box} body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#f4f7f2;color:#1d2b1f}
+header{background:#2a8a3e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px}
+header img{height:44px;background:#fff;border-radius:12px;padding:4px 8px}
+header b{font-family:Fredoka,sans-serif;font-size:20px;line-height:1.25} header small{display:block;font-weight:600;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:18px 14px 50px}
+h1{font-family:Fredoka,sans-serif;font-size:32px;line-height:1.25;margin:10px 0 8px} .mat{display:inline-block;background:#1a5a28;color:#fff;border-radius:99px;padding:3px 14px;font-weight:800;font-size:15px}
+.info{background:#fff;border-radius:22px;padding:14px;margin:22px 0;box-shadow:0 4px 0 #0001}
+.info h2{font-family:Fredoka,sans-serif;font-size:24px;line-height:1.3;margin:4px 6px 4px} .info p{margin:0 6px 12px;font-size:17px;line-height:1.5}
+.info img{width:100%;height:auto;display:block;border-radius:14px}
+.rep{margin:10px 6px 2px;font:700 16px Nunito,sans-serif;background:#e8f5ea;color:#1a5a28;border:2px solid #2a8a3e;border-radius:99px;padding:8px 16px;cursor:pointer}
+.grupo h2{font-family:Fredoka,sans-serif;font-size:24px;margin:26px 0 8px;border-bottom:3px solid #2a8a3e;padding-bottom:4px}
+.grupo a,.grupo span{display:block;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:17px;text-decoration:none;color:#1d2b1f;font-weight:700}
+.grupo a:after{content:" ▸";color:#2a8a3e} .grupo span{color:#8a948c;font-weight:600} .grupo span i{font-size:14px}
+footer{text-align:center;color:#5c6b5f;font-size:14px;padding:20px}
+</style></head><body>
+<header><img src="../../img/logo_rumbo.webp" alt="Rumbo al Saber"><b>Cuaderno de repaso · 4.º de Primaria<small>¡Míralo animado!</small></b></header>
+<main><span class="mat">Inglés</span><h1>Hello! Saludar y presentarse</h1><section class="info"><h2>Saludos y despedidas</h2><p>Good morning, Good afternoon, Good night… y cómo saludar y despedirse con un amigo.</p><img src="1.svg" alt="Saludos y despedidas"><button class="rep">↻ Repetir</button></section><section class="info"><h2>Me llamo… ¿Cómo estás?</h2><p>Preséntate, pregunta cómo está alguien y responde con las palabras mágicas.</p><img src="2.svg" alt="Me llamo… ¿Cómo estás?"><button class="rep">↻ Repetir</button></section><section class="info"><h2>Los números</h2><p>Del 1 al 10, y cuidado: thirteen y thirty se parecen, pero no suenan igual.</p><img src="3.svg" alt="Los números"><button class="rep">↻ Repetir</button></section><p><a href="../">← Todos los temas</a></p></main><footer>Rumbo al Saber · rumboalsaber.app</footer>
+<script>document.querySelectorAll('.rep').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('img');const s=i.src.split('?')[0];i.src=s+'?'+Date.now()})</script></body></html>
