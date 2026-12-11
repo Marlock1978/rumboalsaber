@@ -75,7 +75,7 @@ J.nombreSet=function(c){c=c||J.config();const ca=J.idioma()==="ca";if(c.set==="p
  const t=c.tema==="todos"?(ca?"Tots els temes":"Todos los temas"):(a.temas.find(t=>t.id===c.tema)||{n:""}).n;return a.n+" · "+t;};
 // --- piezas de pantalla ---
 J.respuestas=function(cont,q,alTocar){
- cont.innerHTML=q.ops.map((o,i)=>`<button class="resp r${i}" data-i="${i}">${J.FORMA[J.FORMAS[i]]}<span>${o}</span><span class="ok">${J.ICO.ok}</span></button>`).join("");
+ cont.innerHTML=q.ops.map((o,i)=>`<button class="resp r${i}" data-i="${i}"><b class="le">${"ABCD"[i]}</b><span>${o}</span><span class="ok">${J.ICO.ok}</span></button>`).join("");
  if(alTocar) cont.querySelectorAll(".resp").forEach(b=>b.onclick=()=>alTocar(+b.dataset.i,b));
 };
 J.marcaBuena=function(cont,ok){cont.querySelectorAll(".resp").forEach((b,i)=>{b.classList.toggle("buena",i===ok);b.classList.toggle("apaga",i!==ok);});};
@@ -89,7 +89,9 @@ J.reloj=function(el,seg,alAcabar){
   if(q<=0){vivo=false;J.son&&J.son("fin");alAcabar&&alAcabar();return;}requestAnimationFrame(paso);})();
  return {parar(){vivo=false;}};
 };
-J.pinta=function(r){MASCOTA.pintar(r);};
+// «forma+ojos color …»: los ojos elegidos por el equipo van pegados a la forma y aquí se pasan a su sitio (6.º dato)
+J.OJOS=["brillo","grande","punto"];
+J.pinta=function(r){(r||document).querySelectorAll("[data-m]").forEach(e=>{const a=e.dataset.m.split(" ");if(a[0].includes("+")){const [f,o]=a[0].split("+");a[0]=f;while(a.length<5)a.push("");a[5]=o;e.dataset.m=a.join(" ");}});MASCOTA.pintar(r);};
 J.reac=function(el,tipo,o){if(el&&el.dataset&&el.dataset.m)MASCOTA.reaccion(el,tipo,o);};
 // entrada suave de un bloque
 J.entra=function(el,d){if(!el)return;el.animate([{opacity:0,transform:"translateY(24px)"},{opacity:1,transform:"none"}],{duration:650,delay:d||0,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});};
@@ -179,7 +181,7 @@ J.bocadillo=function(el,txt,col,lado){if(!el)return;const b=document.createEleme
 // --- piezas comunes de los juegos por equipos ---
 J.equiposDe=function(c){c=c||J.config();const n=Math.max(2,c.equipos|0),nom=c.nombres||[];
  const EQ=Array.from({length:n},(_,i)=>{const e=J.equipo(i),p=(nom[i]||"").trim(),el=(c.mascs||[])[i];
-  if(el){const ca=J.idioma&&J.idioma()==="ca";let [f,co]=e.masc.split(" ");if(el.k!=null&&J.COLEQ[el.k]){const C=J.COLEQ[el.k];co=C[0];e.col=C[1];e.nombre=ca?C[3]:C[2];}if(el.f&&J.FORMEQ.includes(el.f))f=el.f;e.masc=f+" "+co;}
+  if(el){const ca=J.idioma&&J.idioma()==="ca";let [f,co]=e.masc.split(" ");if(el.k!=null&&J.COLEQ[el.k]){const C=J.COLEQ[el.k];co=C[0];e.col=C[1];e.nombre=ca?C[3]:C[2];}if(el.f&&J.FORMEQ.includes(el.f))f=el.f;e.masc=f+(J.OJOS.includes(el.o)&&el.o!=="brillo"?"+"+el.o:"")+" "+co;}
   if(p){e.nombre=p;e.propio=true;}e.pts=0;return e;});
  // con muchos equipos, las mascotas se hacen más pequeñas para que quepan todas
  const R=document.documentElement;R.classList.toggle("muchos",n>4);

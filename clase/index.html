@@ -108,7 +108,7 @@ body{overflow:auto}
 .pick .fil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.pick .fil:last-child{margin-bottom:0}
 .pick button{border:3px solid transparent;border-radius:16px;background:var(--crema);height:64px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:4px}
 .pick button svg.masc{width:52px!important;height:52px!important}
-.pick button.on{border-color:var(--oscuro)}.pick .pc{height:48px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.15)}.pick .pc:disabled{opacity:.25;cursor:not-allowed}
+.pick button.on{border-color:var(--oscuro)}.pick .fil.ojos{grid-template-columns:repeat(3,1fr)}.pick .pc{height:48px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.15)}.pick .pc:disabled{opacity:.25;cursor:not-allowed}
 .mq .sal{position:relative;z-index:0;margin-bottom:10px}
 .mq input{position:relative;z-index:1;width:100%;margin-top:4px;text-align:center;border:3px solid var(--borde);border-radius:18px;padding:8px 6px;font:900 17px Nunito,Arial;color:#fff;background:var(--ce);outline:none}
 .mq input::placeholder{color:rgba(255,255,255,.85)}
@@ -193,7 +193,7 @@ body{overflow:auto}
  </details>
 
  <section class="equiposC tarj">
-  <div class="cabe"><h2 data-i="losEq">Los equipos</h2><span class="aviso" data-i="eqAviso">Toca una mascota para cambiar su forma y su color, y escribe el nombre del equipo.</span>
+  <div class="cabe"><h2 data-i="losEq">Los equipos</h2><span class="aviso" data-i="eqAviso">Toca una mascota para cambiar su forma, sus ojos y su color, y escribe el nombre del equipo.</span>
    <span class="num"><span data-i="equipos">Equipos</span><button id="eqm" aria-label="Menos equipos">−</button><input id="eq" type="number" inputmode="numeric" min="2" aria-label="Número de equipos"><button id="eqp" aria-label="Más equipos">+</button></span></div>
   <div class="mascs" id="mascs"></div>
  </section>
@@ -243,8 +243,8 @@ const TX={
  ay2e:["Cuando estén todos dentro, el docente pulsa «Empezar».","Quan siguin tots a dins, el docent prem «Començar»."],
  ayPriv:["Cada partida tiene su propio código. La sala se cierra al salir el docente y no se guarda nada.","Cada partida té el seu codi. La sala es tanca quan surt el docent i no es guarda res."],
  ayBt:["Crear sala privada","Crear sala privada"],
- como:["Cómo se juega","Com es juga"],cambiaM:["Cambiar la mascota","Canviar la mascota"],formaM:["Forma","Forma"],colorM:["Color","Color"],nJuegos:["juegos","jocs"],palabrasU:["palabras","paraules"],
- losEq:["Los equipos","Els equips"],eqAviso:["Toca una mascota para cambiar su forma y su color, y escribe el nombre del equipo.","Toca una mascota per canviar-ne la forma i el color, i escriu el nom de l’equip."],nomPh:["Nombre","Nom"],
+ como:["Cómo se juega","Com es juga"],cambiaM:["Cambiar la mascota","Canviar la mascota"],formaM:["Forma","Forma"],colorM:["Color","Color"],ojosM:["Ojos","Ulls"],ojo_brillo:["Ojos brillantes","Ulls brillants"],ojo_grande:["Ojos grandes","Ulls grans"],ojo_punto:["Ojos de puntito","Ulls de puntet"],nJuegos:["juegos","jocs"],palabrasU:["palabras","paraules"],
+ losEq:["Los equipos","Els equips"],eqAviso:["Toca una mascota para cambiar su forma, sus ojos y su color, y escribe el nombre del equipo.","Toca una mascota per canviar-ne la forma, els ulls i el color, i escriu el nom de l’equip."],nomPh:["Nombre","Nom"],
  pie:["No se guarda nada de los alumnos: solo vuestra elección, en este aparato.","No es guarda res dels alumnes: només la vostra tria, en aquest aparell."],
  prim:["de Primaria","de Primària"],pronto:["pronto","aviat"],mias:["Escribir las mías","Escriure les meves"],todos:["Todos los temas","Tots els temes"],
  soloPreg:["Con preguntas propias solo funcionan los juegos de preguntas.","Amb preguntes pròpies només funcionen els jocs de preguntes."],
@@ -282,13 +282,15 @@ function mascotas(){const EQ=J.equiposDe(c),POR=J.equiposDe(Object.assign({},c,{
  cont.querySelectorAll(".sal").forEach(b=>b.onclick=ev=>{ev.stopPropagation();abreElige(+b.dataset.q);});
  cont.querySelectorAll("input").forEach(x=>x.oninput=()=>{c.nombres=c.nombres||[];c.nombres[+x.dataset.n]=x.value.slice(0,14);J.guarda(c);});}
 function abreElige(i){const viejo=document.querySelector(".pick");const mismo=viejo&&+viejo.dataset.q===i;if(viejo)viejo.remove();if(mismo)return;
- const EQ=J.equiposDe(c),e=EQ[i],[fa,ca0]=e.masc.split(" "),usados=EQ.filter((x,k)=>k!==i).map(x=>x.masc.split(" ")[1]);
+ const EQ=J.equiposDe(c),e=EQ[i],[fa0,ca0]=e.masc.split(" "),[fa,oa="brillo"]=fa0.split("+"),usados=EQ.filter((x,k)=>k!==i).map(x=>x.masc.split(" ")[1]);
  const d=document.createElement("div");d.className="pick";d.dataset.q=i;
- d.innerHTML=`<b>${T("formaM")}</b><div class="fil">${J.FORMEQ.map(f=>`<button data-f="${f}" class="${f===fa?"on":""}" aria-label="${f}"><i data-m="${f} ${ca0} feliz 52"></i></button>`).join("")}</div>
+ d.innerHTML=`<b>${T("formaM")}</b><div class="fil">${J.FORMEQ.map(f=>`<button data-f="${f}" class="${f===fa?"on":""}" aria-label="${f}"><i data-m="${f}+${oa} ${ca0} feliz 52"></i></button>`).join("")}</div>
+  <b>${T("ojosM")}</b><div class="fil ojos">${J.OJOS.map(o=>`<button data-o="${o}" class="${o===oa?"on":""}" aria-label="${T("ojo_"+o)}"><i data-m="${fa}+${o} ${ca0} feliz 52"></i></button>`).join("")}</div>
   <b>${T("colorM")}</b><div class="fil">${J.COLEQ.map((C,k)=>`<button class="pc${C[0]===ca0?" on":""}" data-k="${k}" style="background:${C[1]}" aria-label="${ca()?C[3]:C[2]}"${usados.includes(C[0])&&EQ.length<=8?" disabled":""}></button>`).join("")}</div>`;
  const mq=$("mascs").children[i];mq.appendChild(d);J.pinta(d);d.onclick=ev=>ev.stopPropagation();
  const pon=o=>{c.mascs=c.mascs||[];c.mascs[i]=Object.assign({},c.mascs[i],o);J.guarda(c);J.son("salto");mascotas();abreElige(i);};
  d.querySelectorAll("[data-f]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();pon({f:b.dataset.f});});
+ d.querySelectorAll("[data-o]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();pon({o:b.dataset.o});});
  d.querySelectorAll("[data-k]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();pon({k:+b.dataset.k});});}
 document.addEventListener("click",()=>{const p=document.querySelector(".pick");if(p)p.remove();});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){const p=document.querySelector(".pick");if(p)p.remove();}});
