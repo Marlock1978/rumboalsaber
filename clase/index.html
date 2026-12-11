@@ -59,8 +59,12 @@ body{overflow:auto}
 .propias textarea{width:100%;height:150px;border:3px solid var(--borde);border-radius:20px;padding:16px 20px;font:700 20px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical}
 /* juegos */
 .grupo{margin-top:clamp(16px,1.8vw,28px);padding:0;overflow:visible}
-.grupo summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px);border-radius:inherit;transition:background .2s}
-.grupo summary:hover{background:#fffaf3}.grupo summary::-webkit-details-marker{display:none}
+.grupo summary{border-radius:25px;list-style:none;cursor:pointer;display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px);border-radius:inherit;transition:background .2s}
+.grupo summary:hover{background:#fde4cf}.grupo summary:hover h2{color:#b24718}.grupo summary:hover .cuantos{background:#fff}
+.grupo summary:focus-visible{outline:4px solid var(--naranja);outline-offset:-4px}
+.grupo .gico{flex:none;width:clamp(76px,6.4vw,112px);height:auto;margin:-10px 0;filter:drop-shadow(0 5px 6px rgba(80,40,10,.15));transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.grupo summary:hover .gico{transform:translateY(-4px) rotate(-4deg) scale(1.06)}
+.grupo[open] summary{background:#fff3e8;border-radius:25px 25px 0 0}.grupo summary::-webkit-details-marker{display:none}
 .grupo summary .txt{flex:1;min-width:0}.grupo summary h2{font-size:clamp(26px,2.2vw,40px)}.grupo summary .txt span{display:block;font-size:clamp(16px,1.1vw,19px);color:var(--suave);font-weight:800;margin-top:2px}
 .grupo .minis{display:flex;flex:none}.grupo .minis img{width:clamp(44px,3.4vw,62px);height:auto;margin-left:-10px;filter:drop-shadow(0 3px 4px rgba(80,40,10,.15));transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .grupo summary:hover .minis img{transform:translateY(-4px)}.grupo summary:hover .minis img:nth-child(2n){transform:translateY(-2px) rotate(4deg)}
@@ -71,7 +75,7 @@ body{overflow:auto}
 .grupo[open] .jg{animation:sube .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*45ms)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 .grupo .jg{border:3px solid var(--borde);box-shadow:none}
-@media (max-width:760px){.grupo .minis,.grupo .cuantos{display:none}.grupo summary h2{font-size:24px}.grupo summary .txt span{font-size:15px}.grupo .juegos{padding:0 12px 14px}}
+@media (max-width:760px){.grupo .gico{width:60px}.grupo .minis,.grupo .cuantos{display:none}.grupo summary h2{font-size:24px}.grupo summary .txt span{font-size:15px}.grupo .juegos{padding:0 12px 14px}}
 .grupoj{margin-top:clamp(22px,2.4vw,40px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .grupoj h2{font-size:clamp(28px,2.4vw,44px)}
 .grupoj span{font-size:20px;color:var(--suave);font-weight:800}
@@ -96,6 +100,9 @@ body{overflow:auto}
 .equiposC .cabe{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .equiposC h2{font-size:clamp(26px,2.2vw,40px)}
 .equiposC .cabe .aviso{flex:1;min-width:220px}
+.ruletaB{display:flex;align-items:center;gap:12px;width:max-content;margin:14px auto 0;padding:8px 22px 8px 10px;border-radius:40px;background:var(--crema);border:3px solid var(--borde);text-decoration:none;color:var(--tinta);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s,border-color .2s}
+.ruletaB:hover{background:#fde4cf;border-color:var(--naranja);transform:translateY(-2px)}.ruletaB:hover img{transform:rotate(90deg)}
+.ruletaB img{width:58px;height:58px;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ruletaB span{display:flex;flex-direction:column;line-height:1.1}.ruletaB b{font-family:Fraunces,Georgia,serif;font-size:24px}.ruletaB small{font-size:15px;font-weight:800;color:var(--suave)}
 .mascs{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,26px);margin-top:12px;justify-content:center}
 .mq{display:flex;flex-direction:column;align-items:center;width:clamp(120px,9vw,160px)}
 .mq .sal{width:clamp(96px,7vw,130px);height:clamp(96px,7vw,130px)}
@@ -196,6 +203,7 @@ body{overflow:auto}
   <div class="cabe"><h2 data-i="losEq">Los equipos</h2><span class="aviso" data-i="eqAviso">Toca una mascota para cambiar su forma, sus ojos y su color, y escribe el nombre del equipo.</span>
    <span class="num"><span data-i="equipos">Equipos</span><button id="eqm" aria-label="Menos equipos">−</button><input id="eq" type="number" inputmode="numeric" min="2" aria-label="Número de equipos"><button id="eqp" aria-label="Más equipos">+</button></span></div>
   <div class="mascs" id="mascs"></div>
+  <a class="ruletaB" href="ruleta.html?modo=equipos"><img src="img/juegos/ruleta.webp" alt=""><span><b data-i="ruleta">Ruleta</b><small data-i="ruletaS">¿A quién le toca?</small></span></a>
  </section>
 
  <section class="sel tarj">
@@ -210,9 +218,9 @@ body{overflow:auto}
   <span class="aviso" id="resumen" hidden></span>
  </section>
 
- <details class="grupo tarj" id="dPiz"><summary><div class="txt"><h2 data-i="g1">En la pizarra, por equipos</h2><span data-i="g1s">Sin aparatos para los alumnos</span></div><div class="minis" id="mPiz"></div><span class="cuantos" id="nPiz"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+ <details class="grupo tarj" id="dPiz"><summary><img class="gico" src="img/juegos/grupo-pizarra.webp" alt=""><div class="txt"><h2 data-i="g1">En la pizarra, por equipos</h2><span data-i="g1s">Sin aparatos para los alumnos</span></div><span class="cuantos" id="nPiz"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
  <div class="juegos" id="jPiz"></div></details>
- <details class="grupo tarj" id="dTab"><summary><div class="txt"><h2 data-i="g2">Con Chromebook o tableta, y herramientas</h2><span data-i="g2s">Cada alumno en su tableta, o para repartir turnos</span></div><div class="minis" id="mTab"></div><span class="cuantos" id="nTab"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+ <details class="grupo tarj" id="dTab"><summary><img class="gico" src="img/juegos/grupo-chromebook.webp" alt=""><div class="txt"><h2 data-i="g2">Con Chromebook o tableta</h2><span data-i="g2s">Cada alumno contesta desde su aparato</span></div><span class="cuantos" id="nTab"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
  <div class="juegos" id="jTab"></div></details>
  <p class="pie" data-i="pie">No se guarda nada de los alumnos: solo vuestra elección, en este aparato.</p>
 </div>
@@ -229,7 +237,7 @@ const TX={
  lema:["Elegid curso, asignatura y tema, y convertid la lección en un juego para toda la clase.","Trieu curs, assignatura i tema, i convertiu la lliçó en un joc per a tota la classe."],
  curso:["Curso","Curs"],asig:["Asignatura","Assignatura"],tema:["Tema","Tema"],equipos:["Equipos","Equips"],alumnos:["Alumnos","Alumnes"],
  g1:["En la pizarra, por equipos","A la pissarra, per equips"],g1s:["Sin aparatos para los alumnos","Sense aparells per als alumnes"],
- g2:["Con Chromebook o tableta, y herramientas","Amb Chromebook o tauleta, i eines"],g2s:["Cada alumno en su Chromebook o tableta, o para repartir turnos","Cada alumne al seu Chromebook o tauleta, o per repartir torns"],
+ g2:["Con Chromebook o tableta","Amb Chromebook o tauleta"],g2s:["Cada alumno contesta desde su aparato","Cada alumne respon des del seu aparell"],ruleta:["Ruleta","Ruleta"],ruletaS:["¿A quién le toca?","A qui li toca?"],
  ayT:["Cómo se conecta cada jugador","Com es connecta cada jugador"],ay1T:["En la pizarra, por equipos","A la pissarra, per equips"],
  ay1a:["No hace falta ningún aparato: se juega en la pizarra digital.","No cal cap aparell: es juga a la pissarra digital."],
  ay1b:["Elegid cuántos equipos hay y poned nombre a cada mascota.","Trieu quants equips hi ha i poseu nom a cada mascota."],
@@ -243,7 +251,7 @@ const TX={
  ay2e:["Cuando estén todos dentro, el docente pulsa «Empezar».","Quan siguin tots a dins, el docent prem «Començar»."],
  ayPriv:["Cada partida tiene su propio código. La sala se cierra al salir el docente y no se guarda nada.","Cada partida té el seu codi. La sala es tanca quan surt el docent i no es guarda res."],
  ayBt:["Crear sala privada","Crear sala privada"],
- como:["Cómo se juega","Com es juga"],cambiaM:["Cambiar la mascota","Canviar la mascota"],formaM:["Forma","Forma"],colorM:["Color","Color"],ojosM:["Ojos","Ulls"],ojo_brillo:["Ojos brillantes","Ulls brillants"],ojo_grande:["Ojos grandes","Ulls grans"],ojo_punto:["Ojos de puntito","Ulls de puntet"],nJuegos:["juegos","jocs"],palabrasU:["palabras","paraules"],
+ como:["Cómo se juega","Com es juga"],cambiaM:["Cambiar la mascota","Canviar la mascota"],formaM:["Forma","Forma"],colorM:["Color","Color"],ojosM:["Ojos","Ulls"],ojo_brillo:["Ojos brillantes","Ulls brillants"],ojo_grande:["Ojos grandes","Ulls grans"],ojo_punto:["Ojos de puntito","Ulls de puntet"],nJuegos:["juegos","jocs"],nJuego:["juego","joc"],palabrasU:["palabras","paraules"],
  losEq:["Los equipos","Els equips"],eqAviso:["Toca una mascota para cambiar su forma, sus ojos y su color, y escribe el nombre del equipo.","Toca una mascota per canviar-ne la forma, els ulls i el color, i escriu el nom de l’equip."],nomPh:["Nombre","Nom"],
  pie:["No se guarda nada de los alumnos: solo vuestra elección, en este aparato.","No es guarda res dels alumnes: només la vostra tria, en aquest aparell."],
  prim:["de Primaria","de Primària"],pronto:["pronto","aviat"],mias:["Escribir las mías","Escriure les meves"],todos:["Todos los temas","Tots els temes"],
@@ -267,7 +275,6 @@ const JUEGOS=[
  {g:"jPiz",id:"apuesta",n:["Apuesta segura","Aposta segura"],d:["Cada equipo apunta su respuesta y apuesta puntos según lo seguro que esté. Si acierta los gana; si falla, los pierde.","Cada equip apunta la resposta i aposta punts segons com n'estigui de segur. Si encerta, els guanya; si falla, els perd."],tipo:"test",min:3,m:["bola naranja acierto","malvavisco verde pensando"],et:[["Apuestas","Apostes"],["Papel","Paper"]],b:["Jugar","Jugar"]},
  {g:"jPiz",id:"reloj",n:["El reloj","El rellotge"],d:["Sale una hora en palabras o en digital y el equipo mueve las agujas del reloj grande hasta ponerla.","Surt una hora en paraules o en digital i l'equip mou les agulles del rellotge gran fins a posar-la."],tipo:"reloj",min:0,m:["estrella rojo feliz","brote naranja oh"],et:[["La hora","L'hora"],["Agujas","Agulles"]],b:["Jugar","Jugar"]},
  {g:"jTab",id:"tabletas",n:["Reto con Chromebook","Repte amb Chromebook"],d:["Cada alumno entra en la sala con su Chromebook o tableta y contesta él solo. Puntos por acertar y por rapidez, y podio al final.","Cada alumne entra a la sala amb el seu Chromebook o tauleta i respon ell sol. Punts per encertar i per rapidesa, i podi al final."],tipo:"test",min:4,m:["nube turquesa feliz vinilo punto","gema morado pensando"],et:[["1 por alumno","1 per alumne"]],net:1,b:["Crear sala privada","Crear sala privada"]},
- {g:"jTab",id:"ruleta",n:["Ruleta de la clase","Ruleta de la classe"],d:["Gira la ruleta para elegir al azar quién contesta, por número de lista. No repite hasta que han salido todos.","Gira la ruleta per triar a l'atzar qui respon, per número de llista. No repeteix fins que han sortit tots."],tipo:"test",min:0,m:["gelatina naranja oh","brote verde feliz vinilo grande"],et:[["Número de lista","Número de llista"],["Sin nombres","Sense noms"]],b:["Girar","Girar"]},
 ];
 const $=id=>document.getElementById(id);
 function cuantos(j){if(j.tipo==="palabras")return J.palabras(c).length;if(j.tipo==="reloj")return 0;if(j.tipo==="pizarritas")return J.cuenta(c,"num")+J.cuenta(c,"escribe")+J.cuenta(c,"vf");return J.cuenta(c,j.tipo);}
@@ -303,7 +310,7 @@ function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];
   return `<div class="jg tarj${ok?"":" no"}" style="--n:${JUEGOS.filter(x=>x.g===g).indexOf(j)}"><div class="ico-j"><img src="img/juegos/${j.id}.webp" alt="" loading="lazy"></div><h3>${I(j.n)}</h3><div class="como">${T("como")}</div><p>${I(j.d)}</p>
    <div class="et">${cuenta}${j.et.map(e=>`<span>${I(e)}</span>`).join("")}${j.net?`<span class="net">${T(window.SERVIDOR_SALAS?"internet":"local")}</span>`:""}</div>
    ${ok?`<a href="${j.id}.html"><button class="bt">${I(j.b)}</button></a>`:`<button class="bt" disabled>${I(j.b)}</button>`}</div>`;}).join("");}
- for(const [g,m,nn] of [["jPiz","mPiz","nPiz"],["jTab","mTab","nTab"]]){const l=JUEGOS.filter(j=>j.g===g);$(m).innerHTML=l.slice(0,6).map(j=>`<img src="img/juegos/${j.id}.webp" alt="">`).join("");$(nn).textContent=l.length+" "+T("nJuegos");}
+ for(const [g,m,nn] of [["jPiz","mPiz","nPiz"],["jTab","mTab","nTab"]]){const l=JUEGOS.filter(j=>j.g===g);$(nn).textContent=l.length+" "+(l.length===1?T("nJuego"):T("nJuegos"));}
  J.pinta();}
 for(const d of ["dPiz","dTab"]){if(localStorage.getItem("juegos:"+d)==="1")$(d).open=true;$(d).addEventListener("toggle",()=>{localStorage.setItem("juegos:"+d,$(d).open?"1":"0");if($(d).open)J.son("clic");});}
 function pinta(){

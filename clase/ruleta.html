@@ -5,28 +5,39 @@
 <link rel="stylesheet" href="juegos.css">
 <style>
 .juego{flex:1;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,80px);align-items:center;min-height:0}
-.rueda{position:relative;width:min(72vh,46vw);height:min(72vh,46vw)}
+.rueda{position:relative;width:min(70vh,46vw);height:min(70vh,46vw)}
 .rueda svg.disco{width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
 .rueda .flecha{position:absolute;left:50%;top:-14px;width:54px;height:60px;margin-left:-27px;z-index:2}
-.rueda .centro{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 8px var(--crema2);display:flex;align-items:center;justify-content:center}
-.rueda .centro i{width:88%;height:88%}
-.lado{display:flex;flex-direction:column;gap:22px}
+.rueda .centro{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 8px var(--crema2);display:flex;align-items:center;justify-content:center}
+.rueda .centro i{width:88%;height:88%}.rueda .centro svg.masc{width:100%;height:100%}
+.lado{display:flex;flex-direction:column;gap:18px;min-width:0}
+.modos{display:flex;gap:8px;flex-wrap:wrap}
+.modos button{padding:10px 18px;border-radius:24px;background:#fff;border:3px solid var(--borde);font-size:clamp(16px,1.2vw,20px);font-weight:900;color:var(--suave)}
+.modos button.on{background:var(--oscuro);border-color:var(--oscuro);color:#fff}
 .lado .k{font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900}
-.sale{font-family:Fraunces,Georgia,serif;font-size:clamp(70px,8vw,160px);line-height:1;min-height:1em}
-.preg{font-size:clamp(24px,2.2vw,40px);font-family:Fraunces,Georgia,serif;font-weight:900;min-height:2.3em}
-.bts{display:flex;gap:16px;flex-wrap:wrap}
-.han{display:flex;flex-wrap:wrap;gap:8px;max-height:24vh;overflow:auto}
-.han span{padding:6px 14px;border-radius:18px;background:#fff;border:2px solid var(--borde);font-size:18px;font-weight:900;color:var(--suave)}
-@media (max-width:900px){.juego{grid-template-columns:1fr;justify-items:center}.rueda{width:80vw;height:80vw}}
+.sale{font-family:Fraunces,Georgia,serif;font-size:min(clamp(70px,8vw,150px),14vh);line-height:1;min-height:1em;overflow-wrap:anywhere}
+.sale.txt{font-size:min(clamp(40px,5vw,96px),10vh)}
+.preg{font-size:clamp(22px,2vw,36px);font-family:Fraunces,Georgia,serif;font-weight:900;min-height:1.2em}
+.bts{display:flex;gap:14px;flex-wrap:wrap}
+.han{display:flex;flex-wrap:wrap;gap:8px;max-height:18vh;overflow:auto}
+.han span{padding:6px 14px;border-radius:18px;background:#fff;border:2px solid var(--borde);font-size:17px;font-weight:900;color:var(--suave)}
+.propias{display:none;flex-direction:column;gap:8px}
+.propias.on{display:flex}
+.propias textarea{width:100%;min-height:clamp(110px,18vh,190px);border:3px solid var(--borde);border-radius:18px;padding:12px 14px;font:800 18px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical;outline:none}
+.propias textarea:focus{border-color:var(--naranja)}
+@media (max-width:900px){.juego{grid-template-columns:1fr;justify-items:center}.rueda{width:min(80vw,52vh);height:min(80vw,52vh)}.lado{width:100%}}
 </style></head><body>
 <div class="app">
- <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k">Ruleta de la clase</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="tVol">Juegos</span></button></a><span class="k" id="tTit">Ruleta de la clase</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego">
   <div class="rueda" id="rueda"><svg class="flecha" viewBox="0 0 54 60"><path d="M27,58 L4,8 Q27,-4 50,8Z" fill="#2b2118" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
    <svg class="disco" id="disco" viewBox="-100 -100 200 200"></svg><div class="centro"><i id="mc" data-m="nube blanco feliz 150 vinilo punto"></i></div></div>
-  <div class="lado"><span class="k">LE TOCA A</span><div class="sale" id="sale">—</div><div class="preg" id="preg"></div>
-   <div class="bts"><button class="bt" id="gira">Girar la ruleta</button><button class="bt sec" id="pq">Darle una pregunta</button><button class="bt sec" id="rein">Empezar de nuevo</button></div>
-   <div class="aviso">Ya han salido (no se repiten hasta que salgan todos):</div><div class="han" id="han"></div></div>
+  <div class="lado">
+   <div class="modos" id="modos"></div>
+   <span class="k" id="tToca">LE TOCA A</span><div class="sale" id="sale">—</div><div class="preg" id="preg"></div>
+   <div class="bts"><button class="bt" id="gira"></button><button class="bt sec" id="pq"></button><button class="bt sec" id="rein"></button></div>
+   <div class="propias" id="propias"><span class="aviso" id="tProp"></span><textarea id="txt"></textarea></div>
+   <div class="aviso" id="tHan"></div><div class="han" id="han"></div></div>
  </div>
 </div>
 <script src="mascotas.js"></script>
@@ -34,32 +45,81 @@
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script>
-const c=J.config(), N=c.alumnos, COLS=["#e0533d","#2f7bd8","#2a9d62","#e2a20f","#cc5de8","#f59a3a"];
-let salidos=[], ang=0, girando=false, PR=J.barajar(J.preguntas(c)), np=0;
-const disco=document.getElementById("disco"), mc=document.getElementById("mc");
-function pintaDisco(){let s="";const a=2*Math.PI/N;
- for(let k=0;k<N;k++){const a0=k*a-Math.PI/2-a/2,a1=a0+a,x0=96*Math.cos(a0),y0=96*Math.sin(a0),x1=96*Math.cos(a1),y1=96*Math.sin(a1),am=(a0+a1)/2;
-  const fuera=salidos.includes(k+1);
-  s+=`<path d="M0,0 L${x0.toFixed(2)},${y0.toFixed(2)} A96,96 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)}Z" fill="${fuera?"#e9e1d3":COLS[k%COLS.length]}" stroke="#fff" stroke-width="1.2"/>`;
-  s+=`<text x="${(78*Math.cos(am)).toFixed(2)}" y="${(78*Math.sin(am)).toFixed(2)}" transform="rotate(${(am*180/Math.PI+90).toFixed(1)} ${(78*Math.cos(am)).toFixed(2)} ${(78*Math.sin(am)).toFixed(2)})" text-anchor="middle" dominant-baseline="central" font-family="Nunito,Arial" font-weight="900" font-size="${N>24?8:10}" fill="${fuera?"#b9ab95":"#fff"}">${k+1}</text>`;}
+// Ruleta para decidir cosas rápidas: un alumno por número de lista, un equipo, o opciones que escribe el docente
+const c=J.config(), ca=J.idioma()==="ca", L=(e,k)=>ca?k:e, $=id=>document.getElementById(id);
+const COLS=["#e0533d","#2f7bd8","#2a9d62","#e2a20f","#8a55d6","#e8792a","#1a9fa1","#d9568f"];
+const MODOS={alumnos:L("Alumnos","Alumnes"),equipos:L("Equipos","Equips"),propias:L("Mis opciones","Les meves opcions")};
+let modo=new URLSearchParams(location.search).get("modo")||localStorage.getItem("juegos:ruletaModo")||"alumnos";if(!MODOS[modo])modo="alumnos";
+let salidos=[], ang=0, girando=false, PR=J.barajar(J.preguntas(c)), np=0, IT=[];
+const disco=$("disco"), mc=$("mc");
+const EJEMPLO=L("Elige el juego\nPrimero en salir al recreo\nReparte el material\nElige la canción","Tria el joc\nPrimer a sortir al pati\nReparteix el material\nTria la cançó");
+function items(){
+ if(modo==="equipos")return J.equiposDe(c).map(e=>({t:e.nombre,col:e.col,masc:e.masc}));
+ if(modo==="propias"){const l=(localStorage.getItem("juegos:ruletaPropia")??EJEMPLO).split("\n").map(x=>x.trim()).filter(Boolean).slice(0,30);
+  return (l.length>=2?l:[L("Opción 1","Opció 1"),L("Opción 2","Opció 2")]).map((t,k)=>({t,col:COLS[k%COLS.length]}));}
+ return [...Array(c.alumnos)].map((_,k)=>({t:String(k+1),col:COLS[k%6],num:k+1}));}
+const corta=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+// Texto de cada casilla: en horizontal cuando la casilla queda arriba (bajo la flecha), centrado en su hueco,
+// con letra gruesa de título y en 1, 2 o 3 líneas, del tamaño más grande que quepa.
+function lineas(t,L){const w=t.split(/\s+/).filter(Boolean);if(L===1||w.length<2)return[w.join(" ")];
+ const obj=t.length/L,out=[];let cur="";
+ for(const x of w){if(cur&&(cur+" "+x).length>obj&&out.length<L-1){out.push(cur);cur=x;}else cur=cur?cur+" "+x:x;}
+ out.push(cur);return out;}
+// Medida del texto de una casilla: se centra en el «centro de gravedad» de su trozo de color (entre el círculo blanco y el borde)
+const RH=35,RB=95,K=.62,LH=1.08;
+function medir(t,a,fsFijo){
+ const R=RB,r=RH,rc0=(2/3)*(R**3-r**3)/(R**2-r**2)*(a>=2*Math.PI-1e-6?0:Math.sin(a/2)/(a/2));
+ const ancho=(rr)=>a>=Math.PI?2*rr*.9:2*rr*Math.sin(a/2)*.84;
+ const coloca=(ls,fs)=>{const h=ls.length*fs*LH;if(h>RB-RH-4)return null;
+  const rc=Math.min(Math.max(rc0,RH+2+h/2),RB-2-h/2),m=Math.max(...ls.map(x=>x.length));
+  return K*fs*m<=ancho(rc-h/2)?{fs,ls,rc}:null;};
+ if(fsFijo)return coloca([t],fsFijo)||{fs:fsFijo,ls:[t],rc:Math.max(rc0,RH+2+fsFijo/2)};
+ const res=[];
+ for(let L=1;L<=3;L++){const ls=lineas(t,L);if(ls.length<L&&L>1)continue;
+  for(let fs=22;fs>=4;fs-=.5){const c=coloca(ls,fs);if(c){res.push(c);break;}}}
+ if(!res.length)return{fs:4,ls:[corta(t,Math.max(3,Math.floor(ancho(rc0-2)/(K*4))))],rc:rc0};
+ const mx=Math.max(...res.map(r=>r.fs));return res.find(r=>r.fs>=mx*.75);}
+function etiqueta(M,am,fuera){const {fs,ls,rc}=M,x=rc*Math.cos(am),y=rc*Math.sin(am),esc=v=>v.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ return `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${(am*180/Math.PI+90).toFixed(1)})" font-family="${/^\d+$/.test(ls[0])?"Nunito,Arial":"Fraunces,Georgia,serif"}" font-weight="900" font-size="${fs.toFixed(1)}" fill="${fuera?"#b9ab95":"#fff"}" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;font-variant-numeric:lining-nums" stroke="${fuera?"none":"rgba(0,0,0,.12)"}" stroke-width="${(fs*.08).toFixed(2)}">`+
+  ls.map((l,i)=>`<text x="0" y="${((i-(ls.length-1)/2)*fs*LH).toFixed(2)}">${esc(l)}</text>`).join("")+`</g>`;}
+function pintaDisco(){const N=IT.length,a=2*Math.PI/N;let s="";
+ // los números, todos del mismo tamaño: el del que menos cabe
+ let MED=IT.map(it=>medir(it.t,a));
+ if(modo==="alumnos"){const f=Math.min(...MED.map(m=>m.fs));MED=IT.map(it=>medir(it.t,a,f));}
+ for(let k=0;k<N;k++){const a0=k*a-Math.PI/2-a/2,a1=a0+a,am=(a0+a1)/2,fuera=salidos.includes(k);
+  const P=(r,t)=>`${(r*Math.cos(t)).toFixed(2)},${(r*Math.sin(t)).toFixed(2)}`;
+  s+=`<path d="M0,0 L${P(96,a0)} A96,96 0 ${a>Math.PI?1:0} 1 ${P(96,a1)}Z" fill="${fuera?"#e9e1d3":IT[k].col}" stroke="#fff" stroke-width="1.2"/>`;
+  s+=etiqueta(MED[k],am,fuera);}
  disco.innerHTML=`<circle r="99" fill="#fff"/>`+s;disco.style.transform=`rotate(${ang}deg)`;
- document.getElementById("han").innerHTML=salidos.map(x=>`<span>Nº ${x}</span>`).join("");
- document.getElementById("cont").textContent=`${N-salidos.length} por salir`;}
-function gira(){if(girando)return;
+ $("han").innerHTML=salidos.map(k=>`<span>${modo==="alumnos"?"Nº ":""}${IT[k].t.replace(/</g,"&lt;")}</span>`).join("");
+ $("cont").textContent=`${N-salidos.length} ${L("por salir","per sortir")}`;}
+function ponModo(m){if(girando)return;modo=m;localStorage.setItem("juegos:ruletaModo",m);IT=items();salidos=[];
+ $("modos").innerHTML=Object.entries(MODOS).map(([k,t])=>`<button data-k="${k}" class="${k===modo?"on":""}">${t}</button>`).join("");
+ $("modos").querySelectorAll("button").forEach(b=>b.onclick=()=>{J.son("clic");ponModo(b.dataset.k);});
+ $("propias").classList.toggle("on",m==="propias");$("pq").style.display=m==="propias"?"none":"";
+ $("sale").textContent="—";$("sale").classList.toggle("txt",m!=="alumnos");$("preg").textContent="";
+ mc.dataset.m="nube blanco feliz 150 vinilo punto";J.pinta(mc.parentNode);pintaDisco();}
+function gira(){if(girando)return;const N=IT.length;
  if(salidos.length>=N)salidos=[];
- const libres=[...Array(N)].map((_,k)=>k+1).filter(x=>!salidos.includes(x)), elegido=libres[Math.floor(Math.random()*libres.length)];
- girando=true;document.getElementById("sale").textContent="…";document.getElementById("preg").textContent="";
- const paso=360/N, destino=-(elegido-1)*paso, vueltas=5+Math.floor(Math.random()*2);
- let fin=destino; while(fin<ang+vueltas*360)fin+=360;
+ const libres=[...Array(N).keys()].filter(k=>!salidos.includes(k)), el=libres[Math.floor(Math.random()*libres.length)];
+ girando=true;$("sale").textContent="…";$("preg").textContent="";
+ const paso=360/N, destino=-el*paso, vueltas=5+Math.floor(Math.random()*2);
+ let fin=destino;while(fin<ang+vueltas*360)fin+=360;
  MASCOTA.reaccion(mc,"espera",{cara:"nervioso"});
  const an=disco.animate([{transform:`rotate(${ang}deg)`},{transform:`rotate(${fin}deg)`}],{duration:4200,easing:"cubic-bezier(.12,.75,.15,1)"});
- an.onfinish=()=>{ang=fin%360;salidos.push(elegido);pintaDisco();girando=false;
-  const s=document.getElementById("sale");s.textContent="Nº "+elegido;J.entra(s);
-  MASCOTA.reaccion(mc,"felicita",{cara:"super"});};
-}
-document.getElementById("gira").onclick=gira;
-document.getElementById("pq").onclick=()=>{if(!PR.length)return;const q=PR[np++%PR.length];const p=document.getElementById("preg");p.textContent=q.p;J.entra(p);MASCOTA.reaccion(mc,"espera",{cara:"pensando"});};
-document.getElementById("rein").onclick=()=>{salidos=[];pintaDisco();document.getElementById("sale").textContent="—";document.getElementById("preg").textContent="";};
-pintaDisco();J.pinta();
+ an.onfinish=()=>{ang=fin%360;salidos.push(el);pintaDisco();girando=false;
+  const s=$("sale");s.textContent=(modo==="alumnos"?"Nº ":"")+IT[el].t;J.entra(s);J.son("genial");
+  if(IT[el].masc){mc.dataset.m=IT[el].masc+" super 150";J.pinta(mc.parentNode);}else MASCOTA.reaccion(mc,"felicita",{cara:"super"});};}
+$("tVol").textContent=L("Juegos","Jocs");$("tTit").textContent=L("Ruleta de la clase","Ruleta de la classe");$("tToca").textContent=L("LE TOCA A","LI TOCA A");
+$("gira").textContent=L("Girar la ruleta","Girar la ruleta");$("pq").textContent=L("Darle una pregunta","Donar-li una pregunta");$("rein").textContent=L("Empezar de nuevo","Tornar a començar");
+$("tHan").textContent=L("Ya han salido (no se repiten hasta que salgan todos):","Ja han sortit (no es repeteixen fins que surtin tots):");
+$("tProp").textContent=L("Escribe una opción por línea (de 2 a 30):","Escriu una opció per línia (de 2 a 30):");
+$("txt").value=localStorage.getItem("juegos:ruletaPropia")??EJEMPLO;
+$("txt").oninput=()=>{localStorage.setItem("juegos:ruletaPropia",$("txt").value);if(!girando){IT=items();salidos=[];pintaDisco();}};
+$("gira").onclick=gira;
+$("pq").onclick=()=>{if(!PR.length)return;const q=PR[np++%PR.length];const p=$("preg");p.textContent=q.p;J.entra(p);MASCOTA.reaccion(mc,"espera",{cara:"pensando"});};
+$("rein").onclick=()=>{salidos=[];pintaDisco();$("sale").textContent="—";$("preg").textContent="";};
+document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();gira();}});
+ponModo(modo);
 </script>
 </body></html>
