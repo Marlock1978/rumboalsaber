@@ -197,6 +197,18 @@ J.portada=function(cont,titulo,texto,EQ,boton,alEmpezar){
  J.pinta(cont);cont.querySelector("#go").onclick=alEmpezar;};
 J.sinNada=function(cont,que){cont.innerHTML=`<div class="inicio"><h1>No hay ${que} en este tema</h1><p>Vuelve a la entrada y elige otro tema o «Todos los temas».</p><a href="index.html"><button class="bt">Volver</button></a></div>`;};
 J.decir=function(txt,lang){try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||"en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
+
+// palabras sueltas del tema con su pista (para Palabra secreta y Dibuja y adivina)
+J.DIBUJO_MATES={es:["cuadrado","triángulo","círculo","rectángulo","cubo","cilindro","esfera","pirámide","reloj","regla","balanza","moneda","billete","dado","termómetro","calendario","compás","rombo"],
+ ca:["quadrat","triangle","cercle","rectangle","cub","cilindre","esfera","piràmide","rellotge","regle","balança","moneda","bitllet","dau","termòmetre","calendari","compàs","rombe"]};
+J.palabras=function(c){c=c||J.config();if(c.set==="propias")return [];const ca=J.idioma()==="ca",vale=w=>typeof w==="string"&&/^[a-záéíóúàèòïüñç·'-]{3,13}$/i.test(w.trim()),out=[],vistas=new Set();
+ const pon=(w,pista)=>{w=w.trim();const k=w.toLowerCase();if(!vale(w)||vistas.has(k))return;vistas.add(k);out.push({w:k,pista:pista||""});};
+ for(const t of J.temas(c)){
+  (t.parejas||[]).forEach(g=>(g.p||[]).forEach(([a,b])=>{if(vale(a))pon(a,b);else if(vale(b))pon(b,a);}));
+  (t.clasifica||[]).forEach(g=>(g.o||[]).forEach(([w,k])=>pon(w,(g.bins||[])[k])));
+  (t.escribe||[]).forEach(g=>(g.a||[]).slice(0,1).forEach(w=>pon(w,c.area==="angles"?(ca?"Paraula en anglès":"Palabra en inglés"):/escucha|escolta|dictado|dictat/i.test(g.q)?(ca?"Paraula del dictat":"Palabra del dictado"):g.q)));}
+ if(c.area==="mates")J.DIBUJO_MATES[ca?"ca":"es"].forEach(w=>pon(w,ca?"Geometria i mesura":"Geometría y medida"));
+ return J.barajar(out);};
 window.J=J;
 })();
 // textos en catalán: se cargan después de juegos.js

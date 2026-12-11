@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Apuesta segura · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.fase{font-size:clamp(18px,1.5vw,26px);color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}
+.ops div{display:flex;align-items:center;gap:14px;padding:clamp(12px,1.6vh,20px) 20px;border-radius:22px;background:#fff;border:4px solid var(--borde);font-size:clamp(20px,1.7vw,32px);font-weight:900;transition:all .4s}
+.ops div b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--oscuro);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.ops div.buena{background:#e8f6ee;border-color:var(--verde);transform:scale(1.02)}
+.ops div.buena b{background:var(--verde)}
+.ops.vista div:not(.buena){opacity:.45}
+.mesa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.ap{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:22px;background:#fff;border:4px solid var(--ce)}
+.ap .cab{display:flex;align-items:center;justify-content:space-between;font-weight:900;color:var(--ce);font-size:clamp(17px,1.3vw,22px)}
+.ap .cab span{color:var(--tinta)}
+.fichas{display:flex;gap:6px;flex-wrap:wrap}
+.fichas button{min-width:56px;height:46px;padding:0 10px;border-radius:24px;border:3px solid var(--borde);background:linear-gradient(180deg,#fff,var(--crema) 75%);font-weight:900;font-size:17px;box-shadow:0 3px 0 var(--borde)}
+.fichas button.on{background:var(--ce);border-color:var(--ce);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.fichas button:disabled{opacity:.35}
+.ap .res{display:flex;gap:6px}
+.ap .res button{flex:1;height:46px;border-radius:24px;border:3px solid var(--borde);font-weight:900;background:#fff}
+.ap .res button.si.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.ap .res button.no.on{background:#c8323c;border-color:#c8323c;color:#fff}
+.ap .cambio{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:26px;text-align:center}
+.pie{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.nota{color:var(--suave);font-size:clamp(16px,1.2vw,20px)}
+@media (max-width:760px){.ops{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app" style="overflow:auto">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), EQ=J.equiposDe(c), j=document.getElementById("j"), cont=document.getElementById("cont"), ca=J.idioma()==="ca", L=(e,k)=>ca?k:e;
+document.getElementById("kk").textContent=L("Apuesta segura","Aposta segura")+" · "+J.nombreSet(c);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+const PR=J.preguntas(c).slice(0,8), FICHAS=[0,50,100,200,300], INICIAL=500;
+EQ.forEach(e=>e.pts=INICIAL);
+let n=0, ap=[], ok=[], costado=[];
+function inicio(){
+ if(PR.length<3){J.sinNada(j,L("preguntas","preguntes"));return;}
+ J.portada(j,L("Apuesta segura","Aposta segura"),L(`Cada equipo empieza con ${INICIAL} puntos. Sale una pregunta con sus respuestas y cada equipo apunta la suya en un papel. Antes de ver la solución, apuesta puntos según lo seguro que esté: si acierta, los gana; si falla, los pierde. ¡Pensad bien cuánto os la jugáis!`,
+  `Cada equip comença amb ${INICIAL} punts. Surt una pregunta amb les respostes i cada equip apunta la seva en un paper. Abans de veure la solució, aposta punts segons com n'estigui de segur: si l'encerta, els guanya; si falla, els perd. Penseu bé quant us hi jugueu!`),EQ,L(`Empezar · ${PR.length} preguntas`,`Començar · ${PR.length} preguntes`),pregunta);}
+function pregunta(){
+ const q=PR[n];ap=EQ.map(()=>100);ok=EQ.map(()=>null);cont.textContent=L(`Pregunta ${n+1} de ${PR.length}`,`Pregunta ${n+1} de ${PR.length}`);
+ j.innerHTML=`<div class="fase" id="fase">${L("1 · Apuntad la respuesta y apostad","1 · Apunteu la resposta i aposteu")}</div><div class="enun"><h1>${q.p}</h1></div>
+  <div class="ops" id="ops">${q.ops.map((o,i)=>`<div><b>${"ABCD"[i]}</b><span>${o}</span></div>`).join("")}</div>
+  <div class="mesa" id="mesa"></div>
+  <div class="pie" id="pie"><span class="nota">${L("Cuando todos hayan apostado:","Quan tothom hagi apostat:")}</span><button class="bt" id="ver">${L("Ver la respuesta","Veure la resposta")}</button></div>`;
+ J.entra(j.querySelector(".enun"));mesa(false);
+ document.getElementById("ver").onclick=ver;}
+function mesa(resolver){
+ const m=document.getElementById("mesa");
+ m.innerHTML=EQ.map((e,i)=>`<div class="ap" style="--ce:${e.col}"><div class="cab">${e.nombre}<span>${e.pts} ${L("pts","pts")}</span></div>
+  ${resolver?`<div class="res"><button class="si${ok[i]===true?" on":""}" data-i="${i}" data-v="1">${L("Acierta","Encerta")}</button><button class="no${ok[i]===false?" on":""}" data-i="${i}" data-v="0">${L("Falla","Falla")}</button></div>
+   <div class="cambio">${ok[i]===null?L("Apuesta ","Aposta ")+ap[i]:(ok[i]?"+":"−")+ap[i]}</div>`
+  :`<div class="fichas">${FICHAS.map(f=>`<button data-i="${i}" data-f="${f}" class="${ap[i]===f?"on":""}"${f>e.pts?" disabled":""}>${f}</button>`).join("")}<button data-i="${i}" data-f="${e.pts}" class="${ap[i]===e.pts&&!FICHAS.includes(e.pts)?"on":""}">${L("Todo","Tot")}</button></div>`}</div>`).join("");
+ if(resolver)m.querySelectorAll(".res button").forEach(b=>b.onclick=()=>{ok[+b.dataset.i]=b.dataset.v==="1";mesa(true);});
+ else m.querySelectorAll(".fichas button").forEach(b=>b.onclick=()=>{ap[+b.dataset.i]=Math.min(+b.dataset.f,EQ[+b.dataset.i].pts);mesa(false);});}
+function ver(){
+ const q=PR[n],o=document.getElementById("ops");o.classList.add("vista");o.children[q.ok].classList.add("buena");J.son&&J.son("ok");
+ document.getElementById("fase").textContent=L("2 · ¿Quién ha acertado?","2 · Qui ho ha encertat?");
+ ap=ap.map((a,i)=>Math.min(a,EQ[i].pts));mesa(true);
+ document.getElementById("pie").innerHTML=`<button class="bt" id="apl">${L("Repartir los puntos","Repartir els punts")}</button>`;
+ document.getElementById("apl").onclick=()=>{
+  if(ok.some(v=>v===null)){J.son&&J.son("err");return;}
+  let mal=0;EQ.forEach((e,i)=>{if(ok[i]){e.pts+=ap[i];}else{e.pts=Math.max(0,e.pts-ap[i]);mal++;}});
+  if(ok.some(v=>v))J.purpurina&&J.purpurina(60);else J.son&&J.son("err");
+  if(mal)costado.push({p:q.p,mal,total:EQ.length});
+  n++;setTimeout(()=>n<PR.length?pregunta():fin(),700);};}
+function fin(){cont.textContent=L("Resultados","Resultats");costado.sort((a,b)=>b.mal-a.mal);J.resultados(j,EQ,costado.slice(0,4),null);
+ j.querySelectorAll(".cf b").forEach((b,i)=>b.textContent=L(`${costado[i].total-costado[i].mal} de ${costado[i].total} equipos aciertan`,`${costado[i].total-costado[i].mal} de ${costado[i].total} equips l'encerten`));}
+inicio();
+</script>
+</body></html>
