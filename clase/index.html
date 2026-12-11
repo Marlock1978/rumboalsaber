@@ -19,7 +19,8 @@ body{overflow:auto}
 /* pestaña de idioma */
 .idioma{position:absolute;top:clamp(12px,1.4vw,24px);right:clamp(12px,1.6vw,30px);z-index:20;display:flex;background:#fff;border:3px solid var(--borde);border-radius:40px;padding:5px;box-shadow:0 6px 18px rgba(60,40,20,.12)}
 .idioma button{min-width:72px;min-height:52px;border-radius:30px;font-size:20px;font-weight:900;color:var(--suave);background:none;border:0;transition:background .3s,color .3s}
-.idioma button.on{background:var(--tinta);color:#fff}
+.idioma button{color:var(--marron)}
+.idioma button.on{background:var(--marron);color:var(--crema)}
 @keyframes etq{from{opacity:0;transform:translateY(-14px) rotate(-6deg) scale(.9)}to{opacity:1;transform:none}}
 /* selector */
 .sel{margin-top:clamp(12px,1.4vw,22px);padding:clamp(14px,1.3vw,22px) clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:12px}
@@ -78,7 +79,8 @@ body{overflow:auto}
 .mq{display:flex;flex-direction:column;align-items:center;width:clamp(120px,9vw,160px)}
 .mq .sal{width:clamp(96px,7vw,130px);height:clamp(96px,7vw,130px)}
 .mq .sal i{width:100%;height:100%}
-.mq input{width:100%;margin-top:4px;text-align:center;border:3px solid var(--borde);border-radius:18px;padding:8px 6px;font:900 17px Nunito,Arial;color:#fff;background:var(--ce);outline:none}
+.mq .sal{position:relative;z-index:0;margin-bottom:10px}
+.mq input{position:relative;z-index:1;width:100%;margin-top:4px;text-align:center;border:3px solid var(--borde);border-radius:18px;padding:8px 6px;font:900 17px Nunito,Arial;color:#fff;background:var(--ce);outline:none}
 .mq input::placeholder{color:rgba(255,255,255,.85)}
 .mq input:focus{border-color:var(--oscuro)}
 .mq.llega .sal{animation:llega .9s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both,saltito .55s ease-in-out calc(var(--d,0s) + .85s) 2}
@@ -104,18 +106,29 @@ body{overflow:auto}
 .ayuda .priv .ico{width:20px;height:20px;color:var(--oscuro)}
 .ayuda .bt{margin-top:14px}
 @media (max-width:980px){.ayuda .cols{grid-template-columns:1fr}}
-.idioma .son{min-width:60px;display:inline-flex;align-items:center;justify-content:center;color:var(--oscuro)}.idioma .son .ico{width:26px;height:26px}
+.idioma .son{min-width:60px;display:inline-flex;align-items:center;justify-content:center;color:var(--marron)}.idioma .son .ico{width:26px;height:26px}
 /* botones con volumen y efecto de pulsar */
 .op,.num button{background-image:linear-gradient(180deg,#fff,var(--crema) 75%);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--borde),0 8px 14px -8px rgba(80,40,10,.28);transition:transform .12s ease-out,box-shadow .12s ease-out,background .3s,color .3s,border-color .3s}
 .op:active,.num button:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 var(--borde)}
 .op.on{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 #120c07,0 8px 14px -8px rgba(0,0,0,.4)}
 .op[disabled]{box-shadow:none;background-image:none}
 .idioma button{transition:transform .12s ease-out,background .3s,color .3s}.idioma button:active{transform:scale(.92)}
-.idioma button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 3px 0 #120c07}
+.idioma button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 3px 0 #4a2a14}
 .pie{margin:34px 0 10px;font-size:17px;color:var(--suave);text-align:center}
 @media (max-width:1200px){.juegos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:980px){.cab{grid-template-columns:1fr}.juegos{grid-template-columns:1fr 1fr}.ajustes{margin-left:0}}
 @media (max-width:640px){.juegos{grid-template-columns:1fr}}
+:root{--marron:#7a4a26}
+/* móvil */
+.ayuda .cols>*{min-width:0}
+.ayuda code{word-break:break-all;display:inline-block;margin-top:4px}
+.ayuda li>span{min-width:0}
+@media (max-width:760px){
+ .idioma{position:relative;top:auto;right:auto;margin:10px auto 0;width:max-content}
+ .ayuda summary h2{font-size:24px}
+ .mq{width:112px}.mq .sal{width:100px;height:100px}.mq input{font-size:15px;padding:6px 4px}
+ .elige{grid-template-columns:1fr}
+}
 </style></head><body data-sin-trad>
 <div class="app">
  <div class="idioma" role="group" aria-label="Idioma"><button data-l="es" title="Castellano">ES</button><button data-l="ca" title="Català">CA</button><button class="son" id="son" title="Sonido"></button></div>
@@ -140,7 +153,7 @@ body{overflow:auto}
     <li data-i="ay1d">Cada equipo contesta en voz alta o en papel cuando le toca.</li></ol></div>
    <div class="bloque"><h3 data-i="ay2T">Con tabletas: sala privada</h3><ol>
     <li data-i="ay2a">El docente pulsa «Crear sala privada». En la pizarra sale un código de 4 cifras.</li>
-    <li><span data-i="ay2b">Cada alumno abre en su tableta esta dirección:</span>&nbsp;<code id="dirTab"></code></li>
+    <li><span><span data-i="ay2b">Cada alumno abre en su tableta esta dirección:</span> <code id="dirTab"></code></span></li>
     <li data-i="ay2c">Escribe el código de la sala. Sin el código no se puede entrar.</li>
     <li data-i="ay2d">Pone su número de lista (sin nombre) y elige su mascota.</li>
     <li data-i="ay2e">Cuando estén todos dentro, el docente pulsa «Empezar».</li></ol>
@@ -227,7 +240,7 @@ const UD={parejas:"parejas",clasifica:"clasifica",ordena:"ordena"};
 const I=x=>x[ca()?1:0];
 let nuevo=-1; // primera mascota nueva (todas las de detrás llegan dando un saltito)
 function mascotas(){const EQ=J.equiposDe(c),cont=$("mascs");document.documentElement.classList.remove("muchos");
- cont.innerHTML=EQ.map((e,i)=>`<div class="mq${nuevo>=0&&i>=nuevo?" llega":""}" style="--ce:${e.col};--d:${nuevo>=0&&i>=nuevo?Math.min(i-nuevo,12)*.12:0}s"><div class="sal"><i data-m="${e.masc} ${nuevo>=0&&i>=nuevo?"super":"feliz"} 130"></i></div>
+ cont.innerHTML=EQ.map((e,i)=>`<div class="mq${nuevo>=0&&i>=nuevo?" llega":""}" style="--ce:${e.col};--d:${nuevo>=0&&i>=nuevo?Math.min(i-nuevo,12)*.12:0}s"><div class="sal"><i data-m="${e.masc} ${nuevo>=0&&i>=nuevo?"super":"feliz"} ${innerWidth<=760?100:130}"></i></div>
   <input data-n="${i}" maxlength="14" value="${(c.nombres&&c.nombres[i]||"").replace(/"/g,"&quot;")}" placeholder="${J.equipo(i).nombre}" aria-label="${T("nomPh")}"></div>`).join("");
  J.pinta(cont);
  if(nuevo>=0){const k=Math.min(EQ.length-nuevo,6);for(let q=0;q<k;q++)setTimeout(()=>J.son("salto"),q*120);setTimeout(()=>J.son("salto"),900);nuevo=-1;}
@@ -274,8 +287,7 @@ $("temas").onchange=()=>{c.tema=$("temas").value;guarda();};
 $("son").onclick=()=>{J.sonido(!J.sonido());pintaSon();if(J.sonido())J.son("ok");};
 // ayuda: dirección de la tableta y si queda abierta o cerrada
 $("dirTab").textContent=(/^https?:$/.test(location.protocol)?location.host+location.pathname.replace(/[^/]*$/,""):"rumboalsaber.app/clase/")+"tableta"+(J.idioma()==="ca"?"?ca":"");
-try{if(localStorage.getItem("juegos:ayuda")!=="0")$("ayuda").open=true;}catch(e){}
-$("ayuda").addEventListener("toggle",()=>{try{localStorage.setItem("juegos:ayuda",$("ayuda").open?"1":"0");}catch(e){}});
+// la ayuda empieza siempre recogida
 function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pintaSon();
 document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
 pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));
