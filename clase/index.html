@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Juegos de clase · Rumbo al Saber</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.app{overflow:auto}
+.cab{display:flex;align-items:flex-end;gap:40px;margin-top:6px}
+.cab h1{font-size:clamp(44px,4.6vw,84px);line-height:1}
+.cab p{font-size:clamp(18px,1.4vw,26px);color:var(--suave);max-width:760px;margin-top:10px}
+.cab .masc-fila{display:flex;gap:6px;margin-left:auto}
+.preg{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.preg>b{font-size:22px;margin-right:8px}
+.op{height:62px;padding:0 26px;border-radius:32px;background:#fff;border:3px solid var(--borde);font-size:21px;font-weight:900;transition:background .3s,border-color .3s,color .3s}
+.op.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.propias{display:none;margin-top:14px}
+.propias.ver{display:block}
+.propias textarea{width:100%;height:150px;border:3px solid var(--borde);border-radius:20px;padding:16px 20px;font:700 20px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical}
+.juegos{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.4vw,26px);padding-bottom:30px}
+.jg{display:flex;flex-direction:column;padding:26px 26px 24px;min-height:360px}
+.jg .ilu{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:2px;margin-bottom:14px}
+.jg h2{font-size:clamp(28px,2.2vw,40px)}
+.jg p{font-size:clamp(17px,1.15vw,21px);color:var(--suave);margin-top:8px;flex:1}
+.jg .et{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.jg .et span{font-size:16px;font-weight:900;padding:6px 14px;border-radius:18px;background:var(--crema)}
+.jg .et span.net{background:#fff4e8;color:#b4521d}
+.jg .bt{width:100%}
+.num{display:flex;align-items:center;gap:10px}
+.num button{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--borde);font-size:30px;font-weight:900}
+.num b{min-width:44px;text-align:center;font-size:28px}
+@media (max-width:1100px){.juegos{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.juegos{grid-template-columns:1fr}.cab .masc-fila{display:none}}
+</style></head><body>
+<div class="app">
+ <div class="barra"><span class="k">Para el profesorado</span></div>
+ <div class="cab"><div><h1>Juegos de clase</h1><p>Dad la lección y convertid sus preguntas en un juego para toda la clase.</p></div>
+  <div class="masc-fila"><i data-m="nube blanco feliz 110 vinilo punto"></i><i data-m="estrella amarillo super 110"></i><i data-m="gota rosa acierto 110 vinilo grande"></i><i data-m="bola azul pensando 110"></i></div></div>
+ <div class="preg"><b>Preguntas:</b><span id="sets"></span>
+  <span class="num" style="margin-left:auto"><b style="min-width:0;font-size:20px">Equipos</b><button id="eqm">−</button><b id="eq">4</b><button id="eqp">+</button></span>
+  <span class="num"><b style="min-width:0;font-size:20px">Alumnos</b><button id="alm">−</button><b id="al">24</b><button id="alp">+</button></span></div>
+ <div class="propias" id="propias"><textarea id="txt" placeholder="Una pregunta por línea: pregunta | respuesta correcta | otra | otra | otra&#10;¿Cuánto es 3 × 4? | 12 | 7 | 34 | 10"></textarea>
+  <div class="aviso" id="cuenta" style="margin-top:8px"></div></div>
+ <div class="juegos">
+  <div class="jg tarj"><div class="ilu"><i data-m="estrella coral super 100"></i><i data-m="bola azul acierto 100"></i></div><h2>Gran Reto</h2><p>Concurso por equipos en la pizarra. Pregunta grande, cuatro colores y cuenta atrás.</p><div class="et"><span>2 a 4 equipos</span><span>Solo la pizarra</span></div><a href="gran-reto.html"><button class="bt">Jugar</button></a></div>
+  <div class="jg tarj"><div class="ilu"><i data-m="nube turquesa feliz 100 vinilo punto"></i><i data-m="gema morado pensando 100"></i></div><h2>Reto con tabletas</h2><p>Cada alumno contesta en su tableta. Puntos por acertar y por rapidez.</p><div class="et"><span>1 por alumno</span><span class="net" id="netTab">Prueba en este ordenador</span></div><a href="tabletas.html"><button class="bt">Crear sala</button></a></div>
+  <div class="jg tarj"><div class="ilu"><i data-m="gota verde acierto 100"></i><i data-m="malvavisco amarillo nervioso 100 vinilo punto"></i></div><h2>Carrera de equipos</h2><p>Cada acierto hace avanzar la mascota del equipo. Gana quien llega antes a la meta.</p><div class="et"><span>2 a 4 equipos</span><span>Solo la pizarra</span></div><a href="carrera.html"><button class="bt">Jugar</button></a></div>
+  <div class="jg tarj"><div class="ilu"><i data-m="gelatina naranja oh 100"></i><i data-m="brote verde feliz 100 vinilo grande"></i></div><h2>Ruleta de la clase</h2><p>Elige al azar quién contesta. No repite hasta que salen todos.</p><div class="et"><span>Número de lista</span><span>Sin nombres</span></div><a href="ruleta.html"><button class="bt">Girar</button></a></div>
+ </div>
+</div>
+<script src="mascotas.js"></script>
+<script src="servidor.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), S=Object.assign({},...Object.keys(J.SETS).map(k=>({[k]:J.SETS[k].nombre})),{propias:"Escribir las mías"});
+const sets=document.getElementById("sets"),pro=document.getElementById("propias"),txt=document.getElementById("txt"),cuenta=document.getElementById("cuenta");
+function pinta(){sets.innerHTML=Object.entries(S).map(([k,n])=>`<button class="op${c.set===k?" on":""}" data-k="${k}">${n}</button>`).join(" ");
+ sets.querySelectorAll(".op").forEach(b=>b.onclick=()=>{c.set=b.dataset.k;J.guarda(c);pinta();});
+ pro.classList.toggle("ver",c.set==="propias");document.getElementById("eq").textContent=c.equipos;document.getElementById("al").textContent=c.alumnos;
+ const n=J.leePropias(c.propias).length;cuenta.textContent=n?`${n} preguntas listas.`:"Escribe al menos una pregunta con su respuesta correcta.";}
+txt.value=c.propias;txt.oninput=()=>{c.propias=txt.value;J.guarda(c);pinta();};
+const paso=(k,d,min,max)=>()=>{c[k]=Math.max(min,Math.min(max,c[k]+d));J.guarda(c);pinta();};
+eqm.onclick=paso("equipos",-1,2,4);eqp.onclick=paso("equipos",1,2,4);alm.onclick=paso("alumnos",-1,2,30);alp.onclick=paso("alumnos",1,2,30);
+if(window.SERVIDOR_SALAS)document.getElementById("netTab").textContent="Con internet";
+pinta();J.pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*90));
+</script>
+</body></html>

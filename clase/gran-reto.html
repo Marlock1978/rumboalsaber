@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Gran Reto · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.juego{flex:1;display:flex;flex-direction:column;gap:clamp(12px,1.6vh,24px);min-height:0}
+.turno{display:flex;align-items:center;gap:14px;font-size:clamp(20px,1.7vw,30px);font-weight:900}
+.turno .pt{width:26px;height:26px;border-radius:50%}
+.enun{display:flex;align-items:center;gap:30px}
+.enun h1{flex:1;font-size:clamp(34px,3.6vw,72px);line-height:1.08}
+.equipos{display:flex;justify-content:center;gap:clamp(16px,3vw,60px);margin-top:auto}
+.eq{display:flex;flex-direction:column;align-items:center;transition:opacity .5s,transform .5s var(--sal)}
+.eq.fuera{opacity:.45;transform:scale(.9)}
+.eq i{width:clamp(110px,9vw,170px);height:clamp(110px,9vw,170px)}
+.eq .pl{margin-top:-4px;padding:6px 18px;border-radius:20px;color:#fff;font-size:clamp(17px,1.3vw,24px);font-weight:900;white-space:nowrap}
+.eq .pl b{font-family:Fraunces,Georgia,serif}
+.pie{display:flex;justify-content:flex-end;gap:16px}
+.inicio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.inicio h1{font-size:clamp(50px,5vw,96px)}
+.inicio p{font-size:clamp(20px,1.5vw,28px);color:var(--suave);max-width:900px}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k" id="kk">Gran Reto</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), EQ=J.EQUIPOS.slice(0,c.equipos).map(e=>Object.assign({pts:0},e));
+let PR=J.preguntas(c).slice(0,12), n=0, turno=0, reloj=null, fallos=[];
+const j=document.getElementById("j"), cont=document.getElementById("cont");
+document.getElementById("kk").textContent="Gran Reto · "+J.nombreSet(c);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+function filaEquipos(){return `<div class="equipos">${EQ.map((e,i)=>`<div class="eq${i===turno?"":" fuera"}"><i data-m="${e.masc} ${i===turno?"pensando":"feliz"} 170"></i><div class="pl" style="background:${e.col}">${e.nombre} · <b>${e.pts}</b></div></div>`).join("")}</div>`;}
+function inicio(){
+ if(!PR.length){j.innerHTML=`<div class="inicio"><h1>No hay preguntas</h1><p>Vuelve a la entrada y escribe tus preguntas o elige un tema.</p><a href="index.html"><button class="bt">Volver</button></a></div>`;return;}
+ j.innerHTML=`<div class="inicio"><h1>Gran Reto</h1><p>Cada equipo contesta por turnos. Acertar da 100 puntos y contestar rápido, hasta 50 más. Si un equipo falla, el siguiente puede robar la pregunta.</p>
+  <div class="equipos" style="margin-top:10px">${EQ.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 170"></i><div class="pl" style="background:${e.col}">${e.nombre}</div></div>`).join("")}</div>
+  <button class="bt" id="go">Empezar · ${PR.length} preguntas</button></div>`;
+ J.pinta(j);document.getElementById("go").onclick=()=>pregunta();cont.textContent="";
+}
+function pregunta(robo){
+ const q=PR[n], e=EQ[turno];
+ cont.textContent=`Pregunta ${n+1} de ${PR.length}`;
+ j.innerHTML=`<div class="turno"><span class="pt" style="background:${e.col}"></span>${robo?"Roba la pregunta: ":"Contestan los "}${e.nombre}</div>
+  <div class="enun"><h1>${q.p}</h1><div class="reloj" id="rl"></div></div>
+  <div class="resps" id="rs"></div>${filaEquipos()}`;
+ J.pinta(j);J.entra(j.querySelector(".enun"));J.entra(j.querySelector("#rs"),120);
+ const t0=performance.now(), seg=robo?10:20;
+ J.respuestas(document.getElementById("rs"),q,(i)=>contesta(i,performance.now()-t0,seg,robo));
+ reloj=J.reloj(document.getElementById("rl"),seg,()=>contesta(-1,seg*1000,seg,robo));
+ const minP=Math.min(...EQ.map(x=>x.pts)),maxP=Math.max(...EQ.map(x=>x.pts));
+ if(n>0&&e.pts===minP&&maxP>minP)setTimeout(()=>J.bocadillo(j.querySelectorAll(".eq i")[turno],J.animo("equipo",e.nombre),e.col),500);
+}
+function contesta(i,ms,seg,robo){
+ reloj&&reloj.parar();const q=PR[n], rs=document.getElementById("rs"), e=EQ[turno];
+ rs.querySelectorAll(".resp").forEach(b=>b.onclick=null);
+ const mi=j.querySelectorAll(".eq i")[turno];
+ if(i===q.ok){
+  const extra=robo?0:Math.round(50*Math.max(0,1-ms/(seg*1000)));e.pts+=100+extra;
+  J.marcaBuena(rs,q.ok);J.reac(mi,"felicita");
+  j.querySelectorAll(".eq .pl b")[turno].textContent=e.pts;
+  siguiente(`¡Correcto! +${100+extra}`,true);
+ }else{
+  if(!robo&&!fallos.includes(q.p))fallos.push(q.p);
+  if(i>=0)rs.querySelectorAll(".resp")[i].classList.add("apaga");
+  J.reac(mi,"fallo");
+  if(!robo&&EQ.length>1){setTimeout(()=>{turno=(turno+1)%EQ.length;pregunta(true);},1500);return;}
+  J.marcaBuena(rs,q.ok);siguiente("La respuesta era esta. "+J.animo("fallo"),false);
+ }
+}
+function siguiente(txt,ok){
+ const p=document.createElement("div");p.className="pie";
+ p.innerHTML=`<span class="aviso" style="align-self:center;font-size:24px;color:${ok?"var(--verde)":"var(--suave)"}">${txt}</span><button class="bt" id="sig">${n+1<PR.length?"Siguiente pregunta →":"Ver resultados"}</button>`;
+ j.insertBefore(p,j.querySelector(".equipos"));J.entra(p);
+ document.getElementById("sig").onclick=()=>{n++;turno=(turno+1)%EQ.length;n<PR.length?pregunta():fin();};
+}
+function fin(){
+ cont.textContent="Resultados";
+ const cost=fallos.slice(0,4).map(p=>({p,mal:1,total:1}));
+ J.resultados(j,EQ,cost.map(c=>({p:c.p,mal:1,total:1})),fallos.length?()=>{PR=J.preguntas(c).filter(q=>fallos.includes(q.p));fallos=[];n=0;EQ.forEach(e=>e.pts=0);turno=0;pregunta();}:null);
+ j.querySelectorAll(".cf b").forEach(b=>b.textContent="Ningún equipo la acertó a la primera");
+ j.querySelectorAll(".bar").forEach(b=>b.remove());
+}
+inicio();
+</script>
+</body></html>

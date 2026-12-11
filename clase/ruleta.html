@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Ruleta de la clase · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.juego{flex:1;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,80px);align-items:center;min-height:0}
+.rueda{position:relative;width:min(72vh,46vw);height:min(72vh,46vw)}
+.rueda svg.disco{width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
+.rueda .flecha{position:absolute;left:50%;top:-14px;width:54px;height:60px;margin-left:-27px;z-index:2}
+.rueda .centro{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 8px var(--crema2);display:flex;align-items:center;justify-content:center}
+.rueda .centro i{width:88%;height:88%}
+.lado{display:flex;flex-direction:column;gap:22px}
+.lado .k{font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900}
+.sale{font-family:Fraunces,Georgia,serif;font-size:clamp(70px,8vw,160px);line-height:1;min-height:1em}
+.preg{font-size:clamp(24px,2.2vw,40px);font-family:Fraunces,Georgia,serif;font-weight:900;min-height:2.3em}
+.bts{display:flex;gap:16px;flex-wrap:wrap}
+.han{display:flex;flex-wrap:wrap;gap:8px;max-height:24vh;overflow:auto}
+.han span{padding:6px 14px;border-radius:18px;background:#fff;border:2px solid var(--borde);font-size:18px;font-weight:900;color:var(--suave)}
+@media (max-width:900px){.juego{grid-template-columns:1fr;justify-items:center}.rueda{width:80vw;height:80vw}}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k">Ruleta de la clase</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego">
+  <div class="rueda" id="rueda"><svg class="flecha" viewBox="0 0 54 60"><path d="M27,58 L4,8 Q27,-4 50,8Z" fill="#2b2118" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+   <svg class="disco" id="disco" viewBox="-100 -100 200 200"></svg><div class="centro"><i id="mc" data-m="nube blanco feliz 150 vinilo punto"></i></div></div>
+  <div class="lado"><span class="k">LE TOCA A</span><div class="sale" id="sale">—</div><div class="preg" id="preg"></div>
+   <div class="bts"><button class="bt" id="gira">Girar la ruleta</button><button class="bt sec" id="pq">Darle una pregunta</button><button class="bt sec" id="rein">Empezar de nuevo</button></div>
+   <div class="aviso">Ya han salido (no se repiten hasta que salgan todos):</div><div class="han" id="han"></div></div>
+ </div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), N=c.alumnos, COLS=["#e0533d","#2f7bd8","#2a9d62","#e2a20f","#cc5de8","#f59a3a"];
+let salidos=[], ang=0, girando=false, PR=J.barajar(J.preguntas(c)), np=0;
+const disco=document.getElementById("disco"), mc=document.getElementById("mc");
+function pintaDisco(){let s="";const a=2*Math.PI/N;
+ for(let k=0;k<N;k++){const a0=k*a-Math.PI/2-a/2,a1=a0+a,x0=96*Math.cos(a0),y0=96*Math.sin(a0),x1=96*Math.cos(a1),y1=96*Math.sin(a1),am=(a0+a1)/2;
+  const fuera=salidos.includes(k+1);
+  s+=`<path d="M0,0 L${x0.toFixed(2)},${y0.toFixed(2)} A96,96 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)}Z" fill="${fuera?"#e9e1d3":COLS[k%COLS.length]}" stroke="#fff" stroke-width="1.2"/>`;
+  s+=`<text x="${(78*Math.cos(am)).toFixed(2)}" y="${(78*Math.sin(am)).toFixed(2)}" transform="rotate(${(am*180/Math.PI+90).toFixed(1)} ${(78*Math.cos(am)).toFixed(2)} ${(78*Math.sin(am)).toFixed(2)})" text-anchor="middle" dominant-baseline="central" font-family="Nunito,Arial" font-weight="900" font-size="${N>24?8:10}" fill="${fuera?"#b9ab95":"#fff"}">${k+1}</text>`;}
+ disco.innerHTML=`<circle r="99" fill="#fff"/>`+s;disco.style.transform=`rotate(${ang}deg)`;
+ document.getElementById("han").innerHTML=salidos.map(x=>`<span>Nº ${x}</span>`).join("");
+ document.getElementById("cont").textContent=`${N-salidos.length} por salir`;}
+function gira(){if(girando)return;
+ if(salidos.length>=N)salidos=[];
+ const libres=[...Array(N)].map((_,k)=>k+1).filter(x=>!salidos.includes(x)), elegido=libres[Math.floor(Math.random()*libres.length)];
+ girando=true;document.getElementById("sale").textContent="…";document.getElementById("preg").textContent="";
+ const paso=360/N, destino=-(elegido-1)*paso, vueltas=5+Math.floor(Math.random()*2);
+ let fin=destino; while(fin<ang+vueltas*360)fin+=360;
+ MASCOTA.reaccion(mc,"espera",{cara:"nervioso"});
+ const an=disco.animate([{transform:`rotate(${ang}deg)`},{transform:`rotate(${fin}deg)`}],{duration:4200,easing:"cubic-bezier(.12,.75,.15,1)"});
+ an.onfinish=()=>{ang=fin%360;salidos.push(elegido);pintaDisco();girando=false;
+  const s=document.getElementById("sale");s.textContent="Nº "+elegido;J.entra(s);
+  MASCOTA.reaccion(mc,"felicita",{cara:"super"});};
+}
+document.getElementById("gira").onclick=gira;
+document.getElementById("pq").onclick=()=>{if(!PR.length)return;const q=PR[np++%PR.length];const p=document.getElementById("preg");p.textContent=q.p;J.entra(p);MASCOTA.reaccion(mc,"espera",{cara:"pensando"});};
+document.getElementById("rein").onclick=()=>{salidos=[];pintaDisco();document.getElementById("sale").textContent="—";document.getElementById("preg").textContent="";};
+pintaDisco();J.pinta();
+</script>
+</body></html>

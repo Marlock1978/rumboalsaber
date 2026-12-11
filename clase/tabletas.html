@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Reto con tabletas · Pizarra</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.juego{flex:1;display:flex;flex-direction:column;gap:clamp(12px,1.6vh,24px);min-height:0}
+.sala{flex:1;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.sala h1{font-size:clamp(44px,4vw,80px)}
+.paso{font-size:clamp(20px,1.5vw,28px);margin-top:18px}.paso b{color:var(--naranja)}
+.codigo{font-family:Fraunces,Georgia,serif;font-size:clamp(80px,9vw,170px);letter-spacing:.12em;line-height:1;margin-top:8px}
+.dentro{padding:28px 30px;align-self:stretch;display:flex;flex-direction:column}
+.dentro h2{font-size:clamp(26px,2vw,38px)}
+.alus{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;margin-top:16px;overflow:auto}
+.alu{display:flex;flex-direction:column;align-items:center;width:92px}
+.alu i{width:76px;height:76px}.alu b{font-size:17px}
+.enun{display:flex;align-items:center;gap:30px}
+.enun h1{flex:1;font-size:clamp(34px,3.6vw,72px);line-height:1.08}
+.estado{display:flex;align-items:center;gap:18px;font-size:clamp(20px,1.6vw,28px);font-weight:900}
+.barraC{flex:1;height:18px;border-radius:9px;background:var(--crema2);overflow:hidden}.barraC div{height:100%;width:0;background:var(--verde);transition:width .5s var(--sal)}
+.resps .resp .cuantos{margin-left:auto;font-size:.7em;opacity:0;transition:opacity .4s}
+.resps.ver .resp .cuantos{opacity:1}
+.pie{display:flex;justify-content:flex-end;gap:16px;align-items:center}
+.top{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.podio{display:flex;align-items:flex-end;justify-content:center;gap:22px}
+.pd{display:flex;flex-direction:column;align-items:center;width:clamp(140px,10vw,190px)}
+.pd i{width:170px;height:170px;margin-bottom:-22px}
+.esc{width:100%;border-radius:24px 24px 0 0;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:16px}
+.esc b{font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1}.esc span{font-size:22px;font-weight:900;margin-top:4px}.esc em{font-style:normal;font-size:18px}
+.cost{padding:28px 32px}.cost h2{font-size:clamp(28px,2.2vw,40px);margin:6px 0 8px}
+.cf{margin-top:14px}.cf span{display:block;font-size:19px}.cf b{display:block;font-size:16px;color:var(--suave)}
+.bar{height:14px;border-radius:7px;background:#f3e8d6;margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--naranja)}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k" id="kk">Reto con tabletas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="servidor.js"></script>
+<script src="canal.js"></script>
+<script>
+const c=J.config();let SALA=String(1000+Math.floor(Math.random()*9000));
+const PR=J.preguntas(c).slice(0,10), AL={}; // AL[num]={masc,pts,racha}
+let n=-1, resp={}, t0=0, reloj=null, abierta=false, stats=[];
+const j=document.getElementById("j"), cont=document.getElementById("cont");
+document.getElementById("kk").textContent="Reto con tabletas · "+J.nombreSet(c);
+let canal=null;
+function abreSala(){canal=Canal(SALA,recibe,{rol:"pizarra",
+ alFallar:m=>{if(m==="ocupada"&&++fallosSala<4){SALA=String(1000+Math.floor(Math.random()*9000));abreSala();pintaSala();}
+  else cont.textContent="Sin conexión con el servidor de salas";}});}
+let fallosSala=0;
+abreSala();addEventListener("pagehide",()=>canal&&canal.cierra());
+function recibe(m){
+ if(m.t==="entra"&&m.num){const nuevo=!AL[m.num];AL[m.num]=AL[m.num]||{masc:m.masc,pts:0,racha:0};AL[m.num].masc=m.masc;
+  canal.envia({t:"dentro",num:m.num});if(n>=0&&abierta)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
+ if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={i:m.i,ms:Date.now()-t0};pintaEstado();}
+}
+function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b);
+ j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">ENTRAD EN LA SALA</div><h1>Reto con tabletas</h1>
+  <div class="paso">1 · Abrid en la tableta <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta":"la página de la tableta"}</b></div><div class="paso">2 · Escribid el código</div><div class="codigo">${SALA}</div>
+  <p class="aviso" style="margin-top:14px">${Canal.enRed?"Las tabletas tienen que estar conectadas a internet.":"Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador."} No hace falta cuenta ni nombre real.</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">Abrir una tableta de prueba</button><button class="bt sec" id="sim">Simular 12 alumnos</button></div></div>
+  <div class="dentro tarj"><h2>Ya están dentro · ${nums.length} de ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${x}</b></div>`).join("")||`<p class="aviso">Aún no ha entrado nadie.</p>`}</div>
+  <p class="aviso">Cada alumno entra con su número de lista. Al cerrar el juego no queda nada guardado.</p>
+  <button class="bt" id="emp" style="margin-top:16px"${nums.length?"":" disabled"}>Empezar · ${PR.length} preguntas</button></div></div>`;
+ J.pinta(j);cont.textContent="Código "+SALA;
+ document.getElementById("abre").onclick=()=>window.open("tableta.html#"+SALA,"_blank");
+ document.getElementById("sim").onclick=simula;
+ document.getElementById("emp").onclick=siguiente;}
+// alumnos simulados para probar sin tabletas
+const SIM={};
+function simula(){const F=Object.keys(MASCOTA.formas||{nube:1,gelatina:1,gota:1,bola:1,malvavisco:1,gema:1,estrella:1,brote:1}),C=["coral","naranja","amarillo","verde","turquesa","azul","morado","rosa"];
+ let k=0;for(let x=1;x<=c.alumnos&&k<12;x++){if(AL[x])continue;AL[x]={masc:F[x%F.length]+" "+C[(x*3)%C.length],pts:0,racha:0};SIM[x]=.45+Math.random()*.5;k++;}pintaSala();}
+function mandaPregunta(num){const q=PR[n];canal.envia({t:"preg",n,total:PR.length,p:q.p,ops:q.ops,a:num||null});}
+function siguiente(){n++;if(n>=PR.length){fin();return;}
+ resp={};abierta=true;t0=Date.now();const q=PR[n];cont.textContent=`Pregunta ${n+1} de ${PR.length} · Código ${SALA}`;
+ j.innerHTML=`<div class="enun"><h1>${q.p}</h1><div class="reloj" id="rl"></div></div><div class="resps" id="rs"></div>
+  <div class="estado"><span id="han"></span><div class="barraC"><div id="bc"></div></div></div><div class="pie" id="pie"><button class="bt sec" id="cierra">Cerrar la pregunta</button></div>`;
+ J.respuestas(document.getElementById("rs"),q,null);
+ document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));
+ J.entra(j.querySelector(".enun"));mandaPregunta();pintaEstado();
+ reloj=J.reloj(document.getElementById("rl"),20,cierra);
+ document.getElementById("cierra").onclick=cierra;
+ Object.keys(SIM).forEach(x=>setTimeout(()=>{if(!abierta)return;const ok=Math.random()<SIM[x];recibe({t:"resp",num:+x,i:ok?q.ok:(q.ok+1+Math.floor(Math.random()*3))%4});},1500+Math.random()*12000));}
+function pintaEstado(){const tot=Object.keys(AL).length,h=Object.keys(resp).length;
+ document.getElementById("han").textContent=`Han contestado ${h} de ${tot}`;document.getElementById("bc").style.width=(tot?100*h/tot:0)+"%";
+ if(h>=tot&&tot)setTimeout(cierra,600);}
+function cierra(){if(!abierta)return;abierta=false;reloj&&reloj.parar();const q=PR[n],rs=document.getElementById("rs");
+ const cu=[0,0,0,0];let bien=0;
+ Object.entries(resp).forEach(([x,r])=>{cu[r.i]++;const a=AL[x];if(r.i===q.ok){bien++;a.racha++;a.pts+=500+Math.round(500*Math.max(0,1-r.ms/20000))+(a.racha>2?100:0);}else a.racha=0;});
+ Object.keys(AL).forEach(x=>{if(!(x in resp))AL[x].racha=0;});
+ stats.push({p:q.p,total:Object.keys(AL).length,mal:Object.keys(AL).length-bien});
+ rs.classList.add("ver");rs.querySelectorAll(".cuantos").forEach((s,i)=>s.textContent=cu[i]);J.marcaBuena(rs,q.ok);
+ const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts);
+ Object.keys(AL).forEach(x=>canal.envia({t:"sol",a:+x,ok:q.ok,bien:resp[x]?resp[x].i===q.ok:false,pts:AL[x].pts,puesto:orden.indexOf(x)+1,de:orden.length}));
+ document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} de ${Object.keys(AL).length} han acertado</span><button class="bt" id="sg">${n+1<PR.length?"Siguiente pregunta →":"Ver resultados"}</button>`;
+ document.getElementById("sg").onclick=siguiente;}
+function fin(){cont.textContent="Resultados";canal.envia({t:"fin"});
+ const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts).slice(0,3), alt=[230,170,130], col=["#e2a20f","#9aa5b4","#c9824a"];
+ const pod=[orden[1],orden[0],orden[2]].filter(Boolean);
+ const cost=stats.filter(s=>s.mal>0).sort((a,b)=>b.mal/b.total-a.mal/a.total).slice(0,4);
+ j.innerHTML=`<div class="top"><div class="podio">${pod.map(x=>{const p=orden.indexOf(x);return `<div class="pd"><i data-m="${AL[x].masc} ${p?"feliz":"super"} 170"></i><div class="esc" style="height:${alt[p]}px;background:${col[p]}"><b>${p+1}.º</b><span>Nº ${x}</span><em>${AL[x].pts} puntos</em></div></div>`;}).join("")}</div>
+  <div class="cost tarj"><div style="font-size:16px;letter-spacing:.14em;color:var(--naranja);font-weight:900">PARA EL DOCENTE</div><h2>Lo que más ha costado</h2>
+  ${cost.length?cost.map(s=>`<div class="cf"><span>${s.p}</span><b>${s.total-s.mal} de ${s.total} aciertan</b><div class="bar"><div style="width:${Math.round(100*(s.total-s.mal)/s.total)}%"></div></div></div>`).join(""):`<p class="aviso">¡Todo acertado!</p>`}
+  <div style="display:flex;gap:14px;margin-top:24px"><a href="index.html"><button class="bt">Otro juego</button></a></div></div></div>`;
+ J.pinta(j);setTimeout(()=>J.purpurinaEn(j.querySelectorAll(".esc")),650);j.querySelectorAll(".pd").forEach((d,k)=>{J.entra(d,k*140);const m=d.querySelector("i");setTimeout(()=>J.reac(m,m.dataset.m.includes("super")?"felicita":"espera",{cara:m.dataset.m.includes("super")?"super":"feliz"}),700+k*120);});}
+pintaSala();
+</script>
+</body></html>
