@@ -34,11 +34,13 @@ J.SETS={
   ["¿Qué parte de la planta absorbe el agua?","la raíz","la flor","la hoja","el fruto"]]}
 };
 // --- Equipos: color + forma + mascota ---
-J.EQUIPOS=[
- {nombre:"Rojos",col:"#e0533d",forma:"estrella",masc:"estrella coral"},
- {nombre:"Azules",col:"#2f7bd8",forma:"circulo",masc:"bola azul"},
- {nombre:"Verdes",col:"#2a9d62",forma:"gota",masc:"gota verde"},
- {nombre:"Amarillos",col:"#e2a20f",forma:"cuadrado",masc:"malvavisco amarillo"}];
+// Equipos sin límite: color + mascota. Los 4 primeros, como siempre; después se combinan formas y colores.
+J.COLEQ=[["coral","#e0533d","Rojos","Vermells"],["azul","#2f7bd8","Azules","Blaus"],["verde","#2a9d62","Verdes","Verds"],["amarillo","#e2a20f","Amarillos","Grocs"],
+ ["morado","#8a55d6","Morados","Morats"],["turquesa","#1a9fa1","Turquesas","Turqueses"],["naranja","#e8792a","Naranjas","Taronges"],["rosa","#d9568f","Rosas","Roses"]];
+J.FORMEQ=["estrella","bola","gota","malvavisco","gema","nube","brote","gelatina"];
+J.equipo=function(i){const k=i%8,v=Math.floor(i/8),C=J.COLEQ[k],ca=J.idioma&&J.idioma()==="ca";
+ return {nombre:(ca?C[3]:C[2])+(v?" "+(v+1):""),col:C[1],masc:J.FORMEQ[(i+v*3)%8]+" "+C[0]};};
+J.EQUIPOS=[0,1,2,3].map(i=>J.equipo(i));
 // formas de las respuestas (las mismas en la pizarra y en la tableta)
 J.FORMA={
  estrella:'<svg viewBox="-12 -12 24 24"><polygon points="0,-11 3.2,-3.6 11,-3.4 4.9,1.6 7,9.6 0,5 -7,9.6 -4.9,1.6 -11,-3.4 -3.2,-3.6" stroke-linejoin="round"/></svg>',
@@ -46,19 +48,34 @@ J.FORMA={
  gota:'<svg viewBox="-12 -12 24 24"><path d="M0,-11 C6,-3 9,1 9,4.5 A9,9 0 0 1 -9,4.5 C-9,1 -6,-3 0,-11Z"/></svg>',
  cuadrado:'<svg viewBox="-12 -12 24 24"><rect x="-9.5" y="-9.5" width="19" height="19" rx="3.5"/></svg>'};
 J.FORMAS=["estrella","circulo","gota","cuadrado"];
+J.ICO={atras:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',sig:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',sonido:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',mudo:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',borrar:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>',ok:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
 // --- configuración elegida por el docente (solo en este aparato) ---
-J.config=function(){try{return Object.assign({set:"mates",equipos:4,alumnos:24,propias:""},JSON.parse(localStorage.getItem("juegos:config")||"{}"));}catch(e){return {set:"mates",equipos:4,alumnos:24,propias:""};}};
+J.CFG0={set:"banco",curso:4,area:"mates",tema:"todos",equipos:4,alumnos:24,propias:"",nombres:[]};
+J.config=function(){let c;try{c=Object.assign({},J.CFG0,JSON.parse(localStorage.getItem("juegos:config")||"{}"));}catch(e){c=Object.assign({},J.CFG0);}
+ if(c.set!=="propias")c.set="banco";return c;};
 J.guarda=function(c){localStorage.setItem("juegos:config",JSON.stringify(c));};
 J.barajar=function(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 // preguntas propias: una por línea «pregunta | correcta | otra | otra | otra»
 J.leePropias=function(t){return (t||"").split(/\n/).map(l=>l.split("|").map(x=>x.trim())).filter(x=>x.length>=3&&x[0]&&x[1]);};
+// --- Banco de preguntas por curso, asignatura y tema (banco/banco-4.js) ---
+// idioma de las preguntas: pestaña ES/CA de la entrada (se guarda en este aparato)
+J.idioma=function(i){try{if(i)localStorage.setItem("juegos:idioma",i);return localStorage.getItem("juegos:idioma")==="ca"?"ca":"es";}catch(e){return "es";}};
+J.curso=function(c){const n=(c||J.config()).curso;return (J.idioma()==="ca"&&(window.BANCO_CA||{})[n])||(window.BANCO||{})[n]||null;};
+J.area=function(c){c=c||J.config();const b=J.curso(c);return b?(b.areas.find(a=>a.id===c.area)||b.areas[0]):null;};
+J.temas=function(c){c=c||J.config();const a=J.area(c);if(!a)return [];return c.tema==="todos"?a.temas:a.temas.filter(t=>t.id===c.tema);};
+J.items=function(c,tipo){c=c||J.config();if(c.set==="propias")return [];return J.barajar([].concat(...J.temas(c).map(t=>t[tipo]||[])));};
+J.cuenta=function(c,tipo){c=c||J.config();if(tipo==="test")return J.preguntas(c).length;return J.temas(c).reduce((n,t)=>n+(t[tipo]||[]).length,0);};
 J.preguntas=function(c){c=c||J.config();
- const base=c.set==="propias"?J.leePropias(c.propias):(J.SETS[c.set]||J.SETS.mates).preguntas;
- return base.map(q=>{const ops=J.barajar(q.slice(1));return {p:q[0],ops,ok:ops.indexOf(q[1])};});};
-J.nombreSet=function(c){c=c||J.config();return c.set==="propias"?"Preguntas propias":(J.SETS[c.set]||J.SETS.mates).nombre;};
+ if(c.set==="propias"||!J.curso(c)){const base=c.set==="propias"?J.leePropias(c.propias):J.SETS.mates.preguntas;
+  return J.barajar(base.map(q=>{const ops=J.barajar(q.slice(1));return {p:q[0],ops,ok:ops.indexOf(q[1])};}));}
+ let l=J.items(c,"test").filter(q=>q.o.length<=4).map(q=>{const ops=J.barajar(q.o);return {p:q.q,ops,ok:ops.indexOf(q.o[q.a]),x:q.x};});
+ if(l.length<10)l=l.concat(J.items(c,"vf").map(v=>({p:v.q,ops:J.idioma()==="ca"?["Vertader","Fals"]:["Verdadero","Falso"],ok:v.v?0:1,x:v.x})));
+ return l;};
+J.nombreSet=function(c){c=c||J.config();const ca=J.idioma()==="ca";if(c.set==="propias")return ca?"Preguntes pròpies":"Preguntas propias";const a=J.area(c);if(!a)return "Preguntas";
+ const t=c.tema==="todos"?(ca?"Tots els temes":"Todos los temas"):(a.temas.find(t=>t.id===c.tema)||{n:""}).n;return a.n+" · "+t;};
 // --- piezas de pantalla ---
 J.respuestas=function(cont,q,alTocar){
- cont.innerHTML=q.ops.map((o,i)=>`<button class="resp r${i}" data-i="${i}">${J.FORMA[J.FORMAS[i]]}<span>${o}</span><span class="ok">✓</span></button>`).join("");
+ cont.innerHTML=q.ops.map((o,i)=>`<button class="resp r${i}" data-i="${i}">${J.FORMA[J.FORMAS[i]]}<span>${o}</span><span class="ok">${J.ICO.ok}</span></button>`).join("");
  if(alTocar) cont.querySelectorAll(".resp").forEach(b=>b.onclick=()=>alTocar(+b.dataset.i,b));
 };
 J.marcaBuena=function(cont,ok){cont.querySelectorAll(".resp").forEach((b,i)=>{b.classList.toggle("buena",i===ok);b.classList.toggle("apaga",i!==ok);});};
@@ -67,9 +84,9 @@ J.reloj=function(el,seg,alAcabar){
  el.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#eadcc6" stroke-width="9"/><circle class="arco" cx="50" cy="50" r="44" fill="none" stroke="#e8622a" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b>${seg}</b>`;
  const arco=el.querySelector(".arco"),num=el.querySelector("b"),t0=performance.now();let vivo=true;
  (function paso(){if(!vivo)return;const t=(performance.now()-t0)/1000,q=Math.max(0,seg-t);
-  arco.setAttribute("stroke-dashoffset",(276.5*(1-q/seg)).toFixed(1));num.textContent=Math.ceil(q);
+  arco.setAttribute("stroke-dashoffset",(276.5*(1-q/seg)).toFixed(1));const sq=Math.ceil(q);if(sq!==num._u){if(sq<=5&&sq>0&&num._u!==undefined)J.son&&J.son("tic");num._u=sq;}num.textContent=sq;
   arco.setAttribute("stroke",q<=5?"#e0533d":"#e8622a");
-  if(q<=0){vivo=false;alAcabar&&alAcabar();return;}requestAnimationFrame(paso);})();
+  if(q<=0){vivo=false;J.son&&J.son("fin");alAcabar&&alAcabar();return;}requestAnimationFrame(paso);})();
  return {parar(){vivo=false;}};
 };
 J.pinta=function(r){MASCOTA.pintar(r);};
@@ -97,7 +114,8 @@ J.resultados=function(cont,eq,costado,alRepetir){
   setTimeout(()=>{ if(puesto(e)===0) J.reac(m,"felicita",{cara:"super"}); else if(puesto(e)===peor&&peor>0) J.reac(m,"preocupado"); else J.reac(m,"espera",{cara:"feliz"}); },700+k*120);});
  const r=cont.querySelector("#rep");if(r)r.onclick=alRepetir;
  setTimeout(()=>J.purpurinaEn(cont.querySelectorAll('.esc')),650);
- if(peor>0){const ult=orden.filter(e=>puesto(e)===peor).map(e=>e.nombre).join(' y ');const m=document.createElement('p');m.className='animo-fin';m.textContent=ult+': '+J.animo('final');cont.querySelector('.podio').after(m);J.entra(m,1400);}
+ setTimeout(()=>J.son&&J.son("aplauso"),500);setTimeout(()=>J.son&&J.son("nivel"),300);
+ if(peor>0){const ult=orden.filter(e=>puesto(e)===peor).map(e=>e.nombre).join(J.idioma()==='ca'?' i ':' y ');const m=document.createElement('p');m.className='animo-fin';m.textContent=ult+': '+J.animo('final');cont.querySelector('.podio').after(m);J.entra(m,1400);}
 };
 J.estiloResultados=`.res{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding-top:10px}
 .podio{display:flex;align-items:flex-end;justify-content:center;gap:22px;height:100%}
@@ -126,7 +144,7 @@ J.purpurina=function(puntos,o){o=o||{};
   P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,vida:4.5+R()*2.5,purp,
    c:purp?ORO[i%ORO.length]:COL[i%COL.length],w:purp?2+R()*2.5:7+R()*6,h:purp?0:4+R()*4,
    rot:R()*6.28,vr:(R()-.5)*12,fase:R()*6.28,vf:6+R()*8,bal:R()*6.28});}}
- puntos.forEach(([px,py],k)=>setTimeout(()=>estalla(px,py,o.n||90,o.fuerza||(H*1.25)),k*160));
+ J.son&&J.son("genial");puntos.forEach(([px,py],k)=>setTimeout(()=>{J.son&&J.son("pop");estalla(px,py,o.n||90,o.fuerza||(H*1.25));},k*160));
  // segunda tanda: lluvia suave desde arriba
  setTimeout(()=>{for(let i=0;i<(o.lluvia??110);i++){const purp=R()<.5;P.push({x:R()*W,y:-20-R()*H*.6,vx:(R()-.5)*40,vy:40+R()*60,t:0,vida:7,purp,c:purp?ORO[i%4]:COL[i%8],w:purp?2+R()*2.5:7+R()*6,h:purp?0:4+R()*4,rot:R()*6.28,vr:(R()-.5)*8,fase:R()*6.28,vf:5+R()*6,bal:R()*6.28});}},650);
  let t0=performance.now(),tp=t0;
@@ -153,10 +171,33 @@ J.APOYO={
  acierto:["¡Eso es! ¡Vas remontando!","¡Muy bien! Sigue así y subirás.","¡Genial! Se nota que te esfuerzas.","¡Bien hecho! Paso a paso se llega lejos."],
  equipo:["¡Ánimo, {e}! ¡Aún podéis remontar!","¡Vamos, {e}! La siguiente es vuestra.","¡{e}, no os rindáis! Todo puede cambiar.","¡Fuerza, {e}! Juntos lo conseguís."],
  final:["¡Gran esfuerzo! Hoy habéis aprendido mucho.","¡Lo habéis dado todo! La próxima, a por el podio.","¡Qué bien habéis luchado hasta el final!"]};
-J.animo=function(tipo,eq){const l=J.APOYO[tipo];return l[Math.floor(Math.random()*l.length)].replace(/\{e\}/g,eq||"");};
+J.animo=function(tipo,eq){if(tipo==="fallo"&&J.son)J.son("err");const l=(J.idioma()==="ca"&&J.APOYO_CA?J.APOYO_CA:J.APOYO)[tipo];return l[Math.floor(Math.random()*l.length)].replace(/\{e\}/g,eq||"");};
 J.bocadillo=function(el,txt,col,lado){if(!el)return;const b=document.createElement("div");b.className="bocata"+(lado?" "+lado:"");b.textContent=txt;if(col)b.style.setProperty("--bc",col);
  if(getComputedStyle(el).position==="static")el.style.position="relative";el.appendChild(b);
  const T=y=>lado==="der"?`translate(${-y}px,-50%)`:`translate(-50%,${y}px)`;
  b.animate([{opacity:0,transform:T(10)+" scale(.6)"},{opacity:1,transform:T(0)+" scale(1.06)",offset:.12},{opacity:1,transform:T(0)+" scale(1)",offset:.2},{opacity:1,transform:T(-2)+" scale(1)",offset:.85},{opacity:0,transform:T(-8)+" scale(.95)"}],{duration:3600,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>b.remove();};
+// --- piezas comunes de los juegos por equipos ---
+J.equiposDe=function(c){c=c||J.config();const n=Math.max(2,c.equipos|0),nom=c.nombres||[];
+ const EQ=Array.from({length:n},(_,i)=>{const e=J.equipo(i),p=(nom[i]||"").trim();if(p){e.nombre=p;e.propio=true;}e.pts=0;return e;});
+ // con muchos equipos, las mascotas se hacen más pequeñas para que quepan todas
+ const R=document.documentElement;R.classList.toggle("muchos",n>4);
+ R.style.setProperty("--tm",n<=6?"clamp(80px,6.5vw,120px)":n<=8?"clamp(64px,5.2vw,100px)":n<=12?"clamp(52px,4vw,80px)":"clamp(40px,3vw,62px)");
+ return EQ;};
+// frase de turno: «Juegan los Rojos» o, si el equipo ha puesto nombre a su mascota, «Juega Chispa»
+J.turno=function(tipo,e){const ca=J.idioma()==="ca",p=e.propio,n=e.nombre;
+ const T={juegan:ca?(p?"Juga ":"Juguen els "):(p?"Juega ":"Juegan los "),contestan:ca?(p?"Respon ":"Responen els "):(p?"Contesta ":"Contestan los "),
+  ordenan:ca?(p?"Ordena ":"Ordenen els "):(p?"Ordena ":"Ordenan los "),rebote:ca?(p?"Rebot per a ":"Rebot per als "):(p?"Rebote para ":"Rebote para los "),
+  roba:ca?"Pren la pregunta: ":"Roba la pregunta: "};return T[tipo]+n;};
+J.filaEquipos=function(EQ,turno,todos){return `<div class="equipos">${EQ.map((e,i)=>{const t=todos||i===turno;return `<div class="eq${t?"":" fuera"}"><i data-m="${e.masc} ${t?"pensando":"feliz"} 150"></i><div class="pl" style="background:${e.col}">${e.nombre} · <b>${e.pts}</b></div></div>`;}).join("")}</div>`;};
+J.suma=function(cont,EQ,i,pts){EQ[i].pts+=pts;const b=cont.querySelectorAll(".eq .pl b")[i];if(b)b.textContent=EQ[i].pts;const m=cont.querySelectorAll(".eq i")[i];if(pts>0){J.reac(m,"felicita");J.son&&J.son("ok");}};
+J.portada=function(cont,titulo,texto,EQ,boton,alEmpezar){
+ cont.innerHTML=`<div class="inicio"><h1>${titulo}</h1><p>${texto}</p>
+  <div class="equipos" style="margin-top:10px">${EQ.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 150"></i><div class="pl" style="background:${e.col}">${e.nombre}</div></div>`).join("")}</div>
+  <button class="bt" id="go">${boton}</button></div>`;
+ J.pinta(cont);cont.querySelector("#go").onclick=alEmpezar;};
+J.sinNada=function(cont,que){cont.innerHTML=`<div class="inicio"><h1>No hay ${que} en este tema</h1><p>Vuelve a la entrada y elige otro tema o «Todos los temas».</p><a href="index.html"><button class="bt">Volver</button></a></div>`;};
+J.decir=function(txt,lang){try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||"en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
 window.J=J;
 })();
+// textos en catalán: se cargan después de juegos.js
+document.write('<script src="trad-ca.js"><\/script><script src="sonidos.js"><\/script>');

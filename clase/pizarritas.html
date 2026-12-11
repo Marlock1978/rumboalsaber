@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Pizarritas · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.tipo{font-size:clamp(18px,1.5vw,26px);color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.oir{align-self:flex-start;min-height:72px;padding:0 30px;border-radius:38px;background:var(--c2);color:#fff;font-size:clamp(20px,1.7vw,30px);font-weight:900;box-shadow:0 6px 0 #1f5aa3}
+.sol{padding:clamp(16px,2vh,28px) clamp(22px,2.4vw,40px);border-radius:26px;background:#e8f6ee;border:4px solid var(--verde)}
+.sol b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(34px,3.6vw,70px);color:#1d7a4b;line-height:1.1}
+.sol span{display:block;margin-top:6px;font-size:clamp(17px,1.3vw,24px);color:var(--suave)}
+.marca{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.marca>span{font-size:clamp(18px,1.5vw,26px);font-weight:900}
+.mq{min-height:66px;padding:0 26px;border-radius:34px;border:4px solid var(--ce);color:var(--ce);background:#fff;font-size:clamp(18px,1.5vw,26px);font-weight:900;transition:background .3s,color .3s}
+.mq.on{background:var(--ce);color:#fff}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Pizarritas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), EQ=J.equiposDe(c), j=document.getElementById("j"), cont=document.getElementById("cont");
+document.getElementById("kk").textContent="Pizarritas · "+J.nombreSet(c);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+const INGLES=c.area==="angles";
+// mezcla de preguntas de respuesta escrita: números, palabras y verdadero o falso
+const N=J.items(c,"num").map(x=>({t:"num",q:x.q,a:String(x.a).replace(".",","),x:x.x})),
+ E=J.items(c,"escribe").filter(x=>x.a.length).map(x=>({t:"esc",q:x.q,a:x.a[0],say:x.say,x:x.x})),
+ V=J.items(c,"vf").map(x=>({t:"vf",q:x.q,a:x.v?"Verdadero":"Falso",x:x.x}));
+const PR=[];{const fuentes=[N,E,V].filter(f=>f.length);let k=0;while(PR.length<10&&fuentes.some(f=>f.length)){const f=fuentes[k++%fuentes.length];if(f.length)PR.push(f.shift());}}
+let n=0, reloj=null, costado=[];
+const TIPO={num:"Escribid el número",esc:"Escribid la respuesta",vf:"¿Verdadero o falso?"};
+function inicio(){
+ if(PR.length<3){J.sinNada(j,"preguntas de respuesta escrita");return;}
+ J.portada(j,"Pizarritas",`Cada equipo, con un papel o una pizarrita. Sale la pregunta y todos escriben a la vez. Cuando acabe el tiempo, levantad la respuesta: cada equipo que acierte gana 100 puntos.`,EQ,`Empezar · ${PR.length} preguntas`,pregunta);}
+function pregunta(){
+ const q=PR[n];cont.textContent=`Pregunta ${n+1} de ${PR.length}`;
+ j.innerHTML=`<div class="tipo">${TIPO[q.t]}</div><div class="enun"><h1>${q.q}</h1><div class="reloj" id="rl"></div></div>
+  ${q.say?`<button class="oir" id="oir">${J.ICO.sonido}<span>Escuchar</span></button>`:""}
+  <div class="pie"><button class="bt nar" id="ver">Mostrar la respuesta</button></div>${J.filaEquipos(EQ,0,true)}`;
+ J.pinta(j);J.entra(j.querySelector(".enun"));
+ if(q.say){const o=document.getElementById("oir");o.onclick=()=>J.decir(q.say,INGLES?"en-GB":"es-ES");setTimeout(()=>J.decir(q.say,INGLES?"en-GB":"es-ES"),600);}
+ reloj=J.reloj(document.getElementById("rl"),q.t==="vf"?15:30,()=>respuesta());
+ document.getElementById("ver").onclick=()=>respuesta();}
+function respuesta(){
+ reloj&&reloj.parar();const q=PR[n], acierto=new Set();
+ const ver=document.getElementById("ver");if(!ver)return;ver.parentNode.remove();
+ const d=document.createElement("div");d.innerHTML=`<div class="sol"><b>${q.a}</b>${q.x?`<span>${q.x}</span>`:""}</div>
+  <div class="marca" style="margin-top:16px"><span>¿Quién ha acertado?</span>${EQ.map((e,i)=>`<button class="mq" style="--ce:${e.col}" data-i="${i}">${e.nombre}</button>`).join("")}
+  <button class="bt" id="sig" style="margin-left:auto">${n+1<PR.length?"Siguiente"+J.ICO.sig:"Ver resultados"}</button></div>`;
+ j.insertBefore(d,j.querySelector(".equipos"));J.entra(d);
+ d.querySelectorAll(".mq").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.toggle("on");b.classList.contains("on")?acierto.add(i):acierto.delete(i);});
+ document.getElementById("sig").onclick=()=>{
+  acierto.forEach(i=>J.suma(j,EQ,i,100));
+  if(acierto.size<EQ.length)costado.push({p:q.q,mal:EQ.length-acierto.size,total:EQ.length});
+  setTimeout(()=>{n++;n<PR.length?pregunta():fin();},acierto.size?900:0);};}
+function fin(){cont.textContent="Resultados";costado.sort((a,b)=>b.mal-a.mal);
+ J.resultados(j,EQ,costado.slice(0,4),null);
+ j.querySelectorAll(".cf b").forEach((b,i)=>b.textContent=`${costado[i].total-costado[i].mal} de ${costado[i].total} equipos aciertan`);}
+inicio();
+</script>
+</body></html>

@@ -4,63 +4,280 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
 <style>
-.app{overflow:auto}
-.cab{display:flex;align-items:flex-end;gap:40px;margin-top:6px}
-.cab h1{font-size:clamp(44px,4.6vw,84px);line-height:1}
-.cab p{font-size:clamp(18px,1.4vw,26px);color:var(--suave);max-width:760px;margin-top:10px}
-.cab .masc-fila{display:flex;gap:6px;margin-left:auto}
-.preg{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.preg>b{font-size:22px;margin-right:8px}
-.op{height:62px;padding:0 26px;border-radius:32px;background:#fff;border:3px solid var(--borde);font-size:21px;font-weight:900;transition:background .3s,border-color .3s,color .3s}
+.app{overflow:auto;height:auto;min-height:100vh}
+body{overflow:auto}
+/* cabecera: grupo del profesorado + etiqueta CLASE + logo */
+.cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,3vw,60px)}
+.cab .izq{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1vw,16px)}
+.cab .izq .k{font-size:clamp(14px,1.2vw,20px);font-weight:900;letter-spacing:.14em;color:var(--naranja);text-transform:uppercase}
+.cab .grupo{width:100%;max-width:640px;height:auto;display:block}
+.cab .marca{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.6vw,26px)}
+.cab .lg{display:flex;flex-direction:column;gap:0;width:clamp(260px,34vw,620px)}
+.cab .etq{width:34%;height:auto;margin-left:49.5%;margin-bottom:-4.2%;position:relative;z-index:1;transform-origin:50% 50%;animation:etq 1.1s var(--sal) both .25s}
+.cab .logo{width:100%;height:auto}
+.cab p{font-size:clamp(18px,1.4vw,26px);color:var(--suave);max-width:620px;text-align:center}
+/* pestaña de idioma */
+.idioma{position:absolute;top:clamp(12px,1.4vw,24px);right:clamp(12px,1.6vw,30px);z-index:20;display:flex;background:#fff;border:3px solid var(--borde);border-radius:40px;padding:5px;box-shadow:0 6px 18px rgba(60,40,20,.12)}
+.idioma button{min-width:72px;min-height:52px;border-radius:30px;font-size:20px;font-weight:900;color:var(--suave);background:none;border:0;transition:background .3s,color .3s}
+.idioma button.on{background:var(--tinta);color:#fff}
+@keyframes etq{from{opacity:0;transform:translateY(-14px) rotate(-6deg) scale(.9)}to{opacity:1;transform:none}}
+/* selector */
+.sel{margin-top:clamp(12px,1.4vw,22px);padding:clamp(14px,1.3vw,22px) clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:12px}
+/* desplegables: curso → asignatura → tema */
+.elige{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(200px,1fr) minmax(260px,2fr) 130px;gap:clamp(10px,1.2vw,20px);align-items:end}
+.elige label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.elige label>span{font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--naranja)}
+.elige select,.elige input,.num input{height:56px;border:3px solid var(--borde);border-radius:18px;font:900 19px Nunito,Arial;color:var(--oscuro);
+ background:linear-gradient(180deg,#fff,var(--crema) 80%);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--borde),0 8px 14px -8px rgba(80,40,10,.25);outline:none;transition:border-color .2s,box-shadow .12s,transform .12s}
+.elige select{appearance:none;-webkit-appearance:none;padding:0 46px 0 16px;cursor:pointer;text-overflow:ellipsis;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8622a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/22px no-repeat,linear-gradient(180deg,#fff,var(--crema) 80%)}
+.elige select:focus,.elige input:focus,.num input:focus{border-color:var(--naranja)}
+.elige select:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #fff,0 2px 0 var(--borde)}
+.elige input,.num input{text-align:center;padding:0 6px;-moz-appearance:textfield}
+.num input{width:84px;font-size:24px}
+.elige input::-webkit-inner-spin-button,.num input::-webkit-inner-spin-button{opacity:.5}
+@media (max-width:980px){.elige{grid-template-columns:1fr 1fr}.elige .ancho{grid-column:1/-1}}
+.fila{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fila>b{font-size:22px;min-width:130px}
+.op{min-height:60px;padding:0 24px;border-radius:32px;background:#fff;border:3px solid var(--borde);font-size:20px;font-weight:900;transition:background .3s,border-color .3s,color .3s}
 .op.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.propias{display:none;margin-top:14px}
-.propias.ver{display:block}
-.propias textarea{width:100%;height:150px;border:3px solid var(--borde);border-radius:20px;padding:16px 20px;font:700 20px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical}
-.juegos{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.4vw,26px);padding-bottom:30px}
-.jg{display:flex;flex-direction:column;padding:26px 26px 24px;min-height:360px}
-.jg .ilu{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:2px;margin-bottom:14px}
-.jg h2{font-size:clamp(28px,2.2vw,40px)}
-.jg p{font-size:clamp(17px,1.15vw,21px);color:var(--suave);margin-top:8px;flex:1}
-.jg .et{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
-.jg .et span{font-size:16px;font-weight:900;padding:6px 14px;border-radius:18px;background:var(--crema)}
-.jg .et span.net{background:#fff4e8;color:#b4521d}
-.jg .bt{width:100%}
+.op[disabled]{opacity:.45;cursor:default}
+.op small{font-size:14px;font-weight:800;opacity:.8;margin-left:6px}
+.temas .op{min-height:54px;font-size:18px;padding:0 18px;margin:3px 0}
+.ajustes{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-left:auto}
 .num{display:flex;align-items:center;gap:10px}
 .num button{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--borde);font-size:30px;font-weight:900}
-.num b{min-width:44px;text-align:center;font-size:28px}
-@media (max-width:1100px){.juegos{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.juegos{grid-template-columns:1fr}.cab .masc-fila{display:none}}
-</style></head><body>
+.num b{min-width:40px;text-align:center;font-size:26px}
+.num span{font-size:20px;font-weight:900}
+.propias{display:none}
+.propias.ver{display:block}
+.propias textarea{width:100%;height:150px;border:3px solid var(--borde);border-radius:20px;padding:16px 20px;font:700 20px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical}
+/* juegos */
+.grupoj{margin-top:clamp(22px,2.4vw,40px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.grupoj h2{font-size:clamp(28px,2.4vw,44px)}
+.grupoj span{font-size:20px;color:var(--suave);font-weight:800}
+.juegos{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.4vw,26px)}
+.jg{display:flex;flex-direction:column;padding:24px 24px 22px;min-height:340px;transition:opacity .4s}
+.jg.no{opacity:.45}
+.jg .ilu{height:110px;display:flex;align-items:flex-end;justify-content:center;gap:2px;margin-bottom:12px}
+.jg h3{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(26px,2vw,36px);letter-spacing:-.02em}
+.jg p{font-size:clamp(17px,1.1vw,20px);color:var(--suave);margin-top:8px;flex:1}
+.jg .et{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.jg .et span{font-size:15px;font-weight:900;padding:6px 12px;border-radius:18px;background:var(--crema)}
+.jg .et span.hay{background:#e8f6ee;color:#1d7a4b}
+.jg .et span.nohay{background:#fdeceb;color:#b03a2e}
+.jg .et span.net{background:#fff4e8;color:#b4521d}
+.jg .bt{width:100%;background-color:var(--ac,var(--naranja));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12),0 6px 0 var(--ac2,var(--naranja2)),0 12px 18px -6px rgba(40,30,20,.35)}
+.jg .bt:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 var(--ac2,var(--naranja2)),0 3px 6px -2px rgba(40,30,20,.3)}
+/* equipos: las mascotas se unen dando un saltito */
+.equiposC{margin-top:clamp(14px,2vw,30px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px)}
+.equiposC .cabe{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.equiposC h2{font-size:clamp(26px,2.2vw,40px)}
+.equiposC .cabe .aviso{flex:1;min-width:220px}
+.mascs{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,26px);margin-top:12px;justify-content:center}
+.mq{display:flex;flex-direction:column;align-items:center;width:clamp(120px,9vw,160px)}
+.mq .sal{width:clamp(96px,7vw,130px);height:clamp(96px,7vw,130px)}
+.mq .sal i{width:100%;height:100%}
+.mq input{width:100%;margin-top:4px;text-align:center;border:3px solid var(--borde);border-radius:18px;padding:8px 6px;font:900 17px Nunito,Arial;color:#fff;background:var(--ce);outline:none}
+.mq input::placeholder{color:rgba(255,255,255,.85)}
+.mq input:focus{border-color:var(--oscuro)}
+.mq.llega .sal{animation:llega .9s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both,saltito .55s ease-in-out calc(var(--d,0s) + .85s) 2}
+.mq.va{animation:va .35s ease-in both}
+@keyframes llega{0%{opacity:0;transform:translateY(40px) scale(.2)}60%{opacity:1;transform:translateY(-6px) scale(1.12)}100%{transform:none}}
+@keyframes saltito{0%,100%{transform:none}40%{transform:translateY(-22px) scaleY(1.04)}70%{transform:translateY(2px) scaleY(.94)}}
+@keyframes va{to{opacity:0;transform:scale(.3) translateY(30px)}}
+/* ayuda: cómo se conecta cada jugador */
+.ayuda{margin-top:clamp(14px,2vw,30px);padding:0;overflow:hidden}
+.ayuda summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:clamp(16px,1.6vw,24px) clamp(18px,1.8vw,30px)}
+.ayuda summary::-webkit-details-marker{display:none}
+.ayuda summary h2{font-size:clamp(24px,2vw,36px);flex:1}
+.ayuda summary .ico{width:30px;height:30px;color:var(--naranja);transition:transform .3s}
+.ayuda[open] summary .flecha{transform:rotate(90deg)}
+.ayuda .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(14px,2vw,36px);padding:0 clamp(18px,1.8vw,30px) clamp(18px,1.8vw,30px)}
+.ayuda h3{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,1.7vw,30px);margin-bottom:10px}
+.ayuda ol{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:10px}
+.ayuda li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;font-size:clamp(17px,1.2vw,21px)}
+.ayuda li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 var(--naranja2)}
+.ayuda .bloque{background:var(--crema);border-radius:22px;padding:clamp(14px,1.4vw,24px)}
+.ayuda code{font:900 1em Nunito,Arial;background:#fff;border:2px solid var(--borde);border-radius:10px;padding:1px 8px;color:var(--oscuro)}
+.ayuda .priv{margin-top:12px;font-size:16px;color:var(--suave);display:flex;gap:8px;align-items:center}
+.ayuda .priv .ico{width:20px;height:20px;color:var(--oscuro)}
+.ayuda .bt{margin-top:14px}
+@media (max-width:980px){.ayuda .cols{grid-template-columns:1fr}}
+.idioma .son{min-width:60px;display:inline-flex;align-items:center;justify-content:center;color:var(--oscuro)}.idioma .son .ico{width:26px;height:26px}
+/* botones con volumen y efecto de pulsar */
+.op,.num button{background-image:linear-gradient(180deg,#fff,var(--crema) 75%);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--borde),0 8px 14px -8px rgba(80,40,10,.28);transition:transform .12s ease-out,box-shadow .12s ease-out,background .3s,color .3s,border-color .3s}
+.op:active,.num button:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 var(--borde)}
+.op.on{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 #120c07,0 8px 14px -8px rgba(0,0,0,.4)}
+.op[disabled]{box-shadow:none;background-image:none}
+.idioma button{transition:transform .12s ease-out,background .3s,color .3s}.idioma button:active{transform:scale(.92)}
+.idioma button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 3px 0 #120c07}
+.pie{margin:34px 0 10px;font-size:17px;color:var(--suave);text-align:center}
+@media (max-width:1200px){.juegos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){.cab{grid-template-columns:1fr}.juegos{grid-template-columns:1fr 1fr}.ajustes{margin-left:0}}
+@media (max-width:640px){.juegos{grid-template-columns:1fr}}
+</style></head><body data-sin-trad>
 <div class="app">
- <div class="barra"><span class="k">Para el profesorado</span></div>
- <div class="cab"><div><h1>Juegos de clase</h1><p>Dad la lección y convertid sus preguntas en un juego para toda la clase.</p></div>
-  <div class="masc-fila"><i data-m="nube blanco feliz 110 vinilo punto"></i><i data-m="estrella amarillo super 110"></i><i data-m="gota rosa acierto 110 vinilo grande"></i><i data-m="bola azul pensando 110"></i></div></div>
- <div class="preg"><b>Preguntas:</b><span id="sets"></span>
-  <span class="num" style="margin-left:auto"><b style="min-width:0;font-size:20px">Equipos</b><button id="eqm">−</button><b id="eq">4</b><button id="eqp">+</button></span>
-  <span class="num"><b style="min-width:0;font-size:20px">Alumnos</b><button id="alm">−</button><b id="al">24</b><button id="alp">+</button></span></div>
- <div class="propias" id="propias"><textarea id="txt" placeholder="Una pregunta por línea: pregunta | respuesta correcta | otra | otra | otra&#10;¿Cuánto es 3 × 4? | 12 | 7 | 34 | 10"></textarea>
-  <div class="aviso" id="cuenta" style="margin-top:8px"></div></div>
- <div class="juegos">
-  <div class="jg tarj"><div class="ilu"><i data-m="estrella coral super 100"></i><i data-m="bola azul acierto 100"></i></div><h2>Gran Reto</h2><p>Concurso por equipos en la pizarra. Pregunta grande, cuatro colores y cuenta atrás.</p><div class="et"><span>2 a 4 equipos</span><span>Solo la pizarra</span></div><a href="gran-reto.html"><button class="bt">Jugar</button></a></div>
-  <div class="jg tarj"><div class="ilu"><i data-m="nube turquesa feliz 100 vinilo punto"></i><i data-m="gema morado pensando 100"></i></div><h2>Reto con tabletas</h2><p>Cada alumno contesta en su tableta. Puntos por acertar y por rapidez.</p><div class="et"><span>1 por alumno</span><span class="net" id="netTab">Prueba en este ordenador</span></div><a href="tabletas.html"><button class="bt">Crear sala</button></a></div>
-  <div class="jg tarj"><div class="ilu"><i data-m="gota verde acierto 100"></i><i data-m="malvavisco amarillo nervioso 100 vinilo punto"></i></div><h2>Carrera de equipos</h2><p>Cada acierto hace avanzar la mascota del equipo. Gana quien llega antes a la meta.</p><div class="et"><span>2 a 4 equipos</span><span>Solo la pizarra</span></div><a href="carrera.html"><button class="bt">Jugar</button></a></div>
-  <div class="jg tarj"><div class="ilu"><i data-m="gelatina naranja oh 100"></i><i data-m="brote verde feliz 100 vinilo grande"></i></div><h2>Ruleta de la clase</h2><p>Elige al azar quién contesta. No repite hasta que salen todos.</p><div class="et"><span>Número de lista</span><span>Sin nombres</span></div><a href="ruleta.html"><button class="bt">Girar</button></a></div>
- </div>
+ <div class="idioma" role="group" aria-label="Idioma"><button data-l="es" title="Castellano">ES</button><button data-l="ca" title="Català">CA</button><button class="son" id="son" title="Sonido"></button></div>
+ <header class="cab" style="margin-top:clamp(20px,2.4vw,44px)">
+  <div class="izq"><span class="k" data-i="prof">Para el profesorado</span>
+  <img class="grupo" src="img/profesorado-grupo.webp" alt="El profesorado de Rumbo al Saber" width="1000" height="843"></div>
+  <div class="marca">
+   <div class="lg"><img class="etq" src="img/etiqueta-clase.webp" alt="Clase" width="700" height="226">
+   <img class="logo" src="img/logo_rumbo.webp" alt="Rumbo al Saber"></div>
+   <p data-i="lema">Elegid curso, asignatura y tema, y convertid la lección en un juego para toda la clase.</p>
+  </div>
+ </header>
+
+ <details class="ayuda tarj" id="ayuda">
+  <summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+   <h2 data-i="ayT">Cómo se conecta cada jugador</h2><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+  <div class="cols">
+   <div class="bloque"><h3 data-i="ay1T">En la pizarra, por equipos</h3><ol>
+    <li data-i="ay1a">No hace falta ningún aparato: se juega en la pizarra digital.</li>
+    <li data-i="ay1b">Elegid cuántos equipos hay y poned nombre a cada mascota.</li>
+    <li data-i="ay1c">Elegid asignatura y tema, y pulsad «Jugar» en un juego.</li>
+    <li data-i="ay1d">Cada equipo contesta en voz alta o en papel cuando le toca.</li></ol></div>
+   <div class="bloque"><h3 data-i="ay2T">Con tabletas: sala privada</h3><ol>
+    <li data-i="ay2a">El docente pulsa «Crear sala privada». En la pizarra sale un código de 4 cifras.</li>
+    <li><span data-i="ay2b">Cada alumno abre en su tableta esta dirección:</span>&nbsp;<code id="dirTab"></code></li>
+    <li data-i="ay2c">Escribe el código de la sala. Sin el código no se puede entrar.</li>
+    <li data-i="ay2d">Pone su número de lista (sin nombre) y elige su mascota.</li>
+    <li data-i="ay2e">Cuando estén todos dentro, el docente pulsa «Empezar».</li></ol>
+    <p class="priv"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i="ayPriv">Cada partida tiene su propio código. La sala se cierra al salir el docente y no se guarda nada.</span></p>
+    <a href="tabletas.html"><button class="bt" data-i="ayBt">Crear sala privada</button></a></div>
+  </div>
+ </details>
+
+ <section class="equiposC tarj">
+  <div class="cabe"><h2 data-i="losEq">Los equipos</h2><span class="aviso" data-i="eqAviso">Cada equipo puede poner nombre a su mascota.</span>
+   <span class="num"><span data-i="equipos">Equipos</span><button id="eqm" aria-label="Menos equipos">−</button><input id="eq" type="number" inputmode="numeric" min="2" aria-label="Número de equipos"><button id="eqp" aria-label="Más equipos">+</button></span></div>
+  <div class="mascs" id="mascs"></div>
+ </section>
+
+ <section class="sel tarj">
+  <div class="elige">
+   <label><span data-i="curso">Curso</span><select id="cursos"></select></label>
+   <label><span data-i="asig">Asignatura</span><select id="areas"></select></label>
+   <label class="ancho"><span data-i="tema">Tema</span><select id="temas"></select></label>
+   <label class="cifra"><span data-i="alumnos">Alumnos</span><input id="al" type="number" inputmode="numeric" min="2" max="40"></label>
+  </div>
+  <div class="propias" id="propias"><textarea id="txt" placeholder="Una pregunta por línea: pregunta | respuesta correcta | otra | otra | otra&#10;¿Cuánto es 3 × 4? | 12 | 7 | 34 | 10"></textarea>
+   <div class="aviso" id="cuenta" style="margin-top:8px"></div></div>
+  <span class="aviso" id="resumen" hidden></span>
+ </section>
+
+ <div class="grupoj"><h2 data-i="g1">En la pizarra, por equipos</h2><span data-i="g1s">Sin aparatos para los alumnos</span></div>
+ <div class="juegos" id="jPiz"></div>
+ <div class="grupoj"><h2 data-i="g2">Con tabletas y herramientas</h2><span data-i="g2s">Cada alumno en su tableta, o para repartir turnos</span></div>
+ <div class="juegos" id="jTab"></div>
+ <p class="pie" data-i="pie">No se guarda nada de los alumnos: solo vuestra elección, en este aparato.</p>
 </div>
 <script src="mascotas.js"></script>
 <script src="servidor.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script>
-const c=J.config(), S=Object.assign({},...Object.keys(J.SETS).map(k=>({[k]:J.SETS[k].nombre})),{propias:"Escribir las mías"});
-const sets=document.getElementById("sets"),pro=document.getElementById("propias"),txt=document.getElementById("txt"),cuenta=document.getElementById("cuenta");
-function pinta(){sets.innerHTML=Object.entries(S).map(([k,n])=>`<button class="op${c.set===k?" on":""}" data-k="${k}">${n}</button>`).join(" ");
- sets.querySelectorAll(".op").forEach(b=>b.onclick=()=>{c.set=b.dataset.k;J.guarda(c);pinta();});
- pro.classList.toggle("ver",c.set==="propias");document.getElementById("eq").textContent=c.equipos;document.getElementById("al").textContent=c.alumnos;
- const n=J.leePropias(c.propias).length;cuenta.textContent=n?`${n} preguntas listas.`:"Escribe al menos una pregunta con su respuesta correcta.";}
-txt.value=c.propias;txt.oninput=()=>{c.propias=txt.value;J.guarda(c);pinta();};
-const paso=(k,d,min,max)=>()=>{c[k]=Math.max(min,Math.min(max,c[k]+d));J.guarda(c);pinta();};
-eqm.onclick=paso("equipos",-1,2,4);eqp.onclick=paso("equipos",1,2,4);alm.onclick=paso("alumnos",-1,2,30);alp.onclick=paso("alumnos",1,2,30);
-if(window.SERVIDOR_SALAS)document.getElementById("netTab").textContent="Con internet";
-pinta();J.pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*90));
+const c=J.config();
+// textos en castellano y catalán (pestaña ES/CA de arriba a la derecha)
+const TX={
+ prof:["Para el profesorado","Per al professorat"],
+ lema:["Elegid curso, asignatura y tema, y convertid la lección en un juego para toda la clase.","Trieu curs, assignatura i tema, i convertiu la lliçó en un joc per a tota la classe."],
+ curso:["Curso","Curs"],asig:["Asignatura","Assignatura"],tema:["Tema","Tema"],equipos:["Equipos","Equips"],alumnos:["Alumnos","Alumnes"],
+ g1:["En la pizarra, por equipos","A la pissarra, per equips"],g1s:["Sin aparatos para los alumnos","Sense aparells per als alumnes"],
+ g2:["Con tabletas y herramientas","Amb tauletes i eines"],g2s:["Cada alumno en su tableta, o para repartir turnos","Cada alumne amb la seva tauleta, o per repartir torns"],
+ ayT:["Cómo se conecta cada jugador","Com es connecta cada jugador"],ay1T:["En la pizarra, por equipos","A la pissarra, per equips"],
+ ay1a:["No hace falta ningún aparato: se juega en la pizarra digital.","No cal cap aparell: es juga a la pissarra digital."],
+ ay1b:["Elegid cuántos equipos hay y poned nombre a cada mascota.","Trieu quants equips hi ha i poseu nom a cada mascota."],
+ ay1c:["Elegid asignatura y tema, y pulsad «Jugar» en un juego.","Trieu assignatura i tema, i premeu «Jugar» en un joc."],
+ ay1d:["Cada equipo contesta en voz alta o en papel cuando le toca.","Cada equip respon en veu alta o en paper quan li toca."],
+ ay2T:["Con tabletas: sala privada","Amb tauletes: sala privada"],
+ ay2a:["El docente pulsa «Crear sala privada». En la pizarra sale un código de 4 cifras.","El docent prem «Crear sala privada». A la pissarra surt un codi de 4 xifres."],
+ ay2b:["Cada alumno abre en su tableta esta dirección:","Cada alumne obre a la seva tauleta aquesta adreça:"],
+ ay2c:["Escribe el código de la sala. Sin el código no se puede entrar.","Escriu el codi de la sala. Sense el codi no s'hi pot entrar."],
+ ay2d:["Pone su número de lista (sin nombre) y elige su mascota.","Posa el seu número de llista (sense nom) i tria la seva mascota."],
+ ay2e:["Cuando estén todos dentro, el docente pulsa «Empezar».","Quan siguin tots a dins, el docent prem «Començar»."],
+ ayPriv:["Cada partida tiene su propio código. La sala se cierra al salir el docente y no se guarda nada.","Cada partida té el seu codi. La sala es tanca quan surt el docent i no es guarda res."],
+ ayBt:["Crear sala privada","Crear sala privada"],
+ losEq:["Los equipos","Els equips"],eqAviso:["Cada equipo puede poner nombre a su mascota.","Cada equip pot posar nom a la seva mascota."],nomPh:["Nombre","Nom"],
+ pie:["No se guarda nada de los alumnos: solo vuestra elección, en este aparato.","No es guarda res dels alumnes: només la vostra tria, en aquest aparell."],
+ prim:["de Primaria","de Primària"],pronto:["pronto","aviat"],mias:["Escribir las mías","Escriure les meves"],todos:["Todos los temas","Tots els temes"],
+ soloPreg:["Con preguntas propias solo funcionan los juegos de preguntas.","Amb preguntes pròpies només funcionen els jocs de preguntes."],
+ propias:["preguntas propias","preguntes pròpies"],listas:["preguntas listas.","preguntes a punt."],escribe:["Escribe al menos una pregunta con su respuesta correcta.","Escriu almenys una pregunta amb la seva resposta correcta."],
+ soloTemas:["Solo con temas","Només amb temes"],noHay:["No hay en este tema","No n'hi ha en aquest tema"],preguntas:["preguntas","preguntes"],
+ parejas:["juegos de parejas","jocs de parelles"],clasifica:["rondas","rondes"],ordena:["secuencias","seqüències"],
+ internet:["Con internet","Amb internet"],local:["Prueba en este ordenador","Prova en aquest ordinador"],
+ ph:["Una pregunta por línea: pregunta | respuesta correcta | otra | otra | otra\n¿Cuánto es 3 × 4? | 12 | 7 | 34 | 10","Una pregunta per línia: pregunta | resposta correcta | una altra | una altra | una altra\nQuant fa 3 × 4? | 12 | 7 | 34 | 10"],
+};
+const ca=()=>J.idioma()==="ca", T=k=>TX[k][ca()?1:0], L=(es,cat)=>ca()?cat:es;
+const JUEGOS=[
+ {g:"jPiz",id:"gran-reto",n:["Gran Reto","Gran Repte"],d:["Concurso por turnos con pregunta grande, cuatro colores y cuenta atrás. Si un equipo falla, otro roba.","Concurs per torns amb pregunta grossa, quatre colors i compte enrere. Si un equip falla, un altre li pren."],tipo:"test",min:4,m:["estrella coral super","bola azul acierto"],et:[["De 2 equipos en adelante","De 2 equips en endavant"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"carrera",n:["Carrera de equipos","Cursa d'equips"],d:["Cada acierto hace avanzar la mascota del equipo. Gana quien llega antes a la meta.","Cada encert fa avançar la mascota de l'equip. Guanya qui arriba abans a la meta."],tipo:"test",min:4,m:["gota verde acierto","malvavisco amarillo nervioso vinilo punto"],et:[["De 2 equipos en adelante","De 2 equips en endavant"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"parejas",n:["Parejas","Parelles"],d:["Memoria por equipos: dad la vuelta a dos cartas y encontrad las que van juntas. Si acertáis, repetís.","Memòria per equips: gireu dues cartes i trobeu les que van juntes. Si encerteu, repetiu."],tipo:"parejas",min:1,m:["gema morado pensando","nube turquesa feliz vinilo punto"],et:[["Memoria","Memòria"],["De 2 equipos en adelante","De 2 equips en endavant"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"clasifica",n:["Clasifica","Classifica"],d:["Sale una palabra y el equipo la manda a su grupo. Si falla, rebota al equipo siguiente.","Surt una paraula i l'equip l'envia al seu grup. Si falla, rebota a l'equip següent."],tipo:"clasifica",min:1,m:["brote verde feliz vinilo grande","bola azul pensando"],et:[["Por grupos","Per grups"],["De 2 equipos en adelante","De 2 equips en endavant"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"ordena",n:["Ordena","Ordena"],d:["Cada equipo toca los pasos en orden. Cuantos más ponga bien seguidos, más puntos.","Cada equip toca els passos en ordre. Com més en posi bé seguits, més punts."],tipo:"ordena",min:1,m:["gelatina naranja oh","estrella amarillo super"],et:[["Secuencias","Seqüències"],["De 2 equipos en adelante","De 2 equips en endavant"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"pizarritas",n:["Pizarritas","Pissarretes"],d:["Todos los equipos escriben la respuesta en un papel a la vez. Se enseña la solución y se marca quién acertó.","Tots els equips escriuen la resposta en un paper alhora. Es mostra la solució i es marca qui ha encertat."],tipo:"pizarritas",min:3,m:["malvavisco amarillo feliz vinilo punto","gota rosa acierto vinilo grande"],et:[["Todos a la vez","Tots alhora"],["Papel o pizarrita","Paper o pissarreta"]],b:["Jugar","Jugar"]},
+ {g:"jTab",id:"tabletas",n:["Reto con tabletas","Repte amb tauletes"],d:["Cada alumno contesta en su tableta. Puntos por acertar y por rapidez; el podio, al final.","Cada alumne respon a la seva tauleta. Punts per encertar i per rapidesa; el podi, al final."],tipo:"test",min:4,m:["nube turquesa feliz vinilo punto","gema morado pensando"],et:[["1 por alumno","1 per alumne"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"ruleta",n:["Ruleta de la clase","Ruleta de la classe"],d:["Elige al azar quién contesta. No repite hasta que salen todos.","Tria a l'atzar qui respon. No repeteix fins que surten tots."],tipo:"test",min:0,m:["gelatina naranja oh","brote verde feliz vinilo grande"],et:[["Número de lista","Número de llista"],["Sin nombres","Sense noms"]],b:["Girar","Girar"]},
+];
+const $=id=>document.getElementById(id);
+function cuantos(j){if(j.tipo==="pizarritas")return J.cuenta(c,"num")+J.cuenta(c,"escribe")+J.cuenta(c,"vf");return J.cuenta(c,j.tipo);}
+const UD={parejas:"parejas",clasifica:"clasifica",ordena:"ordena"};
+const I=x=>x[ca()?1:0];
+let nuevo=-1; // primera mascota nueva (todas las de detrás llegan dando un saltito)
+function mascotas(){const EQ=J.equiposDe(c),cont=$("mascs");document.documentElement.classList.remove("muchos");
+ cont.innerHTML=EQ.map((e,i)=>`<div class="mq${nuevo>=0&&i>=nuevo?" llega":""}" style="--ce:${e.col};--d:${nuevo>=0&&i>=nuevo?Math.min(i-nuevo,12)*.12:0}s"><div class="sal"><i data-m="${e.masc} ${nuevo>=0&&i>=nuevo?"super":"feliz"} 130"></i></div>
+  <input data-n="${i}" maxlength="14" value="${(c.nombres&&c.nombres[i]||"").replace(/"/g,"&quot;")}" placeholder="${J.equipo(i).nombre}" aria-label="${T("nomPh")}"></div>`).join("");
+ J.pinta(cont);
+ if(nuevo>=0){const k=Math.min(EQ.length-nuevo,6);for(let q=0;q<k;q++)setTimeout(()=>J.son("salto"),q*120);setTimeout(()=>J.son("salto"),900);nuevo=-1;}
+ cont.querySelectorAll("input").forEach(x=>x.oninput=()=>{c.nombres=c.nombres||[];c.nombres[+x.dataset.n]=x.value.slice(0,14);J.guarda(c);});}
+const AREACOL={mates:["#2b6fcf","#1d4f97"],llengua:["#d9661f","#a24912"],medi:["#1f8a70","#14644f"],angles:["#7a4fc4","#56338f"],catala:["#c8323c","#921f27"]};
+function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];
+ for(const g of ["jPiz","jTab"]){$(g).style.setProperty("--ac",ac?ac[0]:"");$(g).style.setProperty("--ac2",ac?ac[1]:"");}
+ for(const g of ["jPiz","jTab"]){$(g).innerHTML=JUEGOS.filter(j=>j.g===g).map(j=>{
+  const n=cuantos(j), propiaNo=c.set==="propias"&&j.tipo!=="test", ok=!propiaNo&&n>=j.min;
+  const cuenta=propiaNo?`<span class="nohay">${T("soloTemas")}</span>`:j.min===0?"":ok?`<span class="hay">${n} ${T(UD[j.tipo]||"preguntas")}</span>`:`<span class="nohay">${T("noHay")}</span>`;
+  return `<div class="jg tarj${ok?"":" no"}"><div class="ilu">${j.m.map(m=>`<i data-m="${m} 100"></i>`).join("")}</div><h3>${I(j.n)}</h3><p>${I(j.d)}</p>
+   <div class="et">${cuenta}${j.et.map(e=>`<span>${I(e)}</span>`).join("")}${j.net?`<span class="net">${T(window.SERVIDOR_SALAS?"internet":"local")}</span>`:""}</div>
+   ${ok?`<a href="${j.id}.html"><button class="bt">${I(j.b)}</button></a>`:`<button class="bt" disabled>${I(j.b)}</button>`}</div>`;}).join("");}
+ J.pinta();}
+function pinta(){
+ document.documentElement.lang=ca()?"ca":"es";document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));$("txt").placeholder=T("ph");
+ document.querySelectorAll(".idioma button").forEach(b=>b.classList.toggle("on",b.dataset.l===J.idioma()));
+ const b=J.curso(c), hay=n=>!!(window.BANCO&&window.BANCO[n]);
+ const op=(v,t,sel,dis)=>`<option value="${v}"${sel?" selected":""}${dis?" disabled":""}>${t}</option>`;
+ $("cursos").innerHTML=[4,5,6].map(n=>op(n,`${ca()?n+(n===4?"t":"è"):n+".º"} ${T("prim")}${hay(n)?"":" · "+T("pronto")}`,c.curso===n,!hay(n))).join("");
+ $("areas").innerHTML=(b?b.areas:[]).map(a=>op(a.id,a.n.replace("Ciencias de la Naturaleza y Sociales","Ciencias").replace("Ciències de la Natura i Socials","Ciències"),c.set==="banco"&&c.area===a.id)).join("")+op("propias",T("mias"),c.set==="propias");
+ const a=J.area(c);
+ $("temas").innerHTML=c.set==="propias"?op("todos",T("soloPreg"),true):op("todos",T("todos"),c.tema==="todos")+(a?a.temas:[]).map(t=>op(t.id,t.n,c.tema===t.id)).join("");
+ $("temas").disabled=c.set==="propias";
+ $("propias").classList.toggle("ver",c.set==="propias");
+ $("eq").value=c.equipos;$("eq").max=c.alumnos;$("al").value=c.alumnos;
+ $("resumen").textContent=c.set==="propias"?(J.leePropias(c.propias).length+" "+T("propias")):J.nombreSet(c);
+ const np=J.leePropias(c.propias).length;$("cuenta").textContent=np?`${np} ${T("listas")}`:T("escribe");
+
+ mascotas();tarjetas();}
+function guarda(){J.guarda(c);pinta();}
+$("txt").value=c.propias;$("txt").oninput=()=>{c.propias=$("txt").value;guarda();};
+const paso=(k,d,min,max)=>()=>{c[k]=Math.max(min,Math.min(max,c[k]+d));guarda();};
+// equipos sin límite (como mucho, uno por alumno); la mascota nueva llega dando un saltito
+$("eqm").onclick=()=>ponEquipos(c.equipos-1);$("eqp").onclick=()=>ponEquipos(c.equipos+1);
+// número de equipos escrito a mano (de 2 al número de alumnos)
+function ponEquipos(n){n=Math.max(2,Math.min(c.alumnos,Math.round(+n||2)));const antes=c.equipos;if(n===antes){$("eq").value=n;return;}
+ c.equipos=n;J.guarda(c);if(n>antes){nuevo=antes;pinta();}else{J.son("adios");const l=[...$("mascs").children].slice(n);l.forEach(u=>u.classList.add("va"));setTimeout(pinta,330);}}
+$("eq").onchange=()=>ponEquipos($("eq").value);$("eq").onkeydown=e=>{if(e.key==="Enter")$("eq").blur();};$("eq").onfocus=()=>$("eq").select();
+$("al").onchange=()=>{c.alumnos=Math.max(2,Math.min(40,Math.round(+$("al").value||24)));if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();};$("al").onfocus=()=>$("al").select();
+$("cursos").onchange=()=>{c.curso=+$("cursos").value;guarda();};
+$("areas").onchange=()=>{const v=$("areas").value;if(v==="propias")c.set="propias";else{c.set="banco";if(c.area!==v){c.area=v;c.tema="todos";}}guarda();};
+$("temas").onchange=()=>{c.tema=$("temas").value;guarda();};
+$("son").onclick=()=>{J.sonido(!J.sonido());pintaSon();if(J.sonido())J.son("ok");};
+// ayuda: dirección de la tableta y si queda abierta o cerrada
+$("dirTab").textContent=(/^https?:$/.test(location.protocol)?location.host+location.pathname.replace(/[^/]*$/,""):"rumboalsaber.app/clase/")+"tableta"+(J.idioma()==="ca"?"?ca":"");
+try{if(localStorage.getItem("juegos:ayuda")!=="0")$("ayuda").open=true;}catch(e){}
+$("ayuda").addEventListener("toggle",()=>{try{localStorage.setItem("juegos:ayuda",$("ayuda").open?"1":"0");}catch(e){}});
+function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pintaSon();
+document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
+pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));
 </script>
 </body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Ordena · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.dir{font-size:clamp(18px,1.5vw,26px);color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.fichas{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,20px);justify-content:center;margin-top:clamp(6px,1.5vh,20px)}
+.ficha{min-height:clamp(70px,10vh,110px);padding:0 clamp(18px,2vw,34px);border-radius:24px;background:#fff;border:4px solid var(--tinta);font-size:clamp(20px,2vw,38px);font-weight:900;box-shadow:0 7px 0 var(--borde);transition:transform .4s var(--sal),opacity .4s;max-width:46%}
+.ficha.usada{opacity:0;transform:scale(.8);pointer-events:none}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:clamp(70px,10vh,110px);padding:14px;border-radius:26px;border:3px dashed var(--borde);background:#fffdf8}
+.puesto{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:20px;background:var(--ce,var(--verde));color:#fff;font-size:clamp(18px,1.6vw,30px);font-weight:900}
+.puesto b{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:var(--ce,var(--verde));font-size:.8em}
+.puesto.mal{background:#c9b8a3}.puesto.mal b{color:#c9b8a3}
+.puesto.sol{background:#fff;color:var(--tinta);border:3px solid var(--verde)}.puesto.sol b{background:var(--verde);color:#fff}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Ordena</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), EQ=J.equiposDe(c), j=document.getElementById("j"), cont=document.getElementById("cont");
+document.getElementById("kk").textContent="Ordena · "+J.nombreSet(c);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+const TODAS=J.items(c,"ordena").filter(x=>x.o.length<=7);
+const VUELTAS=Math.max(1,Math.min(2,Math.floor(TODAS.length/EQ.length)||1));
+const SEC=TODAS.slice(0,Math.min(TODAS.length,EQ.length*VUELTAS));
+let n=0, turno=0, puestos=[], mezcla=[], costado=[];
+function inicio(){
+ if(!SEC.length){J.sinNada(j,"secuencias para ordenar");return;}
+ J.portada(j,"Ordena",`Cada equipo tiene su secuencia. Hay que tocar las fichas en orden: cada una bien colocada seguida suma 20 puntos y la secuencia completa, 50 más. Al primer error se acaba el turno y se enseña el orden bueno.`,EQ,`Empezar · ${SEC.length} ${SEC.length>1?"secuencias":"secuencia"}`,juega);}
+function juega(){
+ const S=SEC[n], e=EQ[turno];puestos=[];mezcla=J.barajar(S.o.map((t,i)=>({t,i})));
+ if(mezcla.every((x,k)=>x.i===k))mezcla.reverse();
+ cont.textContent=`Secuencia ${n+1} de ${SEC.length}`;
+ j.innerHTML=`<div class="turno"><span class="pt" style="background:${e.col}"></span>${J.turno("ordenan",e)}</div>
+  <div class="enun"><h1>${S.q}</h1></div>${S.dir?`<div class="dir">${S.dir}</div>`:""}
+  <div class="fila" id="fila"><span class="aviso">Tocad la primera ficha…</span></div>
+  <div class="fichas" id="fichas">${mezcla.map((x,k)=>`<button class="ficha" data-k="${k}">${x.t}</button>`).join("")}</div>${J.filaEquipos(EQ,turno)}`;
+ J.pinta(j);j.querySelectorAll(".ficha").forEach((b,k)=>{J.entra(b,k*60);b.onclick=()=>toca(k,b);});}
+function toca(k,b){
+ const S=SEC[n], x=mezcla[k], fila=document.getElementById("fila"), e=EQ[turno];
+ if(!puestos.length)fila.innerHTML="";
+ const pos=puestos.length;puestos.push(x);b.classList.add("usada");
+ const p=document.createElement("div");p.className="puesto";p.style.setProperty("--ce",e.col);p.innerHTML=`<b>${pos+1}</b>${x.t}`;fila.appendChild(p);J.entra(p);
+ if(x.i!==pos){p.classList.add("mal");acaba(pos,false);return;}
+ if(puestos.length===S.o.length)acaba(pos+1,true);}
+function acaba(bien,completo){
+ j.querySelectorAll(".ficha").forEach(b=>b.onclick=null);
+ const S=SEC[n], pts=bien*20+(completo?50:0);J.suma(j,EQ,turno,pts);
+ if(!completo){J.reac(j.querySelectorAll(".eq i")[turno],"fallo");costado.push({p:S.q,mal:S.o.length-bien,total:S.o.length});
+  setTimeout(()=>{document.getElementById("fila").innerHTML=S.o.map((t,i)=>`<div class="puesto sol"><b>${i+1}</b>${t}</div>`).join("");
+   document.getElementById("fichas").innerHTML="";},1300);}
+ const p=document.createElement("div");p.className="pie";
+ p.innerHTML=`<span class="aviso" style="color:${completo?"var(--verde)":"var(--suave)"}">${completo?`¡Perfecto! +${pts}`:`${bien} bien seguidas: +${pts}. ${J.animo("fallo")}`}</span><button class="bt" id="sig">${n+1<SEC.length?"Siguiente equipo"+J.ICO.sig:"Ver resultados"}</button>`;
+ j.insertBefore(p,j.querySelector(".equipos"));J.entra(p,completo?0:1300);
+ document.getElementById("sig").onclick=()=>{n++;turno=(turno+1)%EQ.length;n<SEC.length?juega():fin();};}
+function fin(){cont.textContent="Resultados";J.resultados(j,EQ,costado.slice(0,4),null);j.querySelectorAll(".cf b").forEach((b,i)=>b.textContent=`${costado[i].total-costado[i].mal} de ${costado[i].total} en su sitio`);}
+inicio();
+</script>
+</body></html>

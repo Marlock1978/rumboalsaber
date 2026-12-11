@@ -20,7 +20,7 @@
 @media (max-width:900px){.juego{grid-template-columns:1fr;justify-items:center}.rueda{width:80vw;height:80vw}}
 </style></head><body>
 <div class="app">
- <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k">Ruleta de la clase</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k">Ruleta de la clase</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego">
   <div class="rueda" id="rueda"><svg class="flecha" viewBox="0 0 54 60"><path d="M27,58 L4,8 Q27,-4 50,8Z" fill="#2b2118" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
    <svg class="disco" id="disco" viewBox="-100 -100 200 200"></svg><div class="centro"><i id="mc" data-m="nube blanco feliz 150 vinilo punto"></i></div></div>
@@ -30,6 +30,8 @@
  </div>
 </div>
 <script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script>
 const c=J.config(), N=c.alumnos, COLS=["#e0533d","#2f7bd8","#2a9d62","#e2a20f","#cc5de8","#f59a3a"];

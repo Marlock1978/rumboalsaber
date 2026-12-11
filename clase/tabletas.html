@@ -32,10 +32,12 @@
 .bar{height:14px;border-radius:7px;background:#f3e8d6;margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--naranja)}
 </style></head><body>
 <div class="app">
- <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k" id="kk">Reto con tabletas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Reto con tabletas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
 <script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script src="servidor.js"></script>
 <script src="canal.js"></script>
@@ -48,7 +50,9 @@ document.getElementById("kk").textContent="Reto con tabletas · "+J.nombreSet(c)
 let canal=null;
 function abreSala(){canal=Canal(SALA,recibe,{rol:"pizarra",
  alFallar:m=>{if(m==="ocupada"&&++fallosSala<4){SALA=String(1000+Math.floor(Math.random()*9000));abreSala();pintaSala();}
-  else cont.textContent="Sin conexión con el servidor de salas";}});}
+  else cont.textContent="Sin conexión con el servidor de salas";}});
+ // cada mensaje lleva el idioma de la pizarra, para que las tabletas salgan igual
+ const e=canal.envia.bind(canal);canal.envia=m=>e(Object.assign({l:J.idioma()},m));}
 let fallosSala=0;
 abreSala();addEventListener("pagehide",()=>canal&&canal.cierra());
 function recibe(m){
@@ -57,15 +61,15 @@ function recibe(m){
  if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={i:m.i,ms:Date.now()-t0};pintaEstado();}
 }
 function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b);
- j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">ENTRAD EN LA SALA</div><h1>Reto con tabletas</h1>
-  <div class="paso">1 · Abrid en la tableta <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta":"la página de la tableta"}</b></div><div class="paso">2 · Escribid el código</div><div class="codigo">${SALA}</div>
+ j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">SALA PRIVADA · ENTRAD CON EL CÓDIGO</div><h1>Reto con tabletas</h1>
+  <div class="paso">1 · Abrid en la tableta <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta"+(J.idioma()==="ca"?"?ca":""):"la página de la tableta"}</b></div><div class="paso">2 · Escribid el código</div><div class="codigo">${SALA}</div>
   <p class="aviso" style="margin-top:14px">${Canal.enRed?"Las tabletas tienen que estar conectadas a internet.":"Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador."} No hace falta cuenta ni nombre real.</p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">Abrir una tableta de prueba</button><button class="bt sec" id="sim">Simular 12 alumnos</button></div></div>
   <div class="dentro tarj"><h2>Ya están dentro · ${nums.length} de ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${x}</b></div>`).join("")||`<p class="aviso">Aún no ha entrado nadie.</p>`}</div>
   <p class="aviso">Cada alumno entra con su número de lista. Al cerrar el juego no queda nada guardado.</p>
   <button class="bt" id="emp" style="margin-top:16px"${nums.length?"":" disabled"}>Empezar · ${PR.length} preguntas</button></div></div>`;
  J.pinta(j);cont.textContent="Código "+SALA;
- document.getElementById("abre").onclick=()=>window.open("tableta.html#"+SALA,"_blank");
+ document.getElementById("abre").onclick=()=>window.open("tableta.html"+(J.idioma()==="ca"?"?ca":"")+"#"+SALA,"_blank");
  document.getElementById("sim").onclick=simula;
  document.getElementById("emp").onclick=siguiente;}
 // alumnos simulados para probar sin tabletas
@@ -94,7 +98,7 @@ function cierra(){if(!abierta)return;abierta=false;reloj&&reloj.parar();const q=
  rs.classList.add("ver");rs.querySelectorAll(".cuantos").forEach((s,i)=>s.textContent=cu[i]);J.marcaBuena(rs,q.ok);
  const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts);
  Object.keys(AL).forEach(x=>canal.envia({t:"sol",a:+x,ok:q.ok,bien:resp[x]?resp[x].i===q.ok:false,pts:AL[x].pts,puesto:orden.indexOf(x)+1,de:orden.length}));
- document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} de ${Object.keys(AL).length} han acertado</span><button class="bt" id="sg">${n+1<PR.length?"Siguiente pregunta →":"Ver resultados"}</button>`;
+ document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} de ${Object.keys(AL).length} han acertado</span><button class="bt" id="sg">${n+1<PR.length?"Siguiente pregunta"+J.ICO.sig:"Ver resultados"}</button>`;
  document.getElementById("sg").onclick=siguiente;}
 function fin(){cont.textContent="Resultados";canal.envia({t:"fin"});
  const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts).slice(0,3), alt=[230,170,130], col=["#e2a20f","#9aa5b4","#c9824a"];

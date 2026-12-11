@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Clasifica · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+.pal{align-self:center;margin-top:clamp(6px,2vh,30px);padding:clamp(18px,2.4vh,34px) clamp(34px,4vw,70px);border-radius:30px;background:#fff;border:4px solid var(--tinta);font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(36px,4.4vw,88px);box-shadow:0 8px 0 var(--borde);text-align:center;max-width:90%}
+.cajas{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:clamp(12px,1.4vw,26px);margin-top:clamp(10px,2vh,30px)}
+.caja{min-height:clamp(110px,18vh,210px);border-radius:28px;color:#fff;font-size:clamp(24px,2.4vw,46px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .4s var(--sal),opacity .4s,box-shadow .4s;padding:10px 18px;text-align:center}
+.caja small{font-size:clamp(14px,1.1vw,20px);opacity:.85;font-weight:800}
+.caja.b0{background:var(--c2)}.caja.b1{background:var(--naranja)}.caja.b2{background:#7a4fc0}.caja.b3{background:var(--c3)}
+.caja.buena{transform:scale(1.04);box-shadow:0 0 0 6px #fff,0 0 0 12px var(--verde),0 8px 0 rgba(0,0,0,.18)}
+.caja.apaga{opacity:.3}
+.ronda{font-size:clamp(20px,1.6vw,28px);color:var(--suave);font-weight:900;text-align:center}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Clasifica</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
+<script src="juegos.js"></script>
+<script>
+const c=J.config(), EQ=J.equiposDe(c), j=document.getElementById("j"), cont=document.getElementById("cont");
+document.getElementById("kk").textContent="Clasifica · "+J.nombreSet(c);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+const RONDAS=J.items(c,"clasifica").filter(r=>r.bins.length<=4&&r.o.length>=4).slice(0,3);
+let r=0, cola=[], turno=0, base=0, rebote=false, total=0, hechas=0, fallos={};
+function inicio(){
+ if(!RONDAS.length){J.sinNada(j,"ejercicios de clasificar");return;}
+ total=RONDAS.reduce((n,x)=>n+Math.min(x.o.length,8),0);
+ J.portada(j,"Clasifica",`Sale una palabra y el equipo que tiene el turno la manda a su grupo: 100 puntos. Si se equivoca, rebota al equipo siguiente, que puede ganar 50.`,EQ,`Empezar · ${RONDAS.length} ${RONDAS.length>1?"rondas":"ronda"}`,()=>ronda());}
+function ronda(){cola=J.barajar(RONDAS[r].o).slice(0,8);sale();}
+function sale(){
+ const R=RONDAS[r], [txt]=cola[0], e=EQ[turno];
+ cont.textContent=`${hechas+1} de ${total}`;
+ j.innerHTML=`<div class="turno"><span class="pt" style="background:${e.col}"></span>${J.turno(rebote?"rebote":"juegan",e)}</div>
+  <div class="ronda">${R.q}</div><div class="pal" id="pal">${txt}</div>
+  <div class="cajas" style="--n:${R.bins.length}">${R.bins.map((b,i)=>`<button class="caja b${i}" data-i="${i}">${b}</button>`).join("")}</div>${J.filaEquipos(EQ,turno)}`;
+ J.pinta(j);J.entra(j.querySelector("#pal"));
+ j.querySelectorAll(".caja").forEach(b=>b.onclick=()=>elige(+b.dataset.i));}
+function elige(i){
+ const [txt,ok]=cola[0], cajas=j.querySelectorAll(".caja");cajas.forEach(b=>b.onclick=null);
+ if(i===ok){cajas[ok].classList.add("buena");J.suma(j,EQ,turno,rebote?50:100);pie(`¡Bien! «${txt}» va en ${RONDAS[r].bins[ok]}.`,true);}
+ else{cajas[i].classList.add("apaga");J.reac(j.querySelectorAll(".eq i")[turno],"fallo");fallos[txt]=RONDAS[r].bins[ok];
+  if(!rebote&&EQ.length>1){setTimeout(()=>{rebote=true;turno=(base+1)%EQ.length;sale();},1400);return;}
+  cajas[ok].classList.add("buena");pie(`«${txt}» va en ${RONDAS[r].bins[ok]}. ${J.animo("fallo")}`,false);}}
+function pie(txt,ok){
+ const p=document.createElement("div");p.className="pie";
+ const ultimo=cola.length===1&&r===RONDAS.length-1;
+ p.innerHTML=`<span class="aviso" style="color:${ok?"var(--verde)":"var(--suave)"}">${txt}</span><button class="bt" id="sig">${ultimo?"Ver resultados":"Siguiente"+J.ICO.sig}</button>`;
+ j.insertBefore(p,j.querySelector(".equipos"));J.entra(p);
+ document.getElementById("sig").onclick=()=>{cola.shift();hechas++;base=(base+1)%EQ.length;turno=base;rebote=false;
+  if(cola.length)sale();else if(++r<RONDAS.length)ronda();else fin();};}
+function fin(){cont.textContent="Resultados";
+ J.resultados(j,EQ,Object.keys(fallos).slice(0,5).map(p=>({p:`${p} → ${fallos[p]}`,mal:1,total:1})),null);
+ j.querySelectorAll(".cf b").forEach(b=>b.textContent="Costó a la primera");j.querySelectorAll(".bar").forEach(b=>b.remove());}
+inicio();
+</script>
+</body></html>

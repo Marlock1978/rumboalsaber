@@ -21,13 +21,15 @@
 .inicio p{font-size:clamp(20px,1.5vw,28px);color:var(--suave);max-width:900px}
 </style></head><body>
 <div class="app">
- <div class="barra"><a href="index.html"><button class="volver">← Juegos</button></a><span class="k" id="kk">Gran Reto</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Gran Reto</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
 <script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script>
-const c=J.config(), EQ=J.EQUIPOS.slice(0,c.equipos).map(e=>Object.assign({pts:0},e));
+const c=J.config(), EQ=J.equiposDe(c);
 let PR=J.preguntas(c).slice(0,12), n=0, turno=0, reloj=null, fallos=[];
 const j=document.getElementById("j"), cont=document.getElementById("cont");
 document.getElementById("kk").textContent="Gran Reto · "+J.nombreSet(c);
@@ -43,7 +45,7 @@ function inicio(){
 function pregunta(robo){
  const q=PR[n], e=EQ[turno];
  cont.textContent=`Pregunta ${n+1} de ${PR.length}`;
- j.innerHTML=`<div class="turno"><span class="pt" style="background:${e.col}"></span>${robo?"Roba la pregunta: ":"Contestan los "}${e.nombre}</div>
+ j.innerHTML=`<div class="turno"><span class="pt" style="background:${e.col}"></span>${J.turno(robo?"roba":"contestan",e)}</div>
   <div class="enun"><h1>${q.p}</h1><div class="reloj" id="rl"></div></div>
   <div class="resps" id="rs"></div>${filaEquipos()}`;
  J.pinta(j);J.entra(j.querySelector(".enun"));J.entra(j.querySelector("#rs"),120);
@@ -72,7 +74,7 @@ function contesta(i,ms,seg,robo){
 }
 function siguiente(txt,ok){
  const p=document.createElement("div");p.className="pie";
- p.innerHTML=`<span class="aviso" style="align-self:center;font-size:24px;color:${ok?"var(--verde)":"var(--suave)"}">${txt}</span><button class="bt" id="sig">${n+1<PR.length?"Siguiente pregunta →":"Ver resultados"}</button>`;
+ p.innerHTML=`<span class="aviso" style="align-self:center;font-size:24px;color:${ok?"var(--verde)":"var(--suave)"}">${txt}</span><button class="bt" id="sig">${n+1<PR.length?"Siguiente pregunta"+J.ICO.sig:"Ver resultados"}</button>`;
  j.insertBefore(p,j.querySelector(".equipos"));J.entra(p);
  document.getElementById("sig").onclick=()=>{n++;turno=(turno+1)%EQ.length;n<PR.length?pregunta():fin();};
 }
