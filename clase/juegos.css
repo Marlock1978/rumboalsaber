@@ -115,3 +115,6 @@ a{color:inherit;text-decoration:none}
  .sala *{overflow-wrap:anywhere}
  .resps{gap:10px}
 }
+
+/* la mascota se ajusta a su hueco en cualquier pantalla */
+.eq i svg.masc,.via i svg.masc,.alu i svg.masc{width:100%;height:100%}

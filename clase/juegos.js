@@ -178,7 +178,9 @@ J.bocadillo=function(el,txt,col,lado){if(!el)return;const b=document.createEleme
  b.animate([{opacity:0,transform:T(10)+" scale(.6)"},{opacity:1,transform:T(0)+" scale(1.06)",offset:.12},{opacity:1,transform:T(0)+" scale(1)",offset:.2},{opacity:1,transform:T(-2)+" scale(1)",offset:.85},{opacity:0,transform:T(-8)+" scale(.95)"}],{duration:3600,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>b.remove();};
 // --- piezas comunes de los juegos por equipos ---
 J.equiposDe=function(c){c=c||J.config();const n=Math.max(2,c.equipos|0),nom=c.nombres||[];
- const EQ=Array.from({length:n},(_,i)=>{const e=J.equipo(i),p=(nom[i]||"").trim();if(p){e.nombre=p;e.propio=true;}e.pts=0;return e;});
+ const EQ=Array.from({length:n},(_,i)=>{const e=J.equipo(i),p=(nom[i]||"").trim(),el=(c.mascs||[])[i];
+  if(el){const ca=J.idioma&&J.idioma()==="ca";let [f,co]=e.masc.split(" ");if(el.k!=null&&J.COLEQ[el.k]){const C=J.COLEQ[el.k];co=C[0];e.col=C[1];e.nombre=ca?C[3]:C[2];}if(el.f&&J.FORMEQ.includes(el.f))f=el.f;e.masc=f+" "+co;}
+  if(p){e.nombre=p;e.propio=true;}e.pts=0;return e;});
  // con muchos equipos, las mascotas se hacen más pequeñas para que quepan todas
  const R=document.documentElement;R.classList.toggle("muchos",n>4);
  R.style.setProperty("--tm",n<=6?"clamp(80px,6.5vw,120px)":n<=8?"clamp(64px,5.2vw,100px)":n<=12?"clamp(52px,4vw,80px)":"clamp(40px,3vw,62px)");
