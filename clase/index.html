@@ -101,6 +101,10 @@ body{overflow:auto}
 .claseC h2{font-size:clamp(24px,2vw,36px);margin:0}.claseC select{font:800 20px Nunito,Arial;padding:10px 14px;border-radius:14px;border:3px solid var(--borde);background:#fff;min-width:220px}
 .claseC .cico{flex:none;width:clamp(70px,5.6vw,100px);height:auto;margin:-12px 0;filter:drop-shadow(0 5px 6px rgba(80,40,10,.15))}
 .claseC .aviso{flex:1;min-width:220px}.claseC a{font-weight:900;color:var(--naranja2)}
+.claseC.entra{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.claseC.entra:hover{transform:translateY(-3px);box-shadow:0 10px 0 var(--crema2),0 14px 28px rgba(80,40,10,.12)}
+.claseC.entra:active{transform:translateY(3px)}
+.claseC.entra a{flex:none;display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--naranja);color:#fff;font-size:20px;text-decoration:none;box-shadow:0 5px 0 var(--naranja2)}
 .equiposC{margin-top:clamp(14px,2vw,30px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px)}
 .equiposC .cabe{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .equiposC h2{font-size:clamp(26px,2.2vw,40px)}
@@ -388,8 +392,10 @@ document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.
 // --- clase del espacio del docente: al acabar cada juego, la partida se guarda en ella (sin nombres) ---
 function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
 function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCENTES){s.hidden=true;return;}s.hidden=false;
+ // sin sesión, la barra entera es el botón de entrar (Andrés, 12-12)
+ const boton=si=>{s.classList.toggle("entra",si);s.onclick=si?()=>{location.href="docente/";}:null;s.onkeydown=si?e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.href="docente/";}}:null;if(si){s.setAttribute("role","link");s.tabIndex=0;}else{s.removeAttribute("role");s.removeAttribute("tabindex");}};boton(false);
  const h2=`<img class="cico" src="img/juegos/tu-clase.webp" alt="" width="320" height="320"><h2>${L("Tu clase","La teva classe")}</h2>`;
- if(!J.token()){s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;return;}
+ if(!J.token()){s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);return;}
  J.api("/yo").then(yo=>{const act=J.clase(),hay=act&&yo.clases.some(x=>x.id===act.id);if(act&&!hay)J.clase(null);
   if(hay)J.api("/clases/"+act.id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]);if(JSON.stringify(eqs)!==JSON.stringify(act.equipos||[])){J.clase(Object.assign({},act,{equipos:eqs}));mascotas();}}).catch(()=>{});
   s.innerHTML=h2+`<select id="clase" aria-label="${L("Clase","Classe")}"><option value="">${L("Sin guardar resultados","Sense desar resultats")}</option>${yo.clases.map(x=>`<option value="${x.id}"${hay&&x.id===act.id?" selected":""}>${x.nombre.replace(/[<>&"]/g,"")}</option>`).join("")}</select>
@@ -397,7 +403,7 @@ function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCEN
   $("clase").onchange=()=>{const id=$("clase").value;if(!id){J.clase(null);pintaClase();pintaPie();return;}
    J.api("/clases/"+id).then(cl=>{J.clase({id:cl.id,nombre:cl.nombre,equipos:((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[])});pintaPie();c.alumnos=cl.alumnos;
     const eq=(cl.config&&cl.config.equipos)||[];if(eq.length>=2)c.equipos=eq.length;else if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();pintaClase();});};})
- .catch(e=>{s.innerHTML=h2+`<span class="aviso">${e.estado===401?L("La sesión ha caducado.","La sessió ha caducat."):L("No se puede conectar con el espacio del docente.","No es pot connectar amb l'espai del docent.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;});}
+ .catch(e=>{s.innerHTML=h2+`<span class="aviso">${e.estado===401?L("La sesión ha caducado.","La sessió ha caducat."):L("No se puede conectar con el espacio del docente.","No es pot connectar amb l'espai del docent.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);});}
 pintaClase();
 pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));
 </script>
