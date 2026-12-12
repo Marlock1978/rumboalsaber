@@ -6,7 +6,9 @@
 (function(){
 let N=0;
 const COLORES={blanco:"#f3f4f8",coral:"#f0644f",naranja:"#f59a3a",amarillo:"#f7cf3d",verde:"#5cc46a",
-  turquesa:"#35c2c4",azul:"#3f86e6",morado:"#9a6ae0",rosa:"#f27fb0"};
+  turquesa:"#35c2c4",azul:"#3f86e6",morado:"#9a6ae0",rosa:"#f27fb0",
+  // más colores para cuando hay muchos equipos o jugadores (Andrés, 12-12)
+  lima:"#a8d13a",cielo:"#7cc8f4",chocolate:"#a06a44",granate:"#b83a4e",menta:"#7edcb6",lavanda:"#c4a8f2",melocoton:"#ffb187",pizarra:"#6e7f9c"};
 function hx(c){c=c.replace("#","");return[0,2,4].map(i=>parseInt(c.substr(i,2),16));}
 function mez(c,o,t){const a=hx(c),b=hx(o);return"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,"0")).join("");}
 function estrella(R,r,n,rot){let p=[];for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,q=i%2?r:R;p.push((Math.cos(a)*q).toFixed(1)+","+(Math.sin(a)*q).toFixed(1));}return p.join(" ");}

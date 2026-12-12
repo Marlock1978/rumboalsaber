@@ -14,7 +14,7 @@
 
 <main id="entrada" class="entrada" hidden>
   <div class="tarjeta-entrada">
-    <img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase">
+    <a class="a-juegos" href="../index.html" title="Ir a los juegos"><img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase · Ir a los juegos"></a>
     <h1>Tu espacio de docente</h1>
     <p class="sub">Guarda tus clases, los equipos y los resultados de los juegos. Gratis durante la prueba.</p>
     <form id="f-correo">
@@ -37,8 +37,14 @@
 
 <div id="panel" class="panel" hidden>
   <aside class="lado">
-    <img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase">
-    <div class="cuenta"><span class="avatar" id="avatar">M</span><div><b>Mi cuenta</b><small id="correo-oculto"></small></div></div>
+    <a class="a-juegos" href="../index.html" title="Ir a los juegos"><img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase · Ir a los juegos"></a>
+    <div class="cuenta"><span class="avatar" id="avatar">M</span><div><b id="mi-nombre">Mi cuenta</b><small id="correo-oculto"></small></div></div>
+    <button class="cambia-nombre" id="cambia-nombre">✏️ Cambiar mi nombre</button>
+    <form class="f-nombre" id="f-nombre" hidden>
+      <label for="nuevo-nombre">Tu nombre o apodo <small>(se verá arriba en la página de juegos)</small></label>
+      <input id="nuevo-nombre" maxlength="30" autocomplete="nickname" placeholder="Por ejemplo: Profe Marta">
+      <div class="f-nombre-bts"><button class="bt peq">Guardar</button><button type="button" class="bt sec peq" id="cancela-nombre">Cancelar</button></div>
+    </form>
     <h3 class="tit-lado">Mis clases</h3>
     <nav id="lista-clases"></nav>
     <button class="nueva" id="nueva-clase">+ Nueva clase</button>

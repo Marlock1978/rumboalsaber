@@ -36,10 +36,13 @@ J.SETS={
 // --- Equipos: color + forma + mascota ---
 // Equipos sin límite: color + mascota. Los 4 primeros, como siempre; después se combinan formas y colores.
 J.COLEQ=[["coral","#e0533d","Rojos","Vermells"],["azul","#2f7bd8","Azules","Blaus"],["verde","#2a9d62","Verdes","Verds"],["amarillo","#e2a20f","Amarillos","Grocs"],
- ["morado","#8a55d6","Morados","Morats"],["turquesa","#1a9fa1","Turquesas","Turqueses"],["naranja","#e8792a","Naranjas","Taronges"],["rosa","#d9568f","Rosas","Roses"]];
+ ["morado","#8a55d6","Morados","Morats"],["turquesa","#1a9fa1","Turquesas","Turqueses"],["naranja","#e8792a","Naranjas","Taronges"],["rosa","#d9568f","Rosas","Roses"],
+ // 12-12 (Andrés): más colores por si hay más jugadores (las formas de animales, descartadas)
+ ["lima","#7fae1f","Limas","Llimes"],["cielo","#3ea6e0","Celestes","Celestes"],["chocolate","#8a5532","Chocolates","Xocolates"],["granate","#a8324a","Granates","Granats"],
+ ["menta","#2fb488","Mentas","Mentes"],["lavanda","#a47fe0","Lavandas","Lavandes"],["melocoton","#ee8a5c","Melocotones","Préssecs"],["pizarra","#5b6c8a","Pizarras","Pissarres"]];
 J.FORMEQ=["estrella","bola","gota","malvavisco","gema","nube","brote","gelatina"];
-J.equipo=function(i){const k=i%8,v=Math.floor(i/8),C=J.COLEQ[k],ca=J.idioma&&J.idioma()==="ca";
- return {nombre:(ca?C[3]:C[2])+(v?" "+(v+1):""),col:C[1],masc:J.FORMEQ[(i+v*3)%8]+" "+C[0]};};
+J.equipo=function(i){const N=J.COLEQ.length,F=J.FORMEQ.length,k=i%N,v=Math.floor(i/N),C=J.COLEQ[k],ca=J.idioma&&J.idioma()==="ca";
+ return {nombre:(ca?C[3]:C[2])+(v?" "+(v+1):""),col:C[1],masc:J.FORMEQ[(i+v*5)%F]+" "+C[0]};};
 J.EQUIPOS=[0,1,2,3].map(i=>J.equipo(i));
 // formas de las respuestas (las mismas en la pizarra y en la tableta)
 J.FORMA={

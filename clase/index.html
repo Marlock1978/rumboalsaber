@@ -80,11 +80,11 @@ body{overflow:auto}
 .grupo .cuantos{flex:none;font-weight:900;font-size:16px;padding:6px 14px;border-radius:18px;background:var(--crema);color:var(--marron)}
 .grupo summary .flecha{flex:none;width:34px;height:34px;color:var(--naranja);transition:transform .3s}
 .grupo[open] summary .flecha{transform:rotate(90deg)}.grupo[open] .minis{display:none}
-.grupo .juegos{margin:0;padding:0 clamp(18px,1.8vw,30px) clamp(18px,1.8vw,30px)}
+.grupo .juegos{margin:0;padding:clamp(18px,1.8vw,30px)} /* espacio bajo la cabecera del grupo (Andrés, 12-12) */
 .grupo[open] .jg{animation:sube .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*45ms)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 .grupo .jg{border:3px solid var(--borde);box-shadow:none}
-@media (max-width:760px){.grupo .gico{width:60px}.grupo .minis,.grupo .cuantos{display:none}.grupo summary h2{font-size:24px}.grupo summary .txt span{font-size:15px}.grupo .juegos{padding:0 12px 14px}}
+@media (max-width:760px){.grupo .gico{width:60px}.grupo .minis,.grupo .cuantos{display:none}.grupo summary h2{font-size:24px}.grupo summary .txt span{font-size:15px}.grupo .juegos{padding:14px 12px}}
 .grupoj{margin-top:clamp(22px,2.4vw,40px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .grupoj h2{font-size:clamp(28px,2.4vw,44px)}
 .grupoj span{font-size:20px;color:var(--suave);font-weight:800}
@@ -402,9 +402,9 @@ function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pinta
 document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();pintaClase();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
 // --- clase del espacio del docente: al acabar cada juego, la partida se guarda en ella (sin nombres) ---
 function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
-// quién ha entrado: nombre elegido en este aparato o, si no, la parte del correo antes de la @
-function pintaYo(correo){const y=$("yo");if(!correo){y.hidden=true;return;}
- const nom=(localStorage.getItem("docentes:nick")||correo.split("@")[0]).trim();
+// quién ha entrado: el nombre que eligió en su espacio o, si no, la parte del correo antes de la @
+function pintaYo(correo,nombre){const y=$("yo");if(!correo){y.hidden=true;return;}
+ const nom=(nombre||correo.split("@")[0]).trim();
  $("yoAv").textContent=(nom[0]||"?").toUpperCase();$("yoNom").textContent=nom;$("yoTx").textContent=L("Has entrado como","Has entrat com a");
  y.title=L("Tu espacio de docente","El teu espai de docent")+" · "+correo;y.hidden=false;}
 function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCENTES){s.hidden=true;pintaYo(null);return;}s.hidden=false;
@@ -412,13 +412,15 @@ function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCEN
  const boton=si=>{s.classList.toggle("entra",si);s.onclick=si?()=>{location.href="docente/";}:null;s.onkeydown=si?e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.href="docente/";}}:null;if(si){s.setAttribute("role","link");s.tabIndex=0;}else{s.removeAttribute("role");s.removeAttribute("tabindex");}};boton(false);
  const h2=`<img class="cico" src="img/juegos/tu-clase.webp" alt="" width="320" height="320"><h2>${L("Tu clase","La teva classe")}</h2>`;
  if(!J.token()){pintaYo(null);s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);return;}
- J.api("/yo").then(yo=>{pintaYo(yo.correo);const act=J.clase(),hay=act&&yo.clases.some(x=>x.id===act.id);if(act&&!hay)J.clase(null);
-  if(hay)J.api("/clases/"+act.id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]);if(JSON.stringify(eqs)!==JSON.stringify(act.equipos||[])){J.clase(Object.assign({},act,{equipos:eqs}));mascotas();}}).catch(()=>{});
-  s.innerHTML=h2+`<select id="clase" aria-label="${L("Clase","Classe")}"><option value="">${L("Sin guardar resultados","Sense desar resultats")}</option>${yo.clases.map(x=>`<option value="${x.id}"${hay&&x.id===act.id?" selected":""}>${x.nombre.replace(/[<>&"]/g,"")}</option>`).join("")}</select>
-   <span class="aviso">${hay?L("Cada partida se guarda en esta clase: puntos y aciertos de los equipos, nunca nombres.","Cada partida es desa en aquesta classe: punts i encerts dels equips, mai noms."):L("Elige la clase para guardar los resultados.","Tria la classe per desar els resultats.")}</span><a href="docente/">${L("Ver resultados","Veure resultats")}</a>`;
-  $("clase").onchange=()=>{const id=$("clase").value;if(!id){J.clase(null);pintaClase();pintaPie();return;}
-   J.api("/clases/"+id).then(cl=>{J.clase({id:cl.id,nombre:cl.nombre,equipos:((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[])});pintaPie();c.alumnos=cl.alumnos;
-    const eq=(cl.config&&cl.config.equipos)||[];if(eq.length>=2)c.equipos=eq.length;else if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();pintaClase();});};})
+ // con la sesión iniciada no hace falta la barra (Andrés, 12-12): las partidas se guardan en la clase abierta en su espacio
+ // (o la última usada, o la primera); los equipos se cogen de esa clase
+ J.api("/yo").then(yo=>{pintaYo(yo.correo,yo.nombre);s.hidden=true;
+  const act=J.clase(),ids=yo.clases.map(x=>x.id),pan=localStorage.getItem("docentes:clase");
+  const id=act&&ids.includes(act.id)?act.id:ids.includes(pan)?pan:ids[0];
+  if(!id){J.clase(null);pintaPie();return;}
+  J.api("/clases/"+id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]),cambia=!act||act.id!==cl.id||JSON.stringify(eqs)!==JSON.stringify(act.equipos||[]);
+   J.clase({id:cl.id,nombre:cl.nombre,equipos:eqs});pintaPie();
+   if(cambia){if(!act||act.id!==cl.id){c.alumnos=cl.alumnos;const eq=(cl.config&&cl.config.equipos)||[];if(eq.length>=2)c.equipos=eq.length;else if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();}mascotas();}}).catch(()=>{});})
  .catch(e=>{pintaYo(null);s.innerHTML=h2+`<span class="aviso">${e.estado===401?L("La sesión ha caducado.","La sessió ha caducat."):L("No se puede conectar con el espacio del docente.","No es pot connectar amb l'espai del docent.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);});}
 pintaClase();
 pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));

@@ -148,3 +148,15 @@ dialog .botones{display:flex;gap:12px;justify-content:flex-end;margin-top:22px}
 .equipo li .nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.fichas{grid-template-columns:1fr 1fr;gap:12px}.ficha{padding:14px}.cab h1{font-size:40px}}
 .acciones-cuenta .enlace.prin img{background:#fff;border-radius:50%;padding:4px;width:44px;height:44px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+/* la etiqueta CLASE de arriba lleva a los juegos, como el botón (Andrés, 12-12) */
+.a-juegos{display:block;width:max-content;max-width:100%;margin:0 auto;border-radius:16px;transition:transform .15s}
+.a-juegos:hover{transform:scale(1.04) rotate(-1deg)}.a-juegos:active{transform:scale(.96)}
+.lado .a-juegos{margin:0}
+/* cambiar el nombre o apodo (Andrés, 12-12) */
+.cambia-nombre{border:3px solid var(--borde);background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;font-size:16px;color:var(--tinta);box-shadow:0 4px 0 var(--borde)}
+.cambia-nombre[hidden]{display:none}
+.cambia-nombre:active{transform:translateY(3px);box-shadow:0 1px 0 var(--borde)}
+.f-nombre{display:flex;flex-direction:column;gap:10px;background:var(--crema);border:3px solid var(--borde);border-radius:20px;padding:14px}
+.f-nombre[hidden]{display:none}
+.f-nombre label{font-weight:900;font-size:15px}.f-nombre label small{display:block;font-weight:700;color:var(--suave);font-size:13px}
+.f-nombre-bts{display:flex;gap:8px}.f-nombre-bts .bt{flex:1;padding:10px 12px}

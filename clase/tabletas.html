@@ -73,6 +73,10 @@
 .cuerpo.cmap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(14px,2vw,34px);align-items:stretch;justify-content:stretch}
 .cuerpo.cmap #mp{min-height:0}.cuerpo.cmap .resps{grid-template-columns:1fr;align-content:center}.cuerpo.cmap .grande,.cuerpo.cmap .sol{align-self:center}
 .cuerpo.cmap .sol span+span{margin-top:12px;color:#b3261e}
+/* respuestas junto al mapa: una columna, todos los botones del mismo tamaño y la misma letra, ajustada al hueco (Andrés, 12-12) */
+html.piel .cuerpo.cmap .resps{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;width:100%;max-width:none;margin:0;gap:clamp(12px,1.6vh,22px);align-content:center}
+html.piel .cuerpo.cmap .resp{flex:none;width:100%;min-width:0;min-height:clamp(64px,11vh,124px);justify-content:flex-start;text-align:left;padding:0 clamp(18px,1.6vw,30px) 0 calc(clamp(14px,1.5vw,28px) + min(clamp(44px,4vw,74px),7vh) + clamp(14px,1.2vw,24px));font-size:var(--fmap,clamp(22px,2vw,40px))}
+html.piel .cuerpo.cmap .resp>span:not(.ok):not(.cuantos){overflow:hidden;min-width:0;flex:1 1 auto;white-space:normal;line-height:1.08;font-size:var(--fmap,min(clamp(26px,3vw,48px),5.6vh))!important}
 @media (max-width:900px){.cuerpo.cmap{grid-template-columns:1fr;grid-template-rows:minmax(260px,50vh) auto}}
 .desc{font-size:clamp(18px,1.4vw,24px);color:var(--suave);margin-top:10px;max-width:640px}
 </style></head><body>
@@ -224,6 +228,16 @@ function mandaSol(solo){const o=orden(),q=PR[n];
 // --- una pregunta en la pizarra ---
 const TIPO={num:L("Escribid el número","Escriviu el número"),esc:L("Escribid la respuesta","Escriviu la resposta"),vf:L("¿Verdadero o falso?","Vertader o fals?"),clas:L("Mandad cada palabra a su grupo","Envieu cada paraula al seu grup"),ord:L("Ordenad las fichas","Ordeneu les fitxes"),reloj:L("Poned el reloj a","Poseu el rellotge a"),mapa:L("Tocad en el mapa del Chromebook","Toqueu al mapa del Chromebook")};
 let avanzaron=[], mapaP=null;
+// junto al mapa: la misma letra en las cuatro respuestas (la mayor que cabe en todas, dos líneas como mucho) y sin pisar el crono de arriba a la derecha
+function ajustaMapa(){const rs=document.querySelector(".cuerpo.cmap #rs");if(!rs)return;
+ rs.style.paddingTop="";rs.style.removeProperty("--fmap");
+ const sp=[...rs.querySelectorAll(".resp>span:not(.ok):not(.cuantos)")];if(!sp.length)return;
+ if(sp.some(x=>!x.clientWidth)){setTimeout(ajustaMapa,300);return;}
+ let f=parseFloat(getComputedStyle(sp[0]).fontSize);
+ while(f>16&&sp.some(x=>x.scrollWidth>x.clientWidth+1||x.offsetHeight>f*1.08*2+4)){f-=1;rs.style.setProperty("--fmap",f+"px");}
+ const rl=document.querySelector(".reloj");const a=rl&&rl.getBoundingClientRect();if(a&&a.width>0){;const b=rs.getBoundingClientRect(),p=rs.querySelector(".resp").getBoundingClientRect();
+  if(a.left<b.right&&a.bottom>p.top-8)rs.style.paddingTop=(a.bottom-b.top+14)+"px";}}
+addEventListener("resize",()=>ajustaMapa());document.fonts&&document.fonts.ready.then(()=>ajustaMapa());
 function siguiente(){n++;
  if(MODO==="carrera"&&(EQ.some(e=>e.pos>=META)||n>=PR.length)){fin();return;}
  if(n>=PR.length){fin();return;}
@@ -234,7 +248,7 @@ function siguiente(){n++;
   <div class="estado"><span id="han"></span><div class="barraC"><div id="bc"></div></div></div><div class="pie" id="pie"><button class="bt sec" id="cierra">${L("Cerrar la pregunta","Tancar la pregunta")}</button></div>`;
  const cu=document.getElementById("cu");
  if(q.mapa){cu.classList.add("cmap");cu.innerHTML=`<div id="mp"></div><div class="resps" id="rs"></div>`;mapaP=J.Mapa(document.getElementById("mp"),{nivel:q.nivel});mapaP.clase(q.id,"foco");mapaP.anillo(q.id);
-  J.respuestas(document.getElementById("rs"),q,null);document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));}
+  J.respuestas(document.getElementById("rs"),q,null);document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));ajustaMapa();}
  else if(q.k==="mapa"){cu.classList.add("cmap");cu.innerHTML=`<div id="mp"></div><div class="grande">${L("Cada uno la toca en el mapa de su Chromebook y pulsa «Enviar».","Cadascú la toca al mapa del seu Chromebook i prem «Enviar».")}</div>`;mapaP=J.Mapa(document.getElementById("mp"),{nivel:q.nivel});}
  else if(q.k==="test"){cu.innerHTML=`<div class="resps" id="rs"></div>`;J.respuestas(document.getElementById("rs"),q,null);document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));}
  else if(q.k==="num"||q.k==="esc"){cu.innerHTML=`<div class="grande">${L("Escribid la respuesta en el Chromebook","Escriviu la resposta al Chromebook")}</div>${q.say?`<button class="oir" id="oir">${J.ICO.sonido}<span>${L("Escuchar","Escoltar")}</span></button>`:""}`;

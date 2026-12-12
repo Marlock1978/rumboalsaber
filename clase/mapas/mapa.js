@@ -10,7 +10,7 @@ const CSS=`.mapaJ{position:relative;background:#dcedf3;border:4px solid var(--bo
 .mapaJ.prov .provincias path{stroke:#8f7d66;stroke-width:1.3}
 .mapaJ .t{cursor:pointer}
 .mapaJ .sel{stroke:#2b2118!important;stroke-width:7!important;fill:#ffe39a!important}
-.mapaJ .foco{fill:#ffb347!important;stroke:#b24718!important;stroke-width:6!important}
+.mapaJ .foco{fill:#ff6a00!important;stroke:#7a2a00!important;stroke-width:6!important} /* naranja intenso para que se distinga bien (Andrés, 12-12) */
 .mapaJ .bien{stroke:#1d7a4b!important;stroke-width:7!important}
 .mapaJ .gris{fill:#cfc6b8!important}
 .mapaJ .etqM{font:900 30px Nunito,Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:5px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}

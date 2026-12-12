@@ -71,14 +71,23 @@ $("#codigo").addEventListener("input", e => { e.target.value = e.target.value.re
 $("#otro-correo").onclick = () => { avisoEntrada(""); $("#f-codigo").hidden = true; $("#f-correo").hidden = false; };
 
 // ---------- panel ----------
+// nombre o apodo del docente: se ve arriba en la página de juegos (Andrés, 12-12)
+function pintaNombre() { const nom = estado.nombre || estado.correo.split("@")[0];
+  $("#mi-nombre").textContent = nom; $("#avatar").textContent = (nom[0] || "M").toUpperCase(); }
+$("#cambia-nombre").onclick = () => { $("#nuevo-nombre").value = estado.nombre || estado.correo.split("@")[0];
+  $("#f-nombre").hidden = false; $("#cambia-nombre").hidden = true; $("#nuevo-nombre").focus(); $("#nuevo-nombre").select(); };
+$("#cancela-nombre").onclick = () => { $("#f-nombre").hidden = true; $("#cambia-nombre").hidden = false; };
+$("#f-nombre").addEventListener("submit", async e => { e.preventDefault();
+  try { const r = await api("/yo", "PUT", { nombre: $("#nuevo-nombre").value }); estado.nombre = r.nombre; pintaNombre();
+    $("#f-nombre").hidden = true; $("#cambia-nombre").hidden = false; aviso("Nombre guardado"); } catch (err) { aviso(err.message); } });
 async function arranca() {
   if (!token) return muestraEntrada();
-  try { const yo = await api("/yo"); estado.correo = yo.correo; estado.clases = yo.clases; }
+  try { const yo = await api("/yo"); estado.correo = yo.correo; estado.nombre = yo.nombre || ""; estado.clases = yo.clases; }
   catch { return; }
   $("#entrada").hidden = true; $("#panel").hidden = false;
   const [u, d] = estado.correo.split("@");
   $("#correo-oculto").textContent = u.slice(0, 1) + "•••••@" + d;
-  $("#avatar").textContent = (u[0] || "M").toUpperCase();
+  pintaNombre();
   let deJuegos = null; try { deJuegos = (JSON.parse(localStorage.getItem("juegos:clase") || "null") || {}).id; } catch {}
   const guardada = deJuegos || localStorage.getItem("docentes:clase");
   await eligeClase(estado.clases.find(c => c.id === guardada) ? guardada : estado.clases[0]?.id);
@@ -93,7 +102,9 @@ function pintaLista() {
 
 async function eligeClase(id) {
   estado.actual = id || null; estado.detalle = null;
-  if (id) { localStorage.setItem("docentes:clase", id); estado.detalle = await api("/clases/" + id); }
+  if (id) { localStorage.setItem("docentes:clase", id); estado.detalle = await api("/clases/" + id);
+    // la clase abierta aquí es donde se guardan las partidas de la página de juegos (Andrés, 12-12)
+    const d = estado.detalle, cl = d.clase || d; try { localStorage.setItem("juegos:clase", JSON.stringify({ id: cl.id || id, nombre: cl.nombre, equipos: (((cl.config || {}).equipos) || []).map(e => e.alumnos || []) })); } catch {} }
   pintaLista(); if (id) pintaClase();
 }
 
