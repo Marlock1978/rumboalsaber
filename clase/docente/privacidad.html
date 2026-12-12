@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Privacidad del espacio del docente · Juegos de clase · Rumbo al Saber</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docente.css">
+<style>
+.priv{max-width:780px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(18px,4vw,40px) 70px}
+.priv .etiqueta{margin:0 0 18px}
+.priv h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05}
+.priv .fecha{color:var(--suave);margin:10px 0 26px;font-size:15px}
+.priv h2{font-size:24px;margin:34px 0 10px}
+.priv p,.priv li{line-height:1.6;font-weight:700}
+.priv ul{padding-left:22px;margin:8px 0}
+.priv li{margin:5px 0}
+.resumen{background:#fff;border:3px solid var(--borde);border-radius:24px;padding:20px 24px;box-shadow:0 8px 0 var(--crema2)}
+.resumen h2{margin-top:0}
+.priv a{color:var(--naranja2)}
+.volver{display:inline-block;margin-bottom:18px}
+</style>
+</head>
+<body>
+<!-- Borrador (12-12-2026, SIN PUBLICAR). Lo revisa Andrés antes de publicar. Datos sacados del servidor: docentes/servidor (migraciones y src/index.js). -->
+<main class="priv">
+<a class="enlace volver" href="./">← Volver al espacio del docente</a>
+<img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase">
+<h1>Privacidad del espacio del docente</h1>
+<p class="fecha">Última actualización: 12 de diciembre de 2026</p>
+
+<section class="resumen">
+<h2>En pocas palabras</h2>
+<ul>
+<li>Para entrar solo pedimos tu <b>correo</b>. No hay contraseñas.</li>
+<li>En tu cuenta se guardan tus clases, los equipos y los resultados de los juegos, siempre por <b>número de lista</b>.</li>
+<li>Los <b>nombres de los alumnos</b> se quedan en el ordenador donde los escribes. <b>No nos llegan nunca.</b></li>
+<li>Los alumnos no tienen cuenta y no escriben ningún dato suyo: entran con el código de la sala y su número de lista.</li>
+<li>Puedes descargar tus datos o borrar la cuenta cuando quieras desde el propio panel.</li>
+<li>Sin anuncios y sin usar tus datos para nada más.</li>
+</ul>
+</section>
+
+<h2>1. Quién es el responsable</h2>
+<p>El responsable de Rumbo al Saber es Andrés Sáez Martínez. Para cualquier cuestión sobre privacidad puedes escribir a <a href="mailto:hola@rumboalsaber.app">hola@rumboalsaber.app</a>.</p>
+
+<h2>2. Qué datos guardamos</h2>
+<ul>
+<li><b>Tu correo</b>, para enviarte el código de entrada. No te mandamos publicidad.</li>
+<li><b>El código de entrada</b>, que caduca a los 10 minutos. No se guarda tal cual, solo una huella que permite comprobarlo.</li>
+<li><b>La sesión</b>: una clave que recuerda que has entrado en ese aparato. La clave la tiene solo tu navegador; nosotros guardamos una huella para reconocerla. Dura 60 días o hasta que pulses «Salir».</li>
+<li><b>Tus clases</b>: el nombre que les pongas (por ejemplo, «4.º A»), el curso y cuántos alumnos hay.</li>
+<li><b>Los equipos</b>: su nombre, su mascota y qué números de lista hay en cada uno.</li>
+<li><b>Los resultados de las partidas</b>: la fecha, el juego, la asignatura y el tema, los puntos de cada equipo y los aciertos por número de lista y por pregunta.</li>
+<li><b>Tus criterios de evaluación</b>, si los usas, y la puntuación de 1 a 3 que pongas a cada número de lista.</li>
+</ul>
+<p>Te pedimos que no escribas nombres ni datos de alumnos en el nombre de la clase, de los equipos ni de los criterios. El servidor rechaza los datos que lleguen marcados como nombres de alumnos.</p>
+
+<h2>3. Los alumnos</h2>
+<p>Los alumnos no se registran. En su Chromebook o tableta escriben el código de la sala y su número de lista, y eligen una mascota. Sus respuestas van de su aparato a la pizarra a través de nuestro servidor de salas, que no las guarda: la sala desaparece al terminar la partida.</p>
+<p>Si escribes los nombres de tus alumnos en el panel, se guardan solo en el almacenamiento de tu navegador, en ese ordenador. Puedes borrarlos con el botón «Borrar los nombres de este aparato».</p>
+<p>Los números de lista, por sí solos, no nos permiten saber quién es cada alumno. Solo tú puedes relacionarlos con un nombre.</p>
+
+<h2>4. Para qué los usamos y con qué base legal</h2>
+<p>Usamos estos datos solo para darte el servicio que pides: entrar en tu cuenta, guardar tus clases y enseñarte los resultados. La base legal es la ejecución de ese servicio. No los usamos para publicidad, no hacemos perfiles y no los vendemos ni los cedemos a nadie.</p>
+
+<h2>5. Cuánto tiempo los guardamos</h2>
+<p>Los códigos de entrada caducan a los 10 minutos y las sesiones, a los 60 días. Todo lo demás se guarda mientras tengas la cuenta. Al borrarla, se borran a la vez tu correo, tus clases, los equipos, las partidas y los criterios.</p>
+
+<h2>6. Quién nos ayuda a prestar el servicio</h2>
+<ul>
+<li><b>Cloudflare, Inc.</b> aloja el servidor y la base de datos de las cuentas (en Europa occidental) y el servidor de salas de los juegos.</li>
+<li><b>Resend</b> envía el correo con el código de entrada. Solo recibe tu correo y el código.</li>
+<li><b>GitHub, Inc.</b> aloja las páginas de rumboalsaber.app y <b>Google LLC</b> sirve las fuentes de letra. Los dos reciben la dirección IP de quien visita la página.</li>
+</ul>
+<p>Estas empresas pueden tratar datos en Estados Unidos, con las garantías que exige el Reglamento General de Protección de Datos.</p>
+
+<h2>7. Tus derechos</h2>
+<p>Puedes pedir el acceso, la rectificación, la supresión, la portabilidad, la limitación o la oposición al tratamiento de tus datos:</p>
+<ul>
+<li>desde el panel, con <b>«Descargar mis datos»</b> y <b>«Borrar mi cuenta»</b>;</li>
+<li>o escribiendo a <a href="mailto:hola@rumboalsaber.app">hola@rumboalsaber.app</a>.</li>
+</ul>
+<p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+<h2>8. Si lo usas en tu centro</h2>
+<p>Durante la prueba, el espacio del docente es gratuito y cada docente abre su propia cuenta. Si tu centro quiere usarlo de forma oficial, escríbenos a <a href="mailto:hola@rumboalsaber.app">hola@rumboalsaber.app</a> y lo preparamos juntos.</p>
+
+<h2>9. Cambios</h2>
+<p>Si cambiamos algo importante de esta página, lo avisaremos en el espacio del docente.</p>
+</main>
+</body>
+</html>
