@@ -85,7 +85,12 @@ function teclado(titulo,sub,alOk,max,ico){let v="";
  a.querySelectorAll(".teclas button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(k==="⌫")v=v.slice(0,-1);else if(k==="OK"){if(v)alOk(v);return;}else if(v.length<max)v+=k;cv.value=v;});}
 function pideSala(){teclado("Escribe el código","Lo tienes en la pizarra.",v=>{sala=v;pideNum();},4,"llave");}
-function pideNum(){con=[];teclado("Tu número de lista","Solo el número, sin nombre.",v=>{num=+v;eligeMasc();},2,"peon");
+// la última entrada se guarda en este aparato: si vuelve a la misma sala con el mismo número, no repite la mascota (Andrés, 12-12)
+const SES="juegos:sesion";
+const sesion=()=>{try{const x=JSON.parse(localStorage.getItem(SES)||"null");return x&&Date.now()-x.t<6*3600e3?x:null;}catch(e){return null;}};
+const guardaSesion=()=>{try{localStorage.setItem(SES,JSON.stringify({sala,num,con,masc,t:Date.now()}));}catch(e){}};
+const sigue=()=>{const x=sesion();if(x&&x.sala===sala&&x.num===num&&x.masc){masc=x.masc;if(!con.length)con=x.con||[];entra();return true;}return false;};
+function pideNum(){con=[];teclado("Tu número de lista","Solo el número, sin nombre.",v=>{num=+v;if(!sigue())eligeMasc();},2,"peon");
  a.insertAdjacentHTML("beforeend",`<button class="bt sec equipo-b" id="eqb">Somos un equipo</button>`);document.getElementById("eqb").onclick=pideEquipo;}
 // un equipo con un solo aparato toca los números de todos (Andrés, 12-12); el primero es el que juega y los demás se llevan lo mismo
 function pideEquipo(){const sel=[];let hasta=30;document.onkeydown=null;
@@ -97,7 +102,7 @@ function pideEquipo(){const sel=[];let hasta=30;document.onkeydown=null;
   a.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=+b.dataset.n,i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else if(sel.length<8)sel.push(k);pinta();});
   const m=document.getElementById("mas");if(m)m.onclick=()=>{hasta=40;pinta();};
   document.getElementById("solo").onclick=pideNum;
-  document.getElementById("okeq").onclick=()=>{if(!sel.length)return;const o=[...sel].sort((x,y)=>x-y);num=o[0];con=o.slice(1);eligeMasc();};};pinta();}
+  document.getElementById("okeq").onclick=()=>{if(!sel.length)return;const o=[...sel].sort((x,y)=>x-y);num=o[0];con=o.slice(1);if(!sigue())eligeMasc();};};pinta();}
 const numTxt=()=>[num,...con].join(" · ");
 function eligeMasc(){let f=FORMAS[num%FORMAS.length], col=COLS[(num*3)%COLS.length], o="brillo";
  const m=(x,c,oj)=>x+(oj&&oj!=="brillo"?"+"+oj:"")+" "+c;
@@ -111,7 +116,7 @@ function eligeMasc(){let f=FORMAS[num%FORMAS.length], col=COLS[(num*3)%COLS.leng
   a.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{o=b.dataset.o;pinta();});
   a.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{col=b.dataset.c;pinta();});
   document.getElementById("ok").onclick=()=>{masc=m(f,col,o);entra();};};pinta();}
-function entra(){
+function entra(){guardaSesion();
  canal=Canal(sala,recibe,{rol:"alumno",alAbrir:()=>canal.envia({t:"entra",num,masc,con}),
   alFallar:m=>{a.innerHTML=`<h1>${m==="no-existe"?"No hay ninguna sala con el código "+sala:"Se ha perdido la conexión"}</h1><p class="sub">${m==="no-existe"?"Revisa el código de la pizarra.":"Comprueba el wifi de la tableta."}</p><button class="bt" id="otra">Volver a intentarlo</button>`;
    document.getElementById("otra").onclick=()=>{if(m==="no-existe"){sala="";pideSala();}else entra();};},
@@ -162,7 +167,10 @@ function pregunta(m){const k=m.k||"test";document.onkeydown=null;
 function recibe(m){
  if(m.l&&m.l!==J.idioma()){J.idioma(m.l);J.traduce();}
  if(m.a&&m.a!==num)return;
- if(m.t==="dentro"&&m.num===num)espera("¡Ya estás dentro!",(m.eq?L("Vas con los "+m.eq+". ","Vas amb els "+m.eq+". "):"")+"Mira la pizarra. Empezamos enseguida.","feliz");
+ if(m.t==="dentro"&&m.num===num&&m.vuelve){pts=m.pts|0;aciertos=m.ac|0;if(Array.isArray(m.con)&&m.con.length)con=m.con;guardaSesion();
+  if(m.ya){yaResp=true;espera("¡Has vuelto!","Esta pregunta ya la habías contestado. Mira la pizarra.","feliz");}
+  else espera("¡Has vuelto!",(m.eq?L("Vas con los "+m.eq+". ","Vas amb els "+m.eq+". "):"")+"Sigues con tus puntos. Mira la pizarra.","feliz");}
+ else if(m.t==="dentro"&&m.num===num)espera("¡Ya estás dentro!",(m.eq?L("Vas con los "+m.eq+". ","Vas amb els "+m.eq+". "):"")+"Mira la pizarra. Empezamos enseguida.","feliz");
  if(m.t==="preg"&&m.n!==preg){preg=m.n;yaResp=false;
   pregunta(m);}
  if(m.t==="sol"){pts=m.pts;if(m.bien)aciertos++;

@@ -182,8 +182,12 @@ abreSala();addEventListener("pagehide",()=>canal&&canal.cierra());
 function recibe(m){
  if(m.t==="entra"&&m.num){const nuevo=!AL[m.num];AL[m.num]=AL[m.num]||{masc:m.masc,pts:0,ac:0,racha:0};AL[m.num].masc=m.masc;
   // un equipo con un solo aparato entra con varios números (Andrés, 12-12): el primero juega y los demás se llevan lo mismo
-  AL[m.num].con=(Array.isArray(m.con)?m.con:[]).map(Number).filter(y=>y>0&&y<100&&y!==+m.num&&!AL[y]).slice(0,8);
-  canal.envia({t:"dentro",num:m.num,eq:MODO==="carrera"?EQ[equipoDe(m.num)].nombre:""});if(n>=0&&abierta)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
+  const conN=(Array.isArray(m.con)?m.con:[]).map(Number).filter(y=>y>0&&y<100&&y!==+m.num&&!AL[y]).slice(0,8);
+  if(nuevo||conN.length)AL[m.num].con=conN;
+  // si vuelve a entrar con su número (se le cerró la página, se cambió de aparato…), recupera sus puntos y su equipo (Andrés, 12-12)
+  const ya=n>=0&&abierta&&(m.num in resp);
+  canal.envia({t:"dentro",num:m.num,eq:MODO==="carrera"?EQ[equipoDe(m.num)].nombre:"",vuelve:!nuevo,pts:AL[m.num].pts|0,ac:AL[m.num].ac|0,con:AL[m.num].con||[],ya});
+  if(n>=0&&abierta&&!ya)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
  if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={v:m.v!==undefined?m.v:m.i,ms:Date.now()-t0};pintaEstado();}
 }
 const PREG=()=>MODO==="clasifica"?L("rondas","rondes"):MODO==="ordena"?L("secuencias","seqüències"):MODO==="reloj"?L("horas","hores"):L("preguntas","preguntes");
