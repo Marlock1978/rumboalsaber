@@ -13,6 +13,21 @@
 .dentro h2{font-size:clamp(26px,2vw,38px)}
 .alus{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;margin-top:16px;overflow:auto}
 .alu{display:flex;flex-direction:column;align-items:center;width:92px}
+.alu b{white-space:nowrap}.alu{min-width:92px;width:auto} /* equipo con varios números */
+/* lista de clase (12-12) */
+.lista-clase{position:fixed;inset:0;z-index:50;background:rgba(43,33,24,.45);display:grid;place-items:center;padding:clamp(12px,2vw,30px)}
+.lcaja{position:relative;width:min(1500px,100%);max-height:100%;overflow:auto;background:var(--crema);border-radius:28px;padding:clamp(20px,2.4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.lcaja h1{font-size:clamp(30px,3vw,54px);margin:0 160px 6px 0}.lsub{color:var(--suave);font-weight:800;font-size:clamp(17px,1.3vw,24px);margin:0 0 clamp(14px,1.6vw,26px)}
+.lcerrar{position:absolute;right:clamp(20px,2.4vw,40px);top:clamp(18px,2.2vw,36px);min-height:60px}
+.leqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(12px,1.4vw,22px)}
+.leq{background:#fff;border:3px solid var(--borde);border-radius:22px;padding:clamp(12px,1.2vw,18px)}
+.leq h3{display:inline-block;color:#fff;font:900 clamp(17px,1.2vw,22px) Nunito,Arial;border-radius:14px;padding:6px 14px;margin:0 0 8px}
+.lcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 20px;background:#fff;border:3px solid var(--borde);border-radius:22px;padding:clamp(12px,1.4vw,22px)}
+.lal{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(19px,1.5vw,28px);padding:5px 0;min-width:0}
+.lal b{flex:none;width:clamp(40px,2.8vw,52px);height:clamp(40px,2.8vw,52px);border-radius:50%;background:var(--crema2);display:grid;place-items:center;font-weight:900}
+.lal span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lal.ya b{background:var(--verde);color:#fff}
+.lnota{color:var(--suave);font-weight:800;font-size:clamp(15px,1.1vw,19px);margin:clamp(14px,1.4vw,22px) 0 0}
 .alu i{width:76px;height:76px}.alu b{font-size:17px}
 .enun{display:flex;align-items:center;gap:30px}
 .enun h1{flex:1;font-size:clamp(34px,3.6vw,72px);line-height:1.08}
@@ -166,27 +181,45 @@ function abreSala(){canal=Canal(SALA,recibe,{rol:"pizarra",
 abreSala();addEventListener("pagehide",()=>canal&&canal.cierra());
 function recibe(m){
  if(m.t==="entra"&&m.num){const nuevo=!AL[m.num];AL[m.num]=AL[m.num]||{masc:m.masc,pts:0,ac:0,racha:0};AL[m.num].masc=m.masc;
+  // un equipo con un solo aparato entra con varios números (Andrés, 12-12): el primero juega y los demás se llevan lo mismo
+  AL[m.num].con=(Array.isArray(m.con)?m.con:[]).map(Number).filter(y=>y>0&&y<100&&y!==+m.num&&!AL[y]).slice(0,8);
   canal.envia({t:"dentro",num:m.num,eq:MODO==="carrera"?EQ[equipoDe(m.num)].nombre:""});if(n>=0&&abierta)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
  if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={v:m.v!==undefined?m.v:m.i,ms:Date.now()-t0};pintaEstado();}
 }
 const PREG=()=>MODO==="clasifica"?L("rondas","rondes"):MODO==="ordena"?L("secuencias","seqüències"):MODO==="reloj"?L("horas","hores"):L("preguntas","preguntes");
 const NIVELES=()=>MODO!=="mapa"?"":`<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center"><b style="font-size:20px">${L("Jugar con:","Jugar amb:")}</b>${[["com",L("Comunidades","Comunitats")],["prov",L("Provincias","Províncies")],["bal",L("Islas Baleares","Illes Balears")],["pit",L("Pitiusas","Pitiüses")]].map(([k,t])=>`<button class="bt ${k===NIVEL?"":"sec"}" data-niv="${k}">${t}</button>`).join("")}</div>`;
-function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b);
+function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b),dentroN=dentroTodos().length;
  if(PR.length<MIN){J.sinNada(j,MODO==="pizarritas"?"preguntas de respuesta escrita":MODO==="clasifica"?"ejercicios de clasificar":MODO==="ordena"?"secuencias para ordenar":"preguntas");return;}
  if(MODO==="carrera"&&EQ.length<2){j.innerHTML=`<div class="inicio"><h1>${L("La carrera necesita 2 equipos o más","La cursa necessita 2 equips o més")}</h1><p>${L("Vuelve a la entrada y cambia el número de equipos.","Torna a l'entrada i canvia el nombre d'equips.")}</p><a href="index.html"><button class="bt">${L("Volver","Tornar")}</button></a></div>`;return;}
  const cuantas=MODO==="carrera"?L(`Meta a ${META} casillas`,`Meta a ${META} caselles`):`${PR.length} ${PREG()}`;
  j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">${L("SALA PRIVADA · ENTRAD CON EL CÓDIGO","SALA PRIVADA · ENTREU AMB EL CODI")}</div><h1>${TITULO}</h1><p class="desc">${DESC[MODO]}</p>
   <div class="paso">1 · ${L("Abrid en el Chromebook o la tableta","Obriu al Chromebook o la tauleta")} <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta"+(ca?"?ca":""):L("la página de la tableta","la pàgina de la tauleta")}</b></div><div class="paso">2 · ${L("Escribid el código","Escriviu el codi")}</div><div class="codigo">${SALA}</div>
   <p class="aviso" style="margin-top:14px">${Canal.enRed?L("Las tabletas tienen que estar conectadas a internet.","Les tauletes han d'estar connectades a internet."):L("Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador.","Versió de prova: les tauletes han de ser pestanyes d'aquest mateix navegador.")} ${L("No hace falta cuenta ni nombre real.","No cal compte ni nom real.")}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">${L("Abrir un alumno de prueba","Obrir un alumne de prova")}</button><button class="bt sec" id="sim">${L("Simular 12 alumnos","Simular 12 alumnes")}</button></div></div>
-  <div class="dentro tarj"><h2>${L("Ya están dentro","Ja són dins")} · ${nums.length} ${L("de","de")} ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${x}</b>${MODO==="carrera"?`<span class="eqp" style="background:${EQ[equipoDe(x)].col}" title="${EQ[equipoDe(x)].nombre}"></span>`:""}</div>`).join("")||`<p class="aviso">${L("Aún no ha entrado nadie.","Encara no ha entrat ningú.")}</p>`}</div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">${L("Abrir un alumno de prueba","Obrir un alumne de prova")}</button><button class="bt sec" id="sim">${L("Simular 12 alumnos","Simular 12 alumnes")}</button><button class="bt sec" id="lista">${J.ICO&&J.ICO.lista||""}${L("Ver la lista de clase","Veure la llista de classe")}</button></div></div>
+  <div class="dentro tarj"><h2>${L("Ya están dentro","Ja són dins")} · ${dentroN} ${L("de","de")} ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${[x,...(AL[x].con||[])].join(" · ")}</b>${MODO==="carrera"?`<span class="eqp" style="background:${EQ[equipoDe(x)].col}" title="${EQ[equipoDe(x)].nombre}"></span>`:""}</div>`).join("")||`<p class="aviso">${L("Aún no ha entrado nadie.","Encara no ha entrat ningú.")}</p>`}</div>
   <p class="aviso">${L("Cada alumno entra con su número de lista.","Cada alumne entra amb el seu número de llista.")} ${MODO==="carrera"?(LC?L("Los equipos son los de la clase.","Els equips són els de la classe."):L(`Los equipos se reparten por número de lista: 1 ${EQ[0].nombre}, 2 ${EQ[1].nombre}…`,`Els equips es reparteixen per número de llista: 1 ${EQ[0].nombre}, 2 ${EQ[1].nombre}…`)):""} ${J.clase()&&J.token()&&J.API_DOCENTES?L("Al acabar se guardan en «"+J.clase().nombre.replace(/[<>&]/g,"")+"» los aciertos de cada número, nunca nombres.","En acabar es desen a «"+J.clase().nombre.replace(/[<>&]/g,"")+"» els encerts de cada número, mai noms."):L("Al cerrar el juego no queda nada guardado.","En tancar el joc no queda res desat.")}</p>
   ${NIVELES()}<button class="bt" id="emp" style="margin-top:16px"${nums.length?"":" disabled"}>${L("Empezar","Començar")} · ${cuantas}</button></div></div>`;
  J.pinta(j);cont.textContent=L("Código ","Codi ")+SALA;
  document.getElementById("abre").onclick=()=>window.open("tableta.html"+(ca?"?ca":"")+"#"+SALA,"_blank");
- document.getElementById("sim").onclick=simula;
+ document.getElementById("sim").onclick=simula;document.getElementById("lista").onclick=verLista;
  j.querySelectorAll("[data-niv]").forEach(b=>b.onclick=()=>{NIVEL=b.dataset.niv;localStorage.setItem("juegos:mapaNivel",NIVEL);PR=construye();pintaKK();pintaSala();});
  document.getElementById("emp").onclick=siguiente;}
+// --- lista de clase en la pizarra (Andrés, 12-12): cada alumno ve su número. Los nombres solo existen
+// en este aparato (los escribe el docente en su espacio) y nunca se envían a las tabletas. ---
+function dentroTodos(){const s=new Set();Object.keys(AL).forEach(x=>{s.add(+x);(AL[x].con||[]).forEach(y=>s.add(+y));});return [...s];}
+function verLista(){const cl=J.API_DOCENTES&&J.token()&&J.clase(),nom=cl?J.nombresClase(cl.id):{},tot=c.alumnos|0,ya=new Set(dentroTodos());
+ const esc=t=>String(t).replace(/[<>&"]/g,""),fila=k=>`<div class="lal${ya.has(+k)?" ya":""}"><b>${k}</b><span>${nom[k]?esc(nom[k]):""}</span></div>`;
+ const nums=[...Array(tot)].map((_,i)=>i+1);let cuerpo;
+ const LE=cl&&Array.isArray(cl.equipos)&&cl.equipos.some(l=>l&&l.length)?cl.equipos:null;
+ if(LE){const fuera=nums.filter(k=>!LE.some(l=>(l||[]).some(a=>+a===k)));
+  cuerpo=`<div class="leqs">${LE.map((l,i)=>{const e=J.equipo(i);return `<div class="leq"><h3 style="background:${e.col}">${esc(e.nombre)}</h3>${(l||[]).map(fila).join("")}</div>`;}).join("")}${fuera.length?`<div class="leq"><h3 style="background:#8a7766">${L("Sin equipo","Sense equip")}</h3>${fuera.map(fila).join("")}</div>`:""}</div>`;}
+ else cuerpo=`<div class="lcol">${nums.map(fila).join("")}</div>`;
+ const hay=Object.keys(nom).length;
+ const d=document.createElement("div");d.className="lista-clase";d.innerHTML=`<div class="lcaja"><button class="bt sec lcerrar">${L("Cerrar","Tancar")}</button>
+  <h1>${cl?L("Lista de ","Llista de ")+esc(cl.nombre):L("Números de lista","Números de llista")}</h1><p class="lsub">${L("Busca tu nombre y recuerda tu número. En verde, los que ya han entrado.","Cerca el teu nom i recorda el teu número. En verd, els que ja han entrat.")}</p>
+  ${cuerpo}<p class="lnota">${hay?L("Los nombres solo se ven en este ordenador; a las tabletas solo llega el número.","Els noms només es veuen en aquest ordinador; a les tauletes només arriba el número."):L("Para ver los nombres, escríbelos en tu espacio de docente (Mi clase → Alumnos). Se guardan solo en este ordenador.","Per veure els noms, escriu-los al teu espai de docent (La meva classe → Alumnes). Es desen només en aquest ordinador.")}</p></div>`;
+ document.body.appendChild(d);const cierra=()=>{d.remove();document.removeEventListener("keydown",esc2);},esc2=e=>{if(e.key==="Escape")cierra();};
+ d.querySelector(".lcerrar").onclick=cierra;d.onclick=e=>{if(e.target===d)cierra();};document.addEventListener("keydown",esc2);}
 // alumnos simulados para probar sin tabletas
 const SIM={};
 function simula(){const F=Object.keys(MASCOTA.formas||{nube:1,gelatina:1,gota:1,bola:1,malvavisco:1,gema:1,estrella:1,brote:1}),C=["coral","naranja","amarillo","verde","turquesa","azul","morado","rosa"];
@@ -294,7 +327,7 @@ function pintaSolucion(){const q=PR[n],cu=document.getElementById("cu"),rk=R[n],
  document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} ${L("de","de")} ${tot} ${q.k==="clas"||q.k==="ord"?L("lo han hecho perfecto","ho han fet perfecte"):L("han acertado","han encertat")}</span><button class="bt" id="sg">${ultima?L("Ver resultados","Veure resultats"):L("Siguiente","Següent")+J.ICO.sig}</button>`;
  document.getElementById("sg").onclick=siguiente;}
 // --- final ---
-function datosGuardar(){const alumnos={};Object.keys(AL).forEach(x=>alumnos[x]={aciertos:AL[x].ac||0,total:R.length});
+function datosGuardar(){const alumnos={};Object.keys(AL).forEach(x=>{const d={aciertos:AL[x].ac||0,total:R.length};alumnos[x]=d;(AL[x].con||[]).forEach(y=>{if(!alumnos[y])alumnos[y]=Object.assign({},d);});});
  const preguntas=R.map((rk,k)=>{const tot=Object.keys(AL).length;return {texto:String(PR[k].p).slice(0,140),aciertos:Object.keys(AL).filter(x=>rk[x]&&rk[x].f===1).length,total:tot};});
  const equipos={};if(usaEquipos)EQ.forEach((e,i)=>{const p=presentes(i);if(!p.length)return;let a=0,t=0,pts=0;p.forEach(x=>{a+=AL[x].ac;t+=R.length;pts+=AL[x].pts;});equipos[J.idEquipo(i)]={puntos:MODO==="carrera"?e.pos:Math.round(pts/p.length),aciertos:a,total:t};});
  return {equipos,alumnos,preguntas};}
