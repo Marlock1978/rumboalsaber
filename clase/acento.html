@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>¿Dónde va el acento? · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* ¿Dónde va el acento? (12-12-2026): sílaba tónica y tilde */
+.plb{font:900 clamp(60px,6vw,118px) Fraunces,Georgia,serif;letter-spacing:.06em;line-height:1}
+.plb.fin{color:#1f7a4b}
+.silabas{display:flex;gap:clamp(10px,1vw,18px);flex-wrap:wrap;justify-content:center}
+.silabas .tk{min-width:clamp(120px,10vw,200px);height:clamp(100px,14vh,160px);padding:0 18px;border-radius:30px;border:5px solid var(--borde);background:#fff;font-size:clamp(48px,4.4vw,86px);box-shadow:0 8px 0 var(--crema2);color:var(--tinta)}
+.silabas .tk.ton{background:#e8622a;color:#fff;border-color:#b24718;box-shadow:0 8px 0 #8a3510}
+.paso{display:flex;gap:16px;align-items:center;font-size:clamp(20px,1.6vw,30px);font-weight:900;color:var(--suave)}
+.paso b{display:grid;place-items:center;width:clamp(40px,3vw,52px);height:clamp(40px,3vw,52px);border-radius:50%;background:var(--suave);color:#fff;flex:none}
+.paso.on{color:var(--tinta)}.paso.on b{background:var(--tinta)}
+.paso.hecho{color:#1f7a4b}.paso.hecho b{background:var(--verde)}
+.si{display:flex;gap:clamp(12px,1.4vw,24px);flex-wrap:wrap;justify-content:center}
+.si .tk{min-height:clamp(70px,9vh,100px);padding:0 clamp(24px,2.4vw,44px);border-radius:999px;color:#fff;font-size:clamp(24px,2.2vw,40px)}
+.si .s1{background:var(--verde);box-shadow:0 8px 0 #1d6e45}.si .s0{background:#2f7bd8;box-shadow:0 8px 0 #1f5aa3}
+.si .tk:disabled{opacity:.25}
+.regla{color:var(--suave);font-size:clamp(17px,1.35vw,25px);font-weight:800;text-align:center;max-width:900px}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T,ca=J.idioma()==="ca";
+// [palabra bien escrita, sílabas sin tilde, sílaba tónica (desde 0)]; lleva tilde si la palabra bien escrita tiene á é í ó ú (o à è ò en catalán)
+const ES=[["pájaro","pa-ja-ro",0],["camión","ca-mion",1],["árbol","ar-bol",0],["reloj","re-loj",1],["mesa","me-sa",0],["lápiz","la-piz",0],["canción","can-cion",1],["ventana","ven-ta-na",1],
+ ["música","mu-si-ca",0],["pared","pa-red",1],["sofá","so-fa",1],["mamá","ma-ma",1],["libro","li-bro",0],["fácil","fa-cil",0],["ciudad","ciu-dad",1],["ratón","ra-ton",1],
+ ["recreo","re-cre-o",1],["miércoles","mier-co-les",0],["examen","e-xa-men",1],["azúcar","a-zu-car",1],["papel","pa-pel",1],["lámpara","lam-pa-ra",0]];
+const CA=[["ocell","o-cell",1],["camió","ca-mi-o",2],["arbre","ar-bre",0],["rellotge","re-llot-ge",1],["taula","tau-la",0],["llàpis","lla-pis",0],["cançó","can-ço",1],["finestra","fi-nes-tra",1],
+ ["música","mu-si-ca",0],["paret","pa-ret",1],["sofà","so-fa",1],["mamà","ma-ma",1],["llibre","lli-bre",0],["fàcil","fa-cil",0],["ciutat","ciu-tat",1],["ratolí","ra-to-li",2],
+ ["dimecres","di-me-cres",1],["pàgina","pa-gi-na",0],["avió","a-vi-o",2],["paper","pa-per",1],["cadira","ca-di-ra",1],["làmpada","lam-pa-da",0]];
+const TIL=ca?/[àèéíòóú]/:/[áéíóú]/;
+function regla(q){const d=q.syl.length-1-q.a,acaba=q.w.slice(-1);
+ if(!ca){const t=d===0?"aguda":d===1?"llana":"esdrújula";
+  const r=d===0?"Las agudas llevan tilde si acaban en vocal, n o s.":d===1?"Las llanas llevan tilde si NO acaban en vocal, n o s.":"Las esdrújulas llevan tilde siempre.";
+  return `«${q.w}» es ${t}. ${r}`;}
+ const t=d===0?"aguda":d===1?"plana":"esdrúixola";
+ const r=d===0?"Les agudes porten accent si acaben en vocal, vocal + s, -en o -in.":d===1?"Les planes porten accent si NO acaben en vocal, vocal + s, -en o -in.":"Les esdrúixoles porten accent sempre.";
+ return `«${q.w}» és ${t}. ${r}`;}
+let paso=1;
+J.mini({
+ titulo:["¿Dónde va el acento?","On va l'accent?"],tema:["Lengua: la tilde","Llengua: l'accent"],unidades:["palabras","paraules"],seg:30,
+ reglas:["Sale una palabra escrita sin tilde. El equipo al que le toca primero toca la sílaba que suena más fuerte y después dice si la palabra lleva tilde.",
+  "Surt una paraula escrita sense accent. L'equip a qui toca primer toca la síl·laba que sona més fort i després diu si la paraula porta accent."],
+ rondas(){return J.barajar((ca?CA:ES).slice()).slice(0,12).map(([w,s,a])=>({w,syl:s.split("-"),a,til:TIL.test(w)}));},
+ enunciado:q=>`<div class="k2">${L("Sílaba tónica","Síl·laba tònica")}</div><h1>${L("¿Dónde suena más fuerte?","On sona més fort?")}</h1><p>${L("Después: ¿lleva tilde?","Després: porta accent?")}</p>`,
+ pinta(q,api){paso=1;const a=api.area();
+  a.innerHTML=`<div class="plb" id="pw">${q.syl.join("")}</div><div class="silabas">${q.syl.map((s,i)=>`<button class="tk" data-i="${i}">${s}</button>`).join("")}</div>
+   <div class="paso on" id="ps1"><b>1</b>${L("Tocad la sílaba que suena más fuerte","Toqueu la síl·laba que sona més fort")}</div>
+   <div class="paso" id="ps2"><b>2</b>${L("¿Lleva tilde?","Porta accent?")}</div>
+   <div class="si"><button class="tk s1" data-t="1" disabled>${L("Sí, lleva tilde","Sí, porta accent")}</button><button class="tk s0" data-t="0" disabled>${L("No lleva","No en porta")}</button></div>`;
+  a.querySelectorAll(".silabas .tk").forEach(b=>b.onclick=()=>{if(api.cerrada||paso!==1)return;
+   if(+b.dataset.i===q.a){b.classList.add("ton");paso=2;J.son&&J.son("clic");a.querySelector("#ps1").className="paso hecho";a.querySelector("#ps2").className="paso on";a.querySelectorAll(".si .tk").forEach(x=>x.disabled=false);}
+   else{b.classList.add("sacude");setTimeout(()=>b.classList.remove("sacude"),500);api.mal(L(`«${b.textContent}» no es la que suena más fuerte.`,`«${b.textContent}» no és la que sona més fort.`));}});
+  a.querySelectorAll(".si .tk").forEach(b=>b.onclick=()=>{if(api.cerrada||paso!==2||b.disabled)return;
+   if((b.dataset.t==="1")===q.til)api.bien(q.til?L(`¡Sí! Se escribe «${q.w}».`,`Sí! S'escriu «${q.w}».`):L(`¡Eso es! «${q.w}» no lleva tilde.`,`Això mateix! «${q.w}» no porta accent.`));
+   else{b.disabled=true;api.mal(L("No es así.","No és així."));}});},
+ alAcertar(q,api){fin(q,api);},
+ solucion(q,api){const a=api.area();a.querySelectorAll(".silabas .tk").forEach((b,i)=>b.classList.toggle("ton",i===q.a));a.querySelectorAll(".si .tk").forEach(b=>b.disabled=(b.dataset.t==="1")!==q.til);fin(q,api);},
+ costado:q=>q.w
+});
+function fin(q,api){const a=api.area(),pw=a.querySelector("#pw");pw.textContent=q.w;pw.classList.add("fin");
+ a.querySelector("#ps1").outerHTML="";a.querySelector("#ps2").outerHTML=`<div class="regla">${regla(q)}</div>`;}
+</script>
+</body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>El mercado · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* El mercado (12-12-2026): pagar y dar el cambio con euros */
+.tique{display:flex;gap:clamp(14px,2.4vw,40px);align-items:center;justify-content:center;flex-wrap:wrap}
+.precio{background:#fff8e6;border:4px dashed #d9b46a;border-radius:24px;padding:clamp(10px,1.6vh,18px) clamp(16px,1.8vw,30px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.precio small{font-size:clamp(16px,1.2vw,22px);color:var(--suave);font-weight:800}
+.precio b{font:900 clamp(40px,3.8vw,72px) Fraunces,Georgia,serif;line-height:1}
+.flecha{font-size:clamp(30px,2.4vw,46px);color:var(--suave)}
+.cajam{width:100%;display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,16px);justify-content:center;align-items:center}
+.billete{width:clamp(110px,8.4vw,164px);height:clamp(62px,4.8vw,92px);border-radius:12px;display:grid;place-items:center;font:900 clamp(26px,2vw,40px) Fraunces,Georgia,serif;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 0 0 5px rgba(255,255,255,.28)}
+.moneda{width:clamp(68px,5.2vw,100px);height:clamp(68px,5.2vw,100px);border-radius:50%;display:grid;place-items:center;font:900 clamp(18px,1.5vw,28px) Nunito,Arial;box-shadow:0 6px 0 rgba(0,0,0,.2),inset 0 0 0 6px rgba(255,255,255,.35)}
+.m5c,.m2c,.m1c{width:clamp(58px,4.4vw,84px);height:clamp(58px,4.4vw,84px)}
+.b20{background:#3d79c9}.b10{background:#c9554d}.b5{background:#8b9298}
+.m200{background:radial-gradient(circle,#c9ccd1 0 54%,#e8bb3a 55%);color:#3a3a3a}
+.m100{background:radial-gradient(circle,#e8bb3a 0 54%,#c9ccd1 55%);color:#5b4410}
+.m50,.m20,.m10{background:#e8bb3a;color:#5b4410}
+.m5c{background:#c47a45;color:#fff}
+.bandeja{width:100%;min-height:clamp(96px,14vh,150px);border-radius:26px;border:4px dashed var(--borde);background:#fffdf8;display:flex;align-items:center;justify-content:center;gap:clamp(8px,.8vw,14px);flex-wrap:wrap;padding:12px}
+.bandeja .vacio{color:var(--suave);font-size:clamp(17px,1.3vw,24px);font-weight:800}
+.bandeja .suma{font:900 clamp(30px,2.6vw,50px) Fraunces,Georgia,serif;margin-left:clamp(8px,1.4vw,24px)}
+.bandeja .tk{transform:scale(.9)}
+.bandeja.sol{border-style:solid;border-color:var(--verde);background:#e9f6ee}
+@media (max-width:1300px) and (min-width:901px){.precio{padding:8px 14px}.precio b{font-size:34px}.precio small{font-size:14px}.flecha{font-size:24px}.tique{gap:10px;flex-wrap:nowrap}
+ .billete{width:84px;height:50px;font-size:22px}.moneda{width:54px;height:54px;font-size:15px}.m5c,.m2c,.m1c{width:48px;height:48px}.bandeja{min-height:72px}.bandeja .suma{font-size:26px}}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T;
+// cosas del mercado: [castellano, catalán, precio mínimo y máximo en céntimos]
+const COSAS=[["Un helado","Un gelat",150,350],["Un cuaderno","Una llibreta",120,290],["Un bocadillo","Un entrepà",250,450],["Un zumo","Un suc",80,180],
+ ["Un libro","Un llibre",800,1600],["Una pelota","Una pilota",500,1250],["Unos lápices de colores","Uns llapis de colors",300,750],["Una entrada de cine","Una entrada de cinema",550,900],
+ ["Una barra de pan","Una barra de pa",60,130],["Un kilo de manzanas","Un quilo de pomes",150,320],["Un cómic","Un còmic",400,950],["Un juego de mesa","Un joc de taula",1200,1900],
+ ["Una libreta de dibujo","Un bloc de dibuix",220,480],["Una planta","Una planta",350,890]];
+// dinero de la caja, en céntimos
+const DINERO=[[1000,"b10","10 €"],[500,"b5","5 €"],[200,"m200","2 €"],[100,"m100","1 €"],[50,"m50","50 c"],[20,"m20","20 c"],[10,"m10","10 c"],[5,"m5c","5 c"]];
+const pieza=(v,extra)=>{const d=DINERO.find(x=>x[0]===v)||[v,v>=500?"b20":"m100",J.euros(v)];return `<button class="tk ${d[0]>=500?"billete":"moneda"} ${d[1]}" data-v="${v}"${extra||""}>${d[2]}</button>`;};
+const paga20=v=>v===2000?`<div class="billete b20">20 €</div>`:v===1000?`<div class="billete b10">10 €</div>`:v===500?`<div class="billete b5">5 €</div>`:v===200?`<div class="moneda m200">2 €</div>`:`<div class="moneda m100">1 €</div>`;
+let puesto=[];
+function pintaBandeja(sol){const b=document.getElementById("band");if(!b)return;const s=puesto.reduce((a,v)=>a+v,0);
+ b.classList.toggle("sol",!!sol);
+ b.innerHTML=puesto.length?puesto.map((v,i)=>pieza(v,` data-i="${i}"`)).join("")+`<span class="suma">= ${J.euros(s)}</span>`:`<span class="vacio">${L("Aquí va el cambio. Tocad una pieza para quitarla.","Aquí va el canvi. Toqueu una peça per treure-la.")}</span>`;
+ if(!sol)b.querySelectorAll(".tk").forEach(f=>f.onclick=()=>{puesto.splice(+f.dataset.i,1);J.son&&J.son("clic");pintaBandeja();});}
+// el cambio con las mínimas piezas
+const cambio=c=>{const out=[];for(const [v] of DINERO)while(c>=v){out.push(v);c-=v;}return out;};
+J.mini({
+ titulo:["El mercado","El mercat"],tema:["Matemáticas: el dinero","Matemàtiques: els diners"],unidades:["compras","compres"],seg:60,
+ reglas:["Alguien compra algo y paga con un billete o una moneda. El equipo al que le toca da el cambio tocando el dinero de la caja y pulsa «Comprobar».",
+  "Algú compra una cosa i paga amb un bitllet o una moneda. L'equip a qui toca dona el canvi tocant els diners de la caixa i prem «Comprovar»."],
+ rondas(){return J.barajar(COSAS.slice()).slice(0,8).map(([es,ca_,a,b])=>{const precio=Math.round(J.azar(a,b)/5)*5;
+   const B=[100,200,500,1000,2000];let k=B.findIndex(x=>x>precio);if(k<B.length-1&&Math.random()<.35)k++;return {cosa:[es,ca_],precio,paga:B[k]};});},
+ enunciado:q=>`<div class="k2">${L("Dad el cambio","Doneu el canvi")}</div><h1>${L("¿Cuánto hay que devolver?","Quant s'ha de tornar?")}</h1><p>${L("Tocad el dinero de la caja. Si sobra o falta, rebote.","Toqueu els diners de la caixa. Si en sobra o en falta, rebot.")}</p>`,
+ pinta(q,api){puesto=[];
+  api.area().innerHTML=`<div class="tique"><div class="precio"><small>${T(q.cosa)} ${L("cuesta","costa")}</small><b>${J.euros(q.precio)}</b></div><div class="flecha">→</div><div class="precio"><small>${L("Paga con","Paga amb")}</small>${paga20(q.paga)}</div></div>
+   <div class="k3">${L("La caja: tocad el dinero para dar el cambio","La caixa: toqueu els diners per donar el canvi")}</div>
+   <div class="cajam">${DINERO.map(d=>pieza(d[0])).join("")}</div><div class="bandeja" id="band"></div>`;
+  api.area().querySelectorAll(".cajam .tk").forEach(f=>f.onclick=()=>{if(api.cerrada)return;if(puesto.length>=14)return;puesto.push(+f.dataset.v);puesto.sort((a,b)=>b-a);J.son&&J.son("clic");pintaBandeja();});
+  pintaBandeja();
+  api.botones([[L("Vaciar","Buidar"),()=>{puesto=[];pintaBandeja();},1],[L("Comprobar","Comprovar"),()=>{const s=puesto.reduce((a,v)=>a+v,0),ok=q.paga-q.precio;
+   if(s===ok)api.bien(L(`¡Correcto! ${J.euros(q.paga)} − ${J.euros(q.precio)} = ${J.euros(ok)}`,`Correcte! ${J.euros(q.paga)} − ${J.euros(q.precio)} = ${J.euros(ok)}`));
+   else api.mal(s>ok?L(`Habéis dado ${J.euros(s)}: sobra dinero.`,`Heu donat ${J.euros(s)}: en sobren.`):L(`Habéis dado ${J.euros(s)}: falta dinero.`,`Heu donat ${J.euros(s)}: en falten.`));}]]);},
+ rebote(q){puesto=[];pintaBandeja();},
+ solucion(q,api){const ok=q.paga-q.precio;puesto=cambio(ok);pintaBandeja(true);
+  api.msg(L(`${J.euros(q.paga)} − ${J.euros(q.precio)} = ${J.euros(ok)}`,`${J.euros(q.paga)} − ${J.euros(q.precio)} = ${J.euros(ok)}`),"mal");},
+ costado:q=>L(`${T(q.cosa)}: ${J.euros(q.precio)}, paga con ${J.euros(q.paga)}`,`${T(q.cosa)}: ${J.euros(q.precio)}, paga amb ${J.euros(q.paga)}`)
+});
+</script>
+</body></html>

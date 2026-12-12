@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>El mapa · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+/* El mapa (12-12-2026, maqueta aprobada por Andrés): por turnos, cada equipo conquista comunidades o provincias */
+.zona{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(16px,2.2vw,40px)}
+.zona .mapaJ{height:100%}
+.lado{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(12px,1.8vh,22px);min-height:0}
+.busca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(16px,2.4vh,30px) 24px}
+.busca .k2{font-size:clamp(15px,1.2vw,22px);font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja)}
+.busca h1{font-size:clamp(40px,4.4vw,88px);line-height:1}
+.busca p{font-size:clamp(17px,1.4vw,26px);color:var(--suave)}
+.busca h1.cual{font-size:clamp(30px,2.8vw,54px);line-height:1.1}
+.busca.ok{background:#e9f6ee;border-color:var(--verde)}.busca.ok .k2,.busca.ok h1{color:#1f7a4b}
+.busca.no{background:#fdf0ec;border-color:#e0533d}.busca.no .k2{color:#b3261e}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.turno{display:flex;align-items:center;gap:14px;font-size:clamp(20px,1.7vw,32px);font-weight:900}
+.turno .pt{width:26px;height:26px;border-radius:50%;flex:none}
+.msg{font-size:clamp(18px,1.5vw,26px);font-weight:900;min-height:1.3em;text-align:center}
+.msg.mal{color:#c8323c}
+.lado .resps{grid-template-columns:1fr;gap:12px;flex:none}
+.lado .resps .resp{min-height:clamp(58px,8vh,92px)}
+.pie{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pie .bt{min-width:min(100%,320px)}
+.niveles{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.niveles button{min-height:84px;padding:10px 34px;border-radius:28px;border:4px solid var(--borde);background:#fff;font:900 clamp(20px,1.7vw,30px) Nunito,Arial;box-shadow:0 6px 0 var(--borde);display:flex;flex-direction:column;align-items:center}
+.niveles button small{font-size:.6em;color:var(--suave)}
+.niveles button.on{border-color:var(--tinta);box-shadow:0 6px 0 var(--tinta)}
+.fin{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(16px,2.2vw,40px)}
+.fin .mapaJ{height:100%}
+.gana{text-align:center;padding:24px}.gana h1{font-size:clamp(36px,3.6vw,68px);line-height:1.05}.gana p{font-size:clamp(17px,1.4vw,24px);color:var(--suave);margin-top:8px}
+.tabla{display:flex;flex-direction:column;gap:10px}
+.tabla div{display:flex;align-items:center;gap:12px;border-radius:20px;padding:10px 18px;color:#fff;font-weight:900;font-size:clamp(18px,1.5vw,26px)}
+.tabla div b{margin-left:auto;font-family:Fraunces,Georgia,serif;font-size:1.3em}
+.tabla div small{font-size:.75em;opacity:.9}
+/* 12-12: el mapa lo más grande posible; el crono va en la columna, no flotando */
+
+
+.zona{grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr)}
+.juego>.equipos .eq i{width:clamp(64px,5vw,100px)!important;height:clamp(64px,5vw,100px)!important}
+.juego>.equipos{margin-top:4px}
+.lado .resps .resp span:not(.ok){font-size:clamp(20px,1.6vw,30px)!important;line-height:1.1}
+.busca p{font-size:clamp(18px,1.4vw,26px)!important}
+.lado .fila{justify-content:flex-end}
+@media (max-width:1300px){.zona,.fin{grid-template-columns:minmax(0,2fr) minmax(250px,1fr)}}
+@media (max-width:900px){.zona,.fin{grid-template-columns:1fr;grid-template-rows:auto minmax(300px,55vh)}.zona .lado,.fin .lado{order:-1}.app{overflow:auto}}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="mapas/mapa-espana.js"></script>
+<script src="mapas/mapa-baleares.js"></script>
+<script src="mapas/mapa.js"></script>
+<script>
+J.sinTema=1;
+const c=J.config(), EQ=J.equiposDe(c), j=document.getElementById("j"), cont=document.getElementById("cont"), ca=J.idioma()==="ca", L=(e,k)=>ca?k:e;
+let nivel=["prov","bal","pit"].includes(localStorage.getItem("juegos:mapaNivel"))?localStorage.getItem("juegos:mapaNivel"):"com";
+// textos de cada nivel: [nombre del nivel, una, varias, abreviatura, «¿dónde está…?», «¿qué … es?», título final]
+const TX=()=>({com:[L("Comunidades autónomas","Comunitats autònomes"),L("comunidad","comunitat"),L("comunidades","comunitats"),"com.",L("¿Dónde está esta comunidad?","On és aquesta comunitat?"),L("¿Qué comunidad es?","Quina comunitat és?"),L("¡ESPAÑA CONQUISTADA!","ESPANYA CONQUERIDA!")],
+ prov:[L("Provincias","Províncies"),L("provincia","província"),L("provincias","províncies"),"prov.",L("¿Dónde está esta provincia?","On és aquesta província?"),L("¿Qué provincia es?","Quina província és?"),L("¡ESPAÑA CONQUISTADA!","ESPANYA CONQUERIDA!")],
+ bal:[L("Islas Baleares","Illes Balears"),L("isla","illa"),L("islas","illes"),L("isl.","ill."),L("¿Dónde está esta isla?","On és aquesta illa?"),L("¿Qué isla es?","Quina illa és?"),L("¡BALEARES CONQUISTADAS!","BALEARS CONQUERIDES!")],
+ pit:[L("Pitiusas: municipios","Pitiüses: municipis"),L("municipio","municipi"),L("municipios","municipis"),L("mun.","mun."),L("¿Dónde está este municipio?","On és aquest municipi?"),L("¿Qué municipio es?","Quin municipi és?"),L("¡PITIUSAS CONQUISTADAS!","PITIÜSES CONQUERIDES!")]})[nivel];
+const SEG=40;
+let PR=[], n=0, turno=0, intento=0, M=null, elegida=null, crono=null, quien={}, costado=[];
+const NOMN=()=>TX()[0];
+const N=(id,corto)=>J.mapaNombre(nivel,id,corto);
+function cabecera(){document.getElementById("kk").textContent=L("El mapa","El mapa")+" · "+NOMN();}
+function inicio(){cabecera();
+ J.portada(j,L("El mapa","El mapa"),L(`Por turnos, cada equipo conquista el mapa. A veces sale un nombre y hay que tocar dónde está en el mapa; otras veces se marca una zona y hay que decir cuál es. Si el equipo acierta, la pinta de su color y gana 100 puntos. Si falla, el equipo siguiente puede intentarlo y gana 50.`,
+  `Per torns, cada equip conquereix el mapa. De vegades surt un nom i s'ha de tocar on és al mapa; altres vegades es marca una zona i s'ha de dir quina és. Si l'equip encerta, la pinta del seu color i guanya 100 punts. Si falla, l'equip següent ho pot provar i en guanya 50.`),EQ,L("Empezar","Començar"),empieza);
+ const go=j.querySelector("#go");
+ go.insertAdjacentHTML("beforebegin",`<div class="niveles"><button data-n="com">${L("Comunidades","Comunitats")}<small>17 ${L("preguntas","preguntes")}</small></button><button data-n="prov">${L("Provincias","Províncies")}<small>20 ${L("de las 50","de les 50")}</small></button><button data-n="bal">${L("Islas Baleares","Illes Balears")}<small>${L("5 islas","5 illes")}</small></button><button data-n="pit">${L("Pitiusas","Pitiüses")}<small>${L("6 municipios","6 municipis")}</small></button></div>`);
+ const marca=()=>j.querySelectorAll(".niveles button").forEach(b=>b.classList.toggle("on",b.dataset.n===nivel));marca();
+ j.querySelectorAll(".niveles button").forEach(b=>b.onclick=()=>{nivel=b.dataset.n;localStorage.setItem("juegos:mapaNivel",nivel);marca();cabecera();J.son&&J.son("clic");});}
+function empieza(){J.nuevaPartida&&J.nuevaPartida();EQ.forEach(e=>e.pts=0);quien={};costado=[];n=0;turno=0;
+ const zs=J.mapaZonas(nivel);let z=J.barajar(zs).slice(0,nivel==="prov"?20:17),tipo=i=>i%2?"cual":"toca";
+ // en Baleares y Pitiusas hay pocas zonas: cada una sale dos veces (primero tocarla y luego decir cuál es)
+ if(nivel==="bal"||nivel==="pit"){let b=J.barajar(zs);while(b[0]===z[z.length-1])b=J.barajar(zs);const m=z.length;z=z.concat(b);tipo=i=>i<m?"toca":"cual";}
+ // se alternan: tocar en el mapa y decir cuál es
+ PR=z.map((id,i)=>{const q={id,tipo:tipo(i)};
+  if(q.tipo==="cual"){const otras=J.barajar(J.mapaZonas(nivel).filter(x=>x!==id)).slice(0,3),ops=J.barajar([id].concat(otras));q.ops=ops.map(x=>N(x));q.ids=ops;q.ok=ops.indexOf(id);}return q;});
+ ronda();}
+function ronda(){const q=PR[n];intento=0;elegida=null;cont.textContent=L(`Pregunta ${n+1} de ${PR.length}`,`Pregunta ${n+1} de ${PR.length}`);
+ j.innerHTML=`<div class="zona"><div id="mp"></div><div class="lado">
+  <div class="tarj busca" id="bu">${q.tipo==="toca"?`<div class="k2">${L("Tocad en el mapa","Toqueu al mapa")}</div><h1>${N(q.id)}</h1><p>${TX()[4]}</p>`
+   :`<div class="k2">${L("Mirad la zona marcada","Mireu la zona marcada")}</div><h1 class="cual">${TX()[5]}</h1>`}</div>
+  ${q.tipo==="cual"?`<div class="resps" id="rs"></div>`:""}
+  <div class="msg" id="msg"></div>
+  <div class="fila"><div class="turno"><span class="pt" id="pt"></span><span id="tt"></span></div><div class="reloj" id="rl"></div></div>
+  <div class="pie" id="pie">${q.tipo==="toca"?`<button class="bt" id="ya" disabled>${L("¡Es esta!","És aquesta!")}</button>`:""}</div>
+ </div></div>${J.filaEquipos(EQ,turno)}`;
+ M=J.Mapa(document.getElementById("mp"),{nivel,toca:q.tipo==="toca"?toca:null});
+ Object.keys(quien).forEach(id=>M.color(id,quien[id]>=0?EQ[quien[id]].col:"#cfc6b8"));
+ if(q.tipo==="cual"){M.clase(q.id,"foco");M.anillo(q.id);J.respuestas(document.getElementById("rs"),q,i=>responde(i));}
+ else document.getElementById("ya").onclick=()=>{if(elegida)comprueba(elegida===q.id,elegida);};
+ J.pinta(j);pintaTurno();J.entra(j.querySelector(".lado"));
+ crono=J.reloj(document.getElementById("rl"),SEG,()=>{J.son&&J.son("err");fallo(null);});}
+function pintaTurno(){const e=EQ[turno];document.getElementById("pt").style.background=e.col;document.getElementById("tt").textContent=J.turno(intento?"rebote":"juegan",e);
+ j.querySelectorAll(".equipos .eq").forEach((x,i)=>x.classList.toggle("fuera",i!==turno));}
+function toca(id){if(!PR[n]||PR[n].tipo!=="toca"||!document.getElementById("ya"))return;
+ if(quien[id]!==undefined&&id!==PR[n].id){}M.limpia("sel");elegida=id;M.clase(id,"sel");document.getElementById("ya").disabled=false;J.son&&J.son("clic");}
+function responde(i){const q=PR[n];const b=j.querySelectorAll("#rs .resp")[i];if(!b||b.disabled)return;comprueba(i===q.ok,q.ids[i],b);}
+function comprueba(bien,id,boton){const q=PR[n],msg=document.getElementById("msg");
+ if(bien){crono&&crono.parar();J.anota(turno,true);J.suma(j,EQ,turno,intento?50:100);quien[q.id]=turno;M.limpia("sel");M.limpia("foco");M.quitaEtiquetas();
+  M.color(q.id,EQ[turno].col);M.etiqueta(q.id,N(q.id,true));J.purpurina&&J.purpurina(80);
+  if(q.tipo==="cual")J.marcaBuena(document.getElementById("rs"),q.ok);
+  cierra(true);return;}
+ J.son&&J.son("err");J.anota(turno,false);
+ if(q.tipo==="toca"){M.limpia("sel");msg.className="msg mal";msg.textContent=L("No. Eso es ","No. Això és ")+N(id)+".";elegida=null;document.getElementById("ya").disabled=true;}
+ else{boton.disabled=true;boton.classList.add("apaga");msg.className="msg mal";msg.textContent=L("No es esa.","No és aquesta.");}
+ fallo(id);}
+function fallo(){const q=PR[n];
+ if(intento===0&&EQ.length>1){intento=1;turno=(turno+1)%EQ.length;pintaTurno();crono&&crono.parar();crono=J.reloj(document.getElementById("rl"),Math.round(SEG*.6),()=>{J.son&&J.son("err");fallo();});
+  const msg=document.getElementById("msg");if(!msg.textContent){msg.className="msg mal";msg.textContent=L("¡Se acabó el tiempo!","S'ha acabat el temps!");}
+  msg.textContent+=" "+L("¡Rebote para el equipo siguiente!","Rebot per a l'equip següent!");return;}
+ crono&&crono.parar();const yaEra=quien[q.id]>=0;if(!yaEra)quien[q.id]=-1;costado.push({p:N(q.id),total:1,mal:1});M.limpia("sel");M.limpia("foco");M.quitaEtiquetas();
+ if(!yaEra)M.color(q.id,"#cfc6b8");M.clase(q.id,"bien");M.etiqueta(q.id,N(q.id,true),true);M.anillo(q.id);
+ if(q.tipo==="cual")J.marcaBuena(document.getElementById("rs"),q.ok);
+ cierra(false);}
+function cierra(bien){const q=PR[n],bu=document.getElementById("bu");const MASC=nivel==="pit";
+ bu.className="tarj busca "+(bien?"ok":"no");
+ bu.innerHTML=`<div class="k2">${bien?(MASC?L("¡Conquistado!","Conquerit!"):L("¡Conquistada!","Conquerida!")):(MASC?L("Nadie lo ha encontrado","Ningú no l'ha trobat"):L("Nadie la ha encontrado","Ningú no l'ha trobada"))}</div><h1>${N(q.id)}</h1><p>${bien?(EQ[turno].propio?EQ[turno].nombre+(MASC?L(" lo pinta de su color."," el pinta del seu color."):L(" la pinta de su color."," la pinta del seu color.")):L("Los ","Els ")+EQ[turno].nombre+(MASC?L(" lo pintan de su color."," el pinten del seu color."):L(" la pintan de su color."," la pinten del seu color."))):(quien[q.id]>=0?L("Sigue siendo de los ","Continua sent dels ")+EQ[quien[q.id]].nombre+".":L("Se queda en gris.","Es queda en gris."))}<br>${J.mapaDato(nivel,q.id)}</p>`;
+ J.entra(bu);
+ const msg=document.getElementById("msg");msg.textContent="";const rs=document.getElementById("rs");if(rs)rs.remove();
+ document.getElementById("pie").innerHTML=`<button class="bt" id="sig">${n+1<PR.length?L("Siguiente","Següent")+J.ICO.sig:L("Ver resultados","Veure resultats")}</button>`;
+ document.getElementById("sig").onclick=()=>{n++;turno=(turno+(intento?0:1))%EQ.length;n<PR.length?ronda():fin();};}
+function fin(){cont.textContent=L("Resultados","Resultats");
+ const ord=EQ.map((e,i)=>Object.assign({i,z:Object.values(quien).filter(x=>x===i).length},e)).sort((a,b)=>b.pts-a.pts||b.z-a.z);
+ const emp=ord.filter(e=>e.pts===ord[0].pts&&e.z===ord[0].z);
+ j.innerHTML=`<div class="fin"><div id="mp"></div><div class="lado">
+  <div class="tarj gana"><div class="k2" style="font-size:18px;font-weight:900;letter-spacing:.16em;color:var(--naranja)">${TX()[6]}</div>
+   <h1>${emp.length>1?L("¡Empate!","Empat!"):(emp[0].propio?L("Gana ","Guanya ")+emp[0].nombre:L("Ganan los ","Guanyen els ")+emp[0].nombre)}</h1><p>${emp.map(e=>e.nombre).join(ca?" i ":" y ")} · ${ord[0].z} ${ord[0].z===1?TX()[1]:TX()[2]}</p></div>
+  <div class="tabla">${ord.map(e=>`<div style="background:${e.col}">${e.nombre}<small>${e.z} ${TX()[3]}</small><b>${e.pts}</b></div>`).join("")}</div>
+  <div class="pie"><button class="bt sec" id="otra">${L("Otra vez","Una altra vegada")}</button><a href="index.html"><button class="bt">${L("Otro juego","Un altre joc")}</button></a></div>
+ </div></div>`;
+ M=J.Mapa(document.getElementById("mp"),{nivel});
+ Object.keys(quien).forEach(id=>{M.color(id,quien[id]>=0?EQ[quien[id]].col:"#cfc6b8");M.etiqueta(id,N(id,true),quien[id]<0);});
+ document.getElementById("otra").onclick=inicio;
+ setTimeout(()=>J.purpurinaEn(j.querySelectorAll(".gana")),400);J.son&&J.son("aplauso");
+ J.guardaPartida&&J.guardaPartida(J.datosEquipos(EQ,costado),j.querySelector(".lado"));}
+inicio();
+</script>
+</body></html>

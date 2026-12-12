@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Juegos de clase · Rumbo al Saber</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Juegos de clase · Rumbo al Saber</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -99,6 +99,7 @@ body{overflow:auto}
 /* clase del espacio del docente (12-12, sin publicar): solo sale si hay servidor de cuentas */
 .claseC{margin-top:clamp(14px,2vw,30px);padding:clamp(14px,1.4vw,22px) clamp(18px,1.8vw,30px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .claseC h2{font-size:clamp(24px,2vw,36px);margin:0}.claseC select{font:800 20px Nunito,Arial;padding:10px 14px;border-radius:14px;border:3px solid var(--borde);background:#fff;min-width:220px}
+.claseC .cico{flex:none;width:clamp(70px,5.6vw,100px);height:auto;margin:-12px 0;filter:drop-shadow(0 5px 6px rgba(80,40,10,.15))}
 .claseC .aviso{flex:1;min-width:220px}.claseC a{font-weight:900;color:var(--naranja2)}
 .equiposC{margin-top:clamp(14px,2vw,30px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px)}
 .equiposC .cabe{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -160,6 +161,16 @@ body{overflow:auto}
 @media (max-width:1200px){.juegos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:980px){.cab{grid-template-columns:1fr}.juegos{grid-template-columns:1fr 1fr}.ajustes{margin-left:0}}
 @media (max-width:640px){.juegos{grid-template-columns:1fr}}
+/* 12-12 (Andrés): tarjetas más pequeñas, al menos 4 por fila en la pizarra */
+.juegos{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))!important;gap:clamp(12px,1vw,20px)}
+.jg{padding:16px 16px 16px;min-height:0}
+.jg .ico-j{margin:-4px 0 4px}.jg .ico-j img{width:clamp(84px,6vw,110px)}
+.jg h3{font-size:clamp(21px,1.45vw,27px);line-height:1.1}
+.jg .como{margin-top:6px;font-size:11px}
+.jg p{font-size:clamp(14px,.9vw,16px);margin-top:4px;line-height:1.3}
+.jg .et{margin:10px 0 12px;gap:6px}.jg .et span{font-size:12px;padding:4px 9px}
+.jg .bt{min-height:52px;font-size:19px}
+@media (min-width:1500px){.juegos{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important}}
 :root{--marron:#7a4a26}
 /* móvil */
 .ayuda .cols>*{min-width:0}
@@ -281,15 +292,24 @@ const JUEGOS=[
  {g:"jPiz",id:"dibuja",n:["Dibuja y adivina","Dibuixa i endevina"],d:["Un alumno dibuja una palabra del tema sin letras ni números. Su equipo tiene un minuto para adivinarla.","Un alumne dibuixa una paraula del tema sense lletres ni números. El seu equip té un minut per endevinar-la."],tipo:"palabras",min:3,m:["gema morado feliz","gota turquesa pensando"],et:[["Dibujar","Dibuixar"],["Un minuto","Un minut"]],b:["Jugar","Jugar"]},
  {g:"jPiz",id:"apuesta",n:["Apuesta segura","Aposta segura"],d:["Cada equipo apunta su respuesta y apuesta puntos según lo seguro que esté. Si acierta los gana; si falla, los pierde.","Cada equip apunta la resposta i aposta punts segons com n'estigui de segur. Si encerta, els guanya; si falla, els perd."],tipo:"test",min:3,m:["bola naranja acierto","malvavisco verde pensando"],et:[["Apuestas","Apostes"],["Papel","Paper"]],b:["Jugar","Jugar"]},
  {g:"jPiz",id:"reloj",n:["El reloj","El rellotge"],d:["Sale una hora en palabras o en digital y el equipo mueve las agujas del reloj grande hasta ponerla.","Surt una hora en paraules o en digital i l'equip mou les agulles del rellotge gran fins a posar-la."],tipo:"reloj",min:0,m:["estrella rojo feliz","brote naranja oh"],et:[["La hora","L'hora"],["Agujas","Agulles"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"mapa",n:["El mapa","El mapa"],d:["Por turnos, cada equipo conquista el mapa: toca la comunidad, la provincia, la isla de Baleares o el municipio de las Pitiusas que sale, o dice cuál está marcada. Si acierta, la pinta de su color.","Per torns, cada equip conquereix el mapa: toca la comunitat, la província, l'illa de les Balears o el municipi de les Pitiüses que surt, o diu quina està marcada. Si encerta, la pinta del seu color."],tipo:"mapa",min:0,m:["gota verde feliz","bola azul pensando"],et:[["España, Baleares y Pitiusas","Espanya, Balears i Pitiüses"],["Tocar el mapa","Tocar el mapa"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"mercado",n:["El mercado", "El mercat"],d:["Alguien compra algo y paga. El equipo da el cambio tocando los billetes y las monedas de la caja.", "Algú compra una cosa i paga. L'equip dona el canvi tocant els bitllets i les monedes de la caixa."],tipo:"mini",min:0,m:["estrella amarillo super", "bola naranja acierto"],et:[["Euros", "Euros"], ["Dar el cambio", "Donar el canvi"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"balanza",n:["La balanza", "La balança"],d:["El equipo pone pesas en el plato vacío hasta que los dos platos pesen lo mismo. Cada pesa, una sola vez.", "L'equip posa peses al plat buit fins que els dos plats pesin el mateix. Cada pesa, una sola vegada."],tipo:"mini",min:0,m:["gema morado pensando", "nube turquesa feliz vinilo punto"],et:[["Sumar y restar", "Sumar i restar"], ["Kilos", "Quilos"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"barras",n:["Gráfico de barras", "Gràfic de barres"],d:["Sale un gráfico de barras y una pregunta: cuántos hay, cuántos más, cuál tiene más… El equipo lo lee y elige la respuesta.", "Surt un gràfic de barres i una pregunta: quants n'hi ha, quants més, quin en té més… L'equip el llegeix i tria la resposta."],tipo:"mini",min:0,m:["gota verde acierto", "estrella coral super"],et:[["Leer datos", "Llegir dades"], ["4 respuestas", "4 respostes"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"tablas",n:["Las tablas", "Les taules"],d:["Sale una multiplicación y el equipo tiene muy poco tiempo para elegir el resultado. Los puntos de colores ayudan.", "Surt una multiplicació i l'equip té molt poc temps per triar el resultat. Els punts de colors ajuden."],tipo:"mini",min:0,m:["bola azul acierto", "estrella rojo feliz"],et:[["Multiplicar", "Multiplicar"], ["Contrarreloj", "Contrarellotge"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"falta",n:["Encuentra la falta", "Troba la falta"],d:["Sale una frase con una palabra mal escrita. El equipo la toca y después elige cómo se escribe bien.", "Surt una frase amb una paraula mal escrita. L'equip la toca i després tria com s'escriu bé."],tipo:"mini",min:0,m:["malvavisco amarillo feliz vinilo punto", "gota rosa acierto vinilo grande"],et:[["Ortografía", "Ortografia"], ["Dos pasos", "Dos passos"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"silabas",n:["Las sílabas", "Les síl·labes"],d:["Sale una pista y las sílabas de la palabra, desordenadas. El equipo las toca en orden para formarla.", "Surt una pista i les síl·labes de la paraula, desordenades. L'equip les toca en ordre per formar-la."],tipo:"mini",min:0,m:["gema morado feliz", "gota turquesa pensando"],et:[["Sílabas", "Síl·labes"], ["Adivinanza", "Endevinalla"]],b:["Jugar","Jugar"]},
+ {g:"jPiz",id:"acento",n:["¿Dónde va el acento?", "On va l'accent?"],d:["Sale una palabra sin tilde. El equipo toca la sílaba que suena más fuerte y después dice si lleva tilde.", "Surt una paraula sense accent. L'equip toca la síl·laba que sona més fort i després diu si porta accent."],tipo:"mini",min:0,m:["gelatina naranja oh", "estrella amarillo super"],et:[["La tilde", "L'accent"], ["Sílaba tónica", "Síl·laba tònica"]],b:["Jugar","Jugar"]},
  {g:"jTab",id:"tabletas",n:["Reto con Chromebook","Repte amb Chromebook"],d:["Cada alumno entra en la sala con su Chromebook o tableta y contesta él solo. Puntos por acertar y por rapidez, y podio al final.","Cada alumne entra a la sala amb el seu Chromebook o tauleta i respon ell sol. Punts per encertar i per rapidesa, i podi al final."],tipo:"test",min:4,m:["nube turquesa feliz vinilo punto","gema morado pensando"],et:[["1 por alumno","1 per alumne"]],net:1,b:["Crear sala privada","Crear sala privada"]},
  {g:"jTab",id:"pizarritas",href:"tabletas.html?juego=pizarritas",n:["Pizarritas con Chromebook","Pissarretes amb Chromebook"],d:["Cada alumno escribe la respuesta en su aparato y se corrige sola. Tú puedes dar por buena una respuesta que el programa no reconozca.","Cada alumne escriu la resposta al seu aparell i es corregeix sola. Tu pots donar per bona una resposta que el programa no reconegui."],tipo:"pizarritas",min:3,m:["malvavisco amarillo feliz vinilo punto","gota rosa acierto vinilo grande"],et:[["1 por alumno","1 per alumne"],["Escribir","Escriure"]],net:1,b:["Crear sala privada","Crear sala privada"]},
  {g:"jTab",id:"clasifica",href:"tabletas.html?juego=clasifica",n:["Clasifica con Chromebook","Classifica amb Chromebook"],d:["Cada alumno manda cada palabra a su grupo en su aparato. La pizarra enseña cuántos han acertado cada una.","Cada alumne envia cada paraula al seu grup al seu aparell. La pissarra mostra quants han encertat cadascuna."],tipo:"clasifica",min:1,m:["brote verde feliz vinilo grande","bola azul pensando"],et:[["1 por alumno","1 per alumne"],["Por grupos","Per grups"]],net:1,b:["Crear sala privada","Crear sala privada"]},
  {g:"jTab",id:"ordena",href:"tabletas.html?juego=ordena",n:["Ordena con Chromebook","Ordena amb Chromebook"],d:["Cada alumno ordena las fichas en su aparato. Puntos por cada ficha en su sitio.","Cada alumne ordena les fitxes al seu aparell. Punts per cada fitxa al seu lloc."],tipo:"ordena",min:1,m:["gelatina naranja oh","estrella amarillo super"],et:[["1 por alumno","1 per alumne"],["Secuencias","Seqüències"]],net:1,b:["Crear sala privada","Crear sala privada"]},
  {g:"jTab",id:"reloj",href:"tabletas.html?juego=reloj",n:["El reloj con Chromebook","El rellotge amb Chromebook"],d:["Sale una hora en la pizarra y cada alumno mueve las agujas de su propio reloj hasta ponerla.","Surt una hora a la pissarra i cada alumne mou les agulles del seu propi rellotge fins a posar-la."],tipo:"reloj",min:0,m:["estrella rojo feliz","brote naranja oh"],et:[["1 por alumno","1 per alumne"],["La hora","L'hora"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"mapa",href:"tabletas.html?juego=mapa",n:["El mapa con Chromebook","El mapa amb Chromebook"],d:["Sale una comunidad o una provincia en la pizarra y cada alumno la toca en el mapa de su aparato, o dice cuál está marcada.","Surt una comunitat o una província a la pissarra i cada alumne la toca al mapa del seu aparell, o diu quina està marcada."],tipo:"mapa",min:0,m:["gota verde feliz","bola azul pensando"],et:[["1 por alumno","1 per alumne"],["Comunidades y provincias","Comunitats i províncies"]],net:1,b:["Crear sala privada","Crear sala privada"]},
  {g:"jTab",id:"carrera",href:"tabletas.html?juego=carrera",n:["Carrera con Chromebook","Cursa amb Chromebook"],d:["Todos contestan a la vez en su aparato. Si acierta al menos la mitad de un equipo, su mascota avanza una casilla. Gana quien llega antes a la meta.","Tots responen alhora al seu aparell. Si encerta almenys la meitat d'un equip, la seva mascota avança una casella. Guanya qui arriba abans a la meta."],tipo:"test",min:4,m:["gota verde acierto","malvavisco amarillo nervioso vinilo punto"],et:[["1 por alumno","1 per alumne"],["Por equipos","Per equips"]],net:1,b:["Crear sala privada","Crear sala privada"]},
 ];
 const $=id=>document.getElementById(id);
-function cuantos(j){if(j.tipo==="palabras")return J.palabras(c).length;if(j.tipo==="reloj")return 0;if(j.tipo==="pizarritas")return J.cuenta(c,"num")+J.cuenta(c,"escribe")+J.cuenta(c,"vf");return J.cuenta(c,j.tipo);}
+function cuantos(j){if(j.tipo==="palabras")return J.palabras(c).length;if(j.tipo==="reloj"||j.tipo==="mapa"||j.tipo==="mini")return 0;if(j.tipo==="pizarritas")return J.cuenta(c,"num")+J.cuenta(c,"escribe")+J.cuenta(c,"vf");return J.cuenta(c,j.tipo);}
 const UD={parejas:"parejas",clasifica:"clasifica",ordena:"ordena",palabras:"palabrasU"};
 const I=x=>x[ca()?1:0];
 let nuevo=-1; // primera mascota nueva (todas las de detrás llegan dando un saltito)
@@ -318,7 +338,7 @@ const AREACOL={mates:["#2b6fcf","#1d4f97"],llengua:["#d9661f","#a24912"],medi:["
 function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];
  for(const g of ["jPiz","jTab"]){$(g).style.setProperty("--ac",ac?ac[0]:"");$(g).style.setProperty("--ac2",ac?ac[1]:"");}
  for(const g of ["jPiz","jTab"]){$(g).innerHTML=JUEGOS.filter(j=>j.g===g).map(j=>{
-  const n=cuantos(j), propiaNo=c.set==="propias"&&j.tipo!=="test", ok=!propiaNo&&n>=j.min;
+  const n=cuantos(j), propiaNo=c.set==="propias"&&!["test","reloj","mapa","mini"].includes(j.tipo), ok=!propiaNo&&n>=j.min;
   const cuenta=propiaNo?`<span class="nohay">${T("soloTemas")}</span>`:j.min===0?"":ok?`<span class="hay">${n} ${T(UD[j.tipo]||"preguntas")}</span>`:`<span class="nohay">${T("noHay")}</span>`;
   return `<div class="jg tarj${ok?"":" no"}" style="--n:${JUEGOS.filter(x=>x.g===g).indexOf(j)}"><div class="ico-j"><img src="img/juegos/${j.id}.webp" alt="" loading="lazy"></div><h3>${I(j.n)}</h3><div class="como">${T("como")}</div><p>${I(j.d)}</p>
    <div class="et">${cuenta}${j.et.map(e=>`<span>${I(e)}</span>`).join("")}${j.net?`<span class="net">${T(window.SERVIDOR_SALAS?"internet":"local")}</span>`:""}</div>
@@ -368,7 +388,7 @@ document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.
 // --- clase del espacio del docente: al acabar cada juego, la partida se guarda en ella (sin nombres) ---
 function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
 function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCENTES){s.hidden=true;return;}s.hidden=false;
- const h2=`<h2>${L("Tu clase","La teva classe")}</h2>`;
+ const h2=`<img class="cico" src="img/juegos/tu-clase.webp" alt="" width="320" height="320"><h2>${L("Tu clase","La teva classe")}</h2>`;
  if(!J.token()){s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;return;}
  J.api("/yo").then(yo=>{const act=J.clase(),hay=act&&yo.clases.some(x=>x.id===act.id);if(act&&!hay)J.clase(null);
   if(hay)J.api("/clases/"+act.id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]);if(JSON.stringify(eqs)!==JSON.stringify(act.equipos||[])){J.clase(Object.assign({},act,{equipos:eqs}));mascotas();}}).catch(()=>{});

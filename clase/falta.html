@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Encuentra la falta · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* Encuentra la falta (12-12-2026): tocar la palabra mal escrita y elegir cómo se escribe */
+.frase{display:flex;flex-wrap:wrap;gap:clamp(10px,1vw,18px);justify-content:center;max-width:1150px}
+.plb{padding:clamp(10px,1.4vh,18px) clamp(16px,1.6vw,30px);border-radius:24px;border:4px solid var(--borde);background:#fff;font-size:clamp(30px,3vw,58px);box-shadow:0 7px 0 var(--crema2);color:var(--tinta)}
+.plb.sel{border-color:var(--tinta);background:#ffe39a}
+.plb.bien{border-color:var(--verde);background:#e9f6ee;color:#1f7a4b}
+.plb.mal{border-color:#e0533d;background:#fdf0ec;color:#b3261e;text-decoration:line-through}
+.paso2{display:flex;flex-direction:column;align-items:center;gap:14px}
+.paso2 .k3{color:var(--naranja)}
+.escribe{display:flex;gap:clamp(10px,1vw,18px);flex-wrap:wrap;justify-content:center}
+.escribe .tk{min-height:clamp(70px,9vh,100px);padding:0 clamp(20px,2vw,40px);border-radius:999px;background:#fff;border:4px solid var(--tinta);box-shadow:0 7px 0 var(--borde);font-size:clamp(28px,2.6vw,50px);color:var(--tinta)}
+.escribe .tk.apaga{opacity:.25}
+.escribe .tk.buena{background:#e9f6ee;border-color:var(--verde);color:#1f7a4b}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T,ca=J.idioma()==="ca";
+// frases: [frase con la falta, palabra mal escrita, cómo se escribe, otras dos formas incorrectas]
+const ES=[["Ayer fuimos a la plaia con mi primo","plaia","playa","plalla","plaja"],["Mi hermano tiene una vicicleta nueva","vicicleta","bicicleta","bisicleta","vizicleta"],
+ ["El gato duerme ensima de la cama","ensima","encima","enzima","hencima"],["Hoy hace mucho calor en la ciudaz","ciudaz","ciudad","ciudat","siudad"],
+ ["La profesora nos leyó un quento","quento","cuento","cuentto","qüento"],["Me gusta jugar al fútbol en el rrecreo","rrecreo","recreo","rekreo","recrreo"],
+ ["Mi abuela ase galletas de chocolate","ase","hace","aze","hase"],["Las girafas tienen el cuello muy largo","girafas","jirafas","jirrafas","gyrafas"],
+ ["Vamos a merendar un bocadiyo","bocadiyo","bocadillo","bocadijo","bocaddillo"],["El sávado iremos al zoológico","sávado","sábado","sabbado","zábado"],
+ ["Mi perro es muy vueno con los niños","vueno","bueno","bweno","güeno"],["En imbierno nieva en la montaña","imbierno","invierno","inbierno","imvierno"],
+ ["Tengo que aser los deberes antes de cenar","aser","hacer","azer","haser"],["El árbol tiene muchas ojas verdes","ojas","hojas","hojjas","ohjas"],
+ ["Mañana es el cunpleaños de mi hermana","cunpleaños","cumpleaños","cumplaños","kumpleaños"],["Mi madre guarda la leche en la nebera","nebera","nevera","nebbera","névera"]];
+const CA=[["Ahir vam anar a la plaja amb el meu cosí","plaja","platja","plaxa","platxa"],["El meu germà té una vicicleta nova","vicicleta","bicicleta","bisicleta","bizicleta"],
+ ["El gat dorm a sobre del lit","lit","llit","llyt","yit"],["Avui fa molta calor a la siutat","siutat","ciutat","ciutad","siutad"],
+ ["La mestra ens va lleguir un conte","lleguir","llegir","legir","llejir"],["Juguem a fútbol al pati de l'escola","fútbol","futbol","fubtol","futbòl"],
+ ["La meva àvia fa galetes de chocolata","chocolata","xocolata","xokolata","txocolata"],["Les jirafes tenen el coll molt llarg","jirafes","girafes","girrafes","gyrafes"],
+ ["Anem a berenar un entrapà","entrapà","entrepà","entrepá","entrepan"],["Disabte anirem al zoo","Disabte","Dissabte","Dizzabte","Disabbte"],
+ ["El meu gos és molt jugané","jugané","juganer","juganè","xuganer"],["A l'ivern neva a la muntanya","ivern","hivern","hibern","hiverm"],
+ ["He de fer els deures abans de supar","supar","sopar","sopà","supà"],["L'arbre té moltes fuyes verdes","fuyes","fulles","fulies","fuies"],
+ ["La meva germana toca el biolí","biolí","violí","violi","viulí"],["La mare guarda la llet a la navera","navera","nevera","nebera","nevere"]];
+let paso=1;
+J.mini({
+ titulo:["Encuentra la falta","Troba la falta"],tema:["Lengua: ortografía","Llengua: ortografia"],unidades:["frases","frases"],seg:40,
+ reglas:["Sale una frase con una palabra mal escrita. El equipo al que le toca la toca en la pizarra y después elige cómo se escribe bien.",
+  "Surt una frase amb una paraula mal escrita. L'equip a qui toca la toca a la pissarra i després tria com s'escriu bé."],
+ rondas(){return J.barajar((ca?CA:ES).slice()).slice(0,10).map(([f,mal,bien,o1,o2])=>{const ops=J.barajar([bien,o1,o2]);return {pal:f.split(" "),mal,bien,ops,ok:ops.indexOf(bien)};});},
+ enunciado:q=>`<div class="k2">${L("Ortografía","Ortografia")}</div><h1>${L("¿Qué palabra está mal escrita?","Quina paraula està mal escrita?")}</h1><p>${L("Primero tocadla; luego, elegid cómo se escribe.","Primer toqueu-la; després, trieu com s'escriu.")}</p>`,
+ pinta(q,api){paso=1;const a=api.area();
+  a.innerHTML=`<div class="k3">${L("Tocad la palabra mal escrita","Toqueu la paraula mal escrita")}</div><div class="frase">${q.pal.map((w,i)=>`<button class="tk plb" data-i="${i}">${w}</button>`).join("")}</div><div class="paso2" id="p2"></div>`;
+  a.querySelectorAll(".plb").forEach(b=>b.onclick=()=>{if(api.cerrada||paso!==1)return;
+   if(q.pal[+b.dataset.i]===q.mal){b.classList.add("sel");paso=2;J.son&&J.son("clic");segundo(q,api);}
+   else{b.classList.add("sacude");setTimeout(()=>b.classList.remove("sacude"),500);api.mal(L(`«${q.pal[+b.dataset.i]}» está bien escrita.`,`«${q.pal[+b.dataset.i]}» està ben escrita.`));}});},
+ solucion(q,api){const a=api.area();const b=[...a.querySelectorAll(".plb")].find(x=>x.textContent===q.mal);if(b){b.classList.remove("sel");b.classList.add("bien");b.textContent=q.bien;}
+  a.querySelector("#p2").innerHTML=`<div class="k3">${L("Se escribe así:","S'escriu així:")} ${q.bien}</div>`;},
+ alAcertar(q,api){const b=[...api.area().querySelectorAll(".plb")].find(x=>x.textContent===q.mal);if(b){b.classList.remove("sel");b.classList.add("bien");b.textContent=q.bien;}},
+ costado:q=>`${q.mal} → ${q.bien}`
+});
+function segundo(q,api){const p=api.area().querySelector("#p2");
+ p.innerHTML=`<div class="k3">${L("¿Cómo se escribe bien?","Com s'escriu bé?")}</div><div class="escribe">${q.ops.map((o,i)=>`<button class="tk" data-i="${i}">${o}</button>`).join("")}</div>`;
+ J.entra(p);p.querySelectorAll(".tk").forEach(b=>b.onclick=()=>{if(api.cerrada||b.disabled)return;
+  if(+b.dataset.i===q.ok){b.classList.add("buena");api.bien(L(`¡Eso es! Se escribe «${q.bien}».`,`Això mateix! S'escriu «${q.bien}».`));}
+  else{b.disabled=true;b.classList.add("apaga");api.mal(L("Así no se escribe.","Així no s'escriu."));}});}
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Gráfico de barras · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* Gráfico de barras (12-12-2026): leer un gráfico y contestar */
+.graf{width:100%;flex:1;min-height:0}
+.graf .v{opacity:0;transition:opacity .4s}.graf.sol .v{opacity:1}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T;
+// gráficos: título y las cuatro barras (castellano, catalán)
+const DATOS=[
+ {t:["Aves vistas en la excursión","Ocells vistos a l'excursió"],c:[["Halcones","Falcons"],["Gaviotas","Gavines"],["Gorriones","Pardals"],["Garzas","Agrons"]]},
+ {t:["Fruta favorita de la clase","Fruita preferida de la classe"],c:[["Manzana","Poma"],["Plátano","Plàtan"],["Naranja","Taronja"],["Fresa","Maduixa"]]},
+ {t:["Libros leídos en la clase","Llibres llegits a la classe"],c:[["Octubre","Octubre"],["Noviembre","Novembre"],["Diciembre","Desembre"],["Enero","Gener"]]},
+ {t:["Mascotas de los alumnos","Mascotes dels alumnes"],c:[["Perros","Gossos"],["Gatos","Gats"],["Peces","Peixos"],["Tortugas","Tortugues"]]},
+ {t:["Deporte favorito","Esport preferit"],c:[["Fútbol","Futbol"],["Baloncesto","Bàsquet"],["Natación","Natació"],["Tenis","Tennis"]]},
+ {t:["Días de lluvia","Dies de pluja"],c:[["Enero","Gener"],["Febrero","Febrer"],["Marzo","Març"],["Abril","Abril"]]},
+ {t:["Botellas recogidas para reciclar","Ampolles recollides per reciclar"],c:[["Lunes","Dilluns"],["Martes","Dimarts"],["Miércoles","Dimecres"],["Jueves","Dijous"]]},
+ {t:["Árboles plantados por cada curso","Arbres plantats per cada curs"],c:[["3.º","3r"],["4.º","4t"],["5.º","5è"],["6.º","6è"]]}];
+const COL=["#2f7bd8","#e0533d","#2a9d62","#e2a20f"];
+function pregunta(d){
+ // escala: de 1 en 1 (líneas cada 2) o de 5 en 5 (líneas cada 10)
+ const grande=Math.random()<.4,paso=grande?5:1,max=grande?50:12,linea=grande?10:2;
+ let v;do{v=Array.from({length:4},()=>paso*J.azar(grande?1:1,max/paso));}while(new Set(v).size<4);
+ const N=d.c.map(T),tipo=J.uno(["cuanto","cuanto","dif","dif","max","min","total"]);
+ let h1,ok,cerca,nombres=false;
+ if(tipo==="cuanto"){const i=J.azar(0,3);h1=L(`¿Cuántos hay en «${N[i]}»?`,`Quants n'hi ha a «${N[i]}»?`);ok=v[i];cerca=[v[i]+paso,v[i]-paso,v[i]+linea,v[i]-linea,...v];}
+ else if(tipo==="dif"){let a=J.azar(0,3),b;do{b=J.azar(0,3);}while(b===a);if(v[a]<v[b])[a,b]=[b,a];ok=v[a]-v[b];
+  h1=L(`¿Cuántos más hay en «${N[a]}» que en «${N[b]}»?`,`Quants més n'hi ha a «${N[a]}» que a «${N[b]}»?`);cerca=[v[a],v[b],ok+paso,ok-paso,v[a]+v[b],ok+linea];}
+ else if(tipo==="total"){ok=v.reduce((a,x)=>a+x,0);h1=L("¿Cuántos hay en total, sumando las cuatro barras?","Quants n'hi ha en total, sumant les quatre barres?");cerca=[ok+paso,ok-paso,ok+linea,ok-linea,ok+2*paso];}
+ else{nombres=true;const i=v.indexOf(tipo==="max"?Math.max(...v):Math.min(...v));h1=tipo==="max"?L("¿Qué barra tiene más?","Quina barra en té més?"):L("¿Qué barra tiene menos?","Quina barra en té menys?");ok=i;}
+ const q={d,v,max,linea,h1};
+ if(nombres){q.ops=N.slice();q.ok=ok;}else{const o=J.opcionesNum(ok,cerca);q.ops=o.ops;q.ok=o.ok;}
+ return q;}
+function grafico(q){const W=900,H=560,x0=90,y0=470,alto=400,ancho=W-x0-40,esc=alto/q.max,bw=110,hueco=(ancho-4*bw)/4;
+ let s=`<svg class="graf" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+ for(let k=0;k<=q.max;k+=q.linea){const y=y0-k*esc;s+=`<line x1="${x0}" y1="${y}" x2="${W-30}" y2="${y}" stroke="${k?"#e1d6c4":"#2b2118"}" stroke-width="${k?2:5}" ${k?'stroke-dasharray="8 7"':""}/><text x="${x0-16}" y="${y+10}" text-anchor="end" font-family="Nunito,Arial" font-weight="900" font-size="28" fill="#8a7766">${k}</text>`;}
+ s+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-alto-14}" stroke="#2b2118" stroke-width="5"/>`;
+ q.v.forEach((v,i)=>{const x=x0+hueco/2+i*(bw+hueco),h=v*esc;
+  s+=`<path d="M${x} ${y0}V${y0-h+10}a10 10 0 0 1 10-10h${bw-20}a10 10 0 0 1 10 10V${y0}z" fill="${COL[i]}"/>
+   <text x="${x+bw/2}" y="${y0+44}" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="30" fill="#2b2118">${T(q.d.c[i])}</text>
+   <text class="v" x="${x+bw/2}" y="${y0-h-14}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="36" fill="#2b2118">${v}</text>`;});
+ return s+`</svg>`;}
+J.mini({
+ titulo:["Gráfico de barras","Gràfic de barres"],tema:["Matemáticas: leer datos","Matemàtiques: llegir dades"],unidades:["gráficos","gràfics"],seg:35,
+ reglas:["Sale un gráfico de barras y una pregunta. El equipo al que le toca mira bien la altura de cada barra y elige la respuesta.",
+  "Surt un gràfic de barres i una pregunta. L'equip a qui toca mira bé l'alçada de cada barra i tria la resposta."],
+ rondas(){return J.barajar(DATOS.slice()).concat(J.barajar(DATOS.slice())).slice(0,10).map(pregunta);},
+ enunciado:q=>`<div class="k2">${L("Mirad el gráfico","Mireu el gràfic")}</div><h1>${q.h1}</h1>`,
+ pinta(q,api){api.area().innerHTML=`<div class="k3">${T(q.d.t)}</div>${grafico(q)}`;J.miniRespuestas(q,api);},
+ solucion(q,api){J.miniSolucionRespuestas(q,api);api.area().querySelector(".graf").classList.add("sol");},
+ alAcertar(q,api){api.area().querySelector(".graf").classList.add("sol");},
+ costado:q=>T(q.d.t)+": "+q.h1
+});
+</script>
+</body></html>

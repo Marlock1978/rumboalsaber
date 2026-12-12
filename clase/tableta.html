@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Reto con tabletas · Tableta</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Reto con tabletas · Tableta</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -54,6 +54,8 @@ h1{font-size:clamp(32px,6vw,56px)}
 .ajA button{min-height:60px;padding:0 18px;border-radius:30px;border:3px solid var(--borde);background:#fff;font:900 20px Nunito,Arial;box-shadow:0 4px 0 var(--borde)}
 .hora.dig{font-family:"Courier New",monospace;font-weight:900;font-size:clamp(34px,6vw,60px);letter-spacing:.04em;background:var(--oscuro);color:#7cf29a;padding:6px 26px;border-radius:18px}
 .ver{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:900}
+.mapaA{width:min(1100px,96vw);height:min(62vh,70vw)}
+.elegidaA{font-size:clamp(20px,3vw,30px);font-weight:900;min-height:1.3em}
 .solA{font-size:clamp(18px,2.4vw,24px);background:#e8f6ee;border:3px solid var(--verde);border-radius:18px;padding:10px 18px;color:#1d7a4b;font-weight:900}
 </style></head><body>
 <div class="app" id="a"></div>
@@ -61,6 +63,9 @@ h1{font-size:clamp(32px,6vw,56px)}
 <script src="juegos.js"></script>
 <script src="servidor.js"></script>
 <script src="canal.js"></script>
+<script src="mapas/mapa-espana.js"></script>
+<script src="mapas/mapa-baleares.js"></script>
+<script src="mapas/mapa.js"></script>
 <script>
 const a=document.getElementById("a"), FORMAS=["nube","gelatina","gota","bola","malvavisco","gema","estrella","brote"], COLS=["coral","naranja","amarillo","verde","turquesa","azul","morado","rosa"];
 if(/^\?ca/.test(location.search))J.idioma("ca");else if(/^\?es/.test(location.search))J.idioma("es");
@@ -125,6 +130,10 @@ function pregunta(m){const k=m.k||"test";document.onkeydown=null;
    a.querySelectorAll("#fa button").forEach(b=>b.onclick=()=>{puestos.splice(+b.dataset.p,1);pinta();});
    document.getElementById("env").disabled=puestos.length!==m.fichas.length;};
   pinta();document.getElementById("env").onclick=()=>{if(puestos.length===m.fichas.length)contesta(puestos.slice());};return;}
+ if(k==="mapa"){let id=null;
+  a.innerHTML=cab(m)+`<p class="sub">${{prov:L("Toca en el mapa la provincia","Toca al mapa la província"),bal:L("Toca en el mapa la isla","Toca al mapa l'illa"),pit:L("Toca en el mapa el municipio","Toca al mapa el municipi")}[m.nivel]||L("Toca en el mapa la comunidad","Toca al mapa la comunitat")}</p><div class="ver">${m.p}</div><div class="mapaA" id="ma"></div><button class="bt" id="env" disabled>${L("Enviar","Enviar")}</button>`;
+  const M=J.Mapa(document.getElementById("ma"),{nivel:m.nivel,toca:z=>{M.limpia("sel");M.clase(z,"sel");id=z;document.getElementById("env").disabled=false;}});
+  document.getElementById("env").onclick=()=>{if(id)contesta(id);};return;}
  if(k==="reloj"){a.innerHTML=cab(m)+`<p class="sub">${L("Pon el reloj a","Posa el rellotge a")}</p><div class="${m.dig?"hora dig":"ver"}">${m.p}</div><div class="relA">${J.esferaSVG("esfA")}<div class="ajA"><button data-d="-60">−1 h</button><button data-d="60">+1 h</button><button data-d="-5">−5 min</button><button data-d="5">+5 min</button></div></div><button class="bt" id="env">${L("Enviar","Enviar")}</button>`;
   const R=J.relojMovil(document.getElementById("esfA"));
   a.querySelectorAll(".ajA button").forEach(b=>b.onclick=()=>R.mueve(+b.dataset.d));

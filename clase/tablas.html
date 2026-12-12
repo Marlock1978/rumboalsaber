@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Las tablas · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* Las tablas (12-12-2026): multiplicar deprisa */
+.cuenta{font:900 clamp(80px,9vw,170px) Nunito,Arial,sans-serif;line-height:1;display:flex;align-items:center;gap:.25em}
+.cuenta em{font-style:normal;color:var(--suave);font-size:.6em}
+.cuenta .r{color:#1f7a4b;opacity:0;transition:opacity .4s}.cuenta.sol .r{opacity:1}
+.puntos{display:grid;gap:clamp(5px,.6vw,10px)}
+.puntos i{width:clamp(18px,1.9vw,38px);height:clamp(18px,1.9vw,38px);border-radius:50%;background:#2f7bd8;display:block}
+.puntos i.c{background:#e8622a}
+.ayuda{color:var(--suave);font-size:clamp(16px,1.25vw,24px);font-weight:800;text-align:center}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T;
+J.mini({
+ titulo:["Las tablas","Les taules"],tema:["Matemáticas: multiplicar","Matemàtiques: multiplicar"],unidades:["multiplicaciones","multiplicacions"],seg:15,
+ reglas:["Sale una multiplicación y el equipo al que le toca tiene poco tiempo para elegir el resultado. Los puntos ayudan: son filas iguales.",
+  "Surt una multiplicació i l'equip a qui toca té poc temps per triar el resultat. Els punts ajuden: són files iguals."],
+ rondas(){const vistas=new Set(),out=[];let g=0;while(out.length<15&&g++<400){const a=J.azar(2,10),b=J.azar(2,10),k=Math.min(a,b)+"x"+Math.max(a,b);if(vistas.has(k)||(a===10&&b===10))continue;vistas.add(k);
+   const ok=a*b,o=J.opcionesNum(ok,[a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,ok+10,ok-10,ok+1,ok-1]);out.push({a,b,ok:o.ok,ops:o.ops,r:ok});}return out;},
+ enunciado:q=>`<div class="k2">${L("Rápido","Ràpid")}</div><h1>${L("¿Cuánto es?","Quant fa?")}</h1>`,
+ pinta(q,api){const mitad=Math.floor(q.b/2)||1;
+  api.area().innerHTML=`<div class="cuenta"><span>${q.a}</span><em>×</em><span>${q.b}</span><em class="r">=</em><span class="r">${q.r}</span></div>
+   <div class="puntos" style="grid-template-columns:repeat(${q.b},auto)">${Array.from({length:q.a*q.b},(_,i)=>`<i class="${i%q.b<mitad?"":"c"}"></i>`).join("")}</div>
+   <div class="ayuda">${L(`${q.a} filas de ${q.b}`,`${q.a} files de ${q.b}`)} · ${q.b>2?L("pista","pista")+`: ${q.a} × ${mitad} + ${q.a} × ${q.b-mitad}`:""}</div>`;
+  J.miniRespuestas(q,api);},
+ alAcertar(q,api){api.area().querySelector(".cuenta").classList.add("sol");},
+ solucion(q,api){J.miniSolucionRespuestas(q,api);api.area().querySelector(".cuenta").classList.add("sol");},
+ costado:q=>`${q.a} × ${q.b} = ${q.r}`
+});
+</script>
+</body></html>

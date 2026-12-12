@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>La balanza · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* La balanza (12-12-2026): poner pesas hasta que los dos platos pesen lo mismo */
+.balanza{width:100%;max-width:980px;flex:1;min-height:0}
+.balanza .brazo,.balanza .plato{transition:transform .6s cubic-bezier(.34,1.4,.5,1)}
+.balanza .pesaS{cursor:pointer}
+.pesas{display:flex;gap:clamp(10px,1.2vw,20px);flex-wrap:wrap;justify-content:center}
+.pesa{width:clamp(78px,6.2vw,118px);height:clamp(78px,6.2vw,118px);border-radius:24px 24px 18px 18px;background:linear-gradient(#6d6f78,#45474f);color:#fff;display:grid;place-items:center;font:900 clamp(24px,2vw,38px) Fraunces,Georgia,serif;box-shadow:0 7px 0 #2e3036;position:relative}
+.pesa::before{content:"";position:absolute;top:-14px;left:50%;width:34%;height:18px;margin-left:-17%;border:6px solid #45474f;border-bottom:none;border-radius:14px 14px 0 0}
+.pesa small{font-size:.5em;margin-left:2px}
+.pesa:disabled{opacity:.25}
+.pista{color:var(--suave);font-size:clamp(16px,1.2vw,22px);font-weight:800}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T;
+// juegos de pesas (cada pesa se usa una vez); en cada ronda se elige uno con el que se puede equilibrar
+const JUEGOS=[[1,2,3,5,10],[1,2,4,8],[2,3,5,7,10],[1,3,5,9],[2,4,5,6,10],[1,2,5,10,20],[3,4,6,8]];
+const COLS=["#e0533d","#2f7bd8","#2a9d62","#e2a20f","#7a4fc0"];
+// ¿con qué pesas se consigue el peso? (devuelve las pesas o null)
+function cuales(p,obj){const n=p.length;let mejor=null;for(let m=1;m<(1<<n);m++){let s=0,u=[];for(let i=0;i<n;i++)if(m&(1<<i)){s+=p[i];u.push(p[i]);}if(s===obj&&(!mejor||u.length<mejor.length))mejor=u;}return mejor;}
+let puestas=[];
+function dibuja(q,sol){const R=puestas.reduce((a,v)=>a+v,0),Lp=q.izq.reduce((a,v)=>a+v,0),d=R-Lp,ang=Math.max(-9,Math.min(9,d*1.6)),rad=ang*Math.PI/180;
+ const cx=450,cy=130,br=300,xl=cx-br*Math.cos(rad),yl=cy-br*Math.sin(rad),xr=cx+br*Math.cos(rad),yr=cy+br*Math.sin(rad);
+ const caja=(v,i,n,x0,col)=>{const w=n>3?64:78,g=8,x=x0-(n*w+(n-1)*g)/2+i*(w+g);return `<g><rect x="${x}" y="${-w}" width="${w}" height="${w}" rx="14" fill="${col}"/><text x="${x+w/2}" y="${-w/2+12}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="${w>70?34:28}" fill="#fff">${v}</text></g>`;};
+ const pesaS=(v,i,n)=>{const w=n>3?64:76,g=8,x=-(n*w+(n-1)*g)/2+i*(w+g);return `<g class="pesaS" data-i="${i}"><path d="M${x+w*.3} ${-w-6}a${w*.2} ${w*.2} 0 0 1 ${w*.4} 0" fill="none" stroke="#45474f" stroke-width="7"/><rect x="${x}" y="${-w}" width="${w}" height="${w}" rx="16" fill="#4f5159"/><text x="${x+w/2}" y="${-w/2+12}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="${w>70?32:27}" fill="#fff">${v}</text></g>`;};
+ const plato=(x,y,dentro,id)=>`<g class="plato" style="transform:translate(${x}px,${y}px)"><line x1="0" y1="0" x2="-95" y2="150" stroke="#6e5236" stroke-width="5"/><line x1="0" y1="0" x2="95" y2="150" stroke="#6e5236" stroke-width="5"/><g transform="translate(0,150)" id="${id}">${dentro}</g><path d="M-120 150h240a120 34 0 0 1-240 0z" fill="#d9b46a"/></g>`;
+ const ok=d===0&&R>0;
+ return `<svg class="balanza" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet">
+  <rect x="428" y="130" width="44" height="290" rx="14" fill="#8a6a4a"/><rect x="320" y="410" width="260" height="42" rx="20" fill="#6e5236"/>
+  <g class="brazo" style="transform-origin:${cx}px ${cy}px;transform:rotate(${ang}deg)"><rect x="${cx-br-20}" y="${cy-12}" width="${2*br+40}" height="24" rx="12" fill="#a8825c"/></g>
+  ${plato(xl,yl,q.izq.map((v,i)=>caja(v,i,q.izq.length,0,COLS[i%5])).join(""),"pl")}
+  ${plato(xr,yr,puestas.map((v,i)=>pesaS(v,i,puestas.length)).join(""),"pr")}
+  <circle cx="${cx}" cy="${cy}" r="22" fill="${ok?"#2a9d62":"#e8622a"}"/>
+  <text x="${xl}" y="${yl+235}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="40" fill="#2b2118">${Lp} kg</text>
+  <text x="${xr}" y="${yr+235}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="40" fill="${ok?"#1f7a4b":R?"#b3261e":"#8a7766"}">${R} kg</text></svg>`;}
+let Q=null,API=null;
+function repinta(sol){const a=API.area();a.querySelector(".balanza").outerHTML=dibuja(Q,sol);
+ a.querySelectorAll(".pesa").forEach(b=>b.disabled=b.dataset.u==="1");
+ if(!sol&&!API.cerrada)a.querySelectorAll(".pesaS").forEach(g=>g.onclick=()=>{const v=puestas.splice(+g.dataset.i,1)[0];const b=[...a.querySelectorAll(".pesa")].find(x=>+x.dataset.v===v&&x.dataset.u==="1");if(b)b.dataset.u="0";J.son&&J.son("clic");repinta();});}
+J.mini({
+ titulo:["La balanza","La balança"],tema:["Matemáticas: sumar y restar","Matemàtiques: sumar i restar"],unidades:["balanzas","balances"],seg:45,
+ reglas:["En un plato hay cajas con su peso. El equipo al que le toca pone pesas en el otro plato hasta que los dos pesen lo mismo y pulsa «¡Equilibrada!». Cada pesa se puede usar una sola vez.",
+  "En un plat hi ha capses amb el seu pes. L'equip a qui toca posa peses a l'altre plat fins que tots dos pesin el mateix i prem «Equilibrada!». Cada pesa es pot fer servir una sola vegada."],
+ rondas(){const out=[];let guarda=0;while(out.length<8&&guarda++<500){const n=Math.random()<.4?3:2,izq=Array.from({length:n},()=>J.azar(2,9)),obj=izq.reduce((a,v)=>a+v,0);
+   const pes=J.uno(JUEGOS),sol=cuales(pes,obj);if(!sol||sol.length<2||pes.includes(obj))continue;out.push({izq,pesas:pes,sol});}return out;},
+ enunciado:q=>`<div class="k2">${L("Equilibrad","Equilibreu")}</div><h1>${L("Poned el mismo peso en los dos platos","Poseu el mateix pes als dos plats")}</h1><p>${L("Cada pesa, una sola vez. Tocad una pesa del plato para quitarla.","Cada pesa, una sola vegada. Toqueu una pesa del plat per treure-la.")}</p>`,
+ pinta(q,api){Q=q;API=api;puestas=[];
+  api.area().innerHTML=`<svg class="balanza"></svg><div class="k3">${L("Tocad las pesas para ponerlas en el plato vacío","Toqueu les peses per posar-les al plat buit")}</div>
+   <div class="pesas">${q.pesas.map(v=>`<button class="tk pesa" data-v="${v}" data-u="0">${v}<small>kg</small></button>`).join("")}</div>`;
+  api.area().querySelectorAll(".pesa").forEach(b=>b.onclick=()=>{if(api.cerrada||b.dataset.u==="1")return;b.dataset.u="1";puestas.push(+b.dataset.v);J.son&&J.son("clic");repinta();});
+  repinta();
+  api.botones([[L("Vaciar","Buidar"),()=>{puestas=[];api.area().querySelectorAll(".pesa").forEach(b=>b.dataset.u="0");repinta();},1],[L("¡Equilibrada!","Equilibrada!"),()=>{
+   const R=puestas.reduce((a,v)=>a+v,0),Lp=q.izq.reduce((a,v)=>a+v,0);
+   if(R===Lp)api.bien(L(`¡Sí! ${puestas.join(" + ")} = ${R} kg`,`Sí! ${puestas.join(" + ")} = ${R} kg`));
+   else api.mal(R>Lp?L(`Pesa más vuestro plato: ${R} kg.`,`Pesa més el vostre plat: ${R} kg.`):L(`Pesa menos vuestro plato: ${R} kg.`,`Pesa menys el vostre plat: ${R} kg.`));}]]);},
+ rebote(q,api){},
+ solucion(q,api){puestas=q.sol.slice();const us=q.sol.slice();api.area().querySelectorAll(".pesa").forEach(b=>{const k=us.indexOf(+b.dataset.v);b.dataset.u=k>=0?"1":"0";if(k>=0)us.splice(k,1);});repinta(true);
+  api.msg(`${q.izq.join(" + ")} = ${q.sol.join(" + ")} = ${q.izq.reduce((a,v)=>a+v,0)} kg`,"mal");},
+ costado:q=>L(`Equilibrar ${q.izq.join(" + ")} kg`,`Equilibrar ${q.izq.join(" + ")} kg`)
+});
+</script>
+</body></html>

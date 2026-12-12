@@ -220,7 +220,9 @@ J.palabras=function(c){c=c||J.config();if(c.set==="propias")return [];const ca=J
 J.FICHA={"gran-reto":["Gran Reto","Gran Repte","#d9472f"],carrera:["Carrera de equipos","Cursa d'equips","#23874f"],parejas:["Parejas","Parelles","#2f6fc8"],
  clasifica:["Clasifica","Classifica","#a87400"],ordena:["Ordena","Ordena","#c2551f"],pizarritas:["Pizarritas","Pissarretes","#16807f"],
  "palabra-secreta":["Palabra secreta","Paraula secreta","#7d4fcf"],dibuja:["Dibuja y adivina","Dibuixa i endevina","#c4407c"],apuesta:["Apuesta segura","Aposta segura","#b24718"],
- reloj:["El reloj","El rellotge","#3b5fc4"],tabletas:["Reto con Chromebook","Repte amb Chromebook","#4c5bd4"],ruleta:["Ruleta de la clase","Ruleta de la classe","#8a55d6"]};
+ reloj:["El reloj","El rellotge","#3b5fc4"],mapa:["El mapa","El mapa","#1f8a70"],
+ mercado:["El mercado","El mercat","#b8661c"],balanza:["La balanza","La balança","#5b6170"],barras:["Gráfico de barras","Gràfic de barres","#2a7f62"],tablas:["Las tablas","Les taules","#2f6fc8"],
+ falta:["Encuentra la falta","Troba la falta","#c4407c"],silabas:["Las sílabas","Les síl·labes","#7a4fc0"],acento:["¿Dónde va el acento?","On va l'accent?","#d9472f"],tabletas:["Reto con Chromebook","Repte amb Chromebook","#4c5bd4"],ruleta:["Ruleta de la clase","Ruleta de la classe","#8a55d6"]};
 J.piel=function(){
  const id=decodeURIComponent(location.pathname.split("/").pop()||"").replace(/\.html$/,""),F=J.FICHA[id],barra=document.querySelector(".barra");
  if(!F||!barra||document.querySelector(".cabj"))return;

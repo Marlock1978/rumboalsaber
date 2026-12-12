@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Las sílabas · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<link rel="stylesheet" href="minijuegos.css">
+<style>
+/* Las sílabas (12-12-2026): formar la palabra de la pista tocando las sílabas en orden */
+.pista{font:900 clamp(30px,2.9vw,56px) Fraunces,Georgia,serif;text-align:center;max-width:1000px;line-height:1.15}
+.hcs,.tks{display:flex;gap:clamp(8px,.9vw,16px);flex-wrap:nowrap;justify-content:center}
+.hueco{width:clamp(76px,7vw,140px);height:clamp(90px,11vh,130px);border-radius:24px;border:4px dashed var(--borde);display:grid;place-items:center;font:900 clamp(38px,3.4vw,64px) Nunito,Arial;background:#fffdf8}
+.hueco.ok{border:4px solid var(--verde);background:#e9f6ee;color:#1f7a4b}
+.tks .tk{width:clamp(76px,7vw,140px);height:clamp(90px,11vh,130px);border-radius:24px;background:#7a4fc0;color:#fff;font-size:clamp(38px,3.4vw,64px);box-shadow:0 8px 0 #4e2f86}
+.tks .tk:disabled{opacity:.18}
+.palabra{font:900 clamp(40px,4vw,76px) Fraunces,Georgia,serif;color:#1f7a4b}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<script src="mascotas.js"></script>
+<script src="juegos.js"></script>
+<script src="minijuegos.js"></script>
+<script>
+const L=J.L,T=J.T,ca=J.idioma()==="ca";
+// [sílabas separadas por guiones, pista]
+const ES=[["ma-ri-po-sa","Insecto con alas de colores"],["e-le-fan-te","Animal enorme con trompa"],["bi-ci-cle-ta","Tiene dos ruedas y pedales"],["ca-ra-col","Lleva su casa a cuestas"],
+ ["pi-za-rra","En ella escribe la maestra"],["to-ma-te","Fruto rojo de la ensalada"],["di-no-sau-rio","Reptil gigante de hace millones de años"],["som-bre-ro","Te lo pones en la cabeza para el sol"],
+ ["ca-mi-se-ta","Prenda de manga corta"],["ma-le-ta","La llenas de ropa para irte de viaje"],["es-cue-la","Lugar donde aprendes con tus compañeros"],["pa-ra-guas","Te protege de la lluvia"],
+ ["ji-ra-fa","Animal de cuello muy largo"],["pe-lo-ta","La chutas en el recreo"],["mur-cié-la-go","Mamífero que vuela de noche"],["te-lé-fo-no","Sirve para llamar"],["mo-chi-la","Llevas en ella los libros"],["ca-la-ba-za","Hortaliza grande y naranja"]];
+const CA=[["pa-pa-llo-na","Insecte amb ales de colors"],["e-le-fant","Animal enorme amb trompa"],["bi-ci-cle-ta","Té dues rodes i pedals"],["car-gol","Porta la casa a sobre"],
+ ["pis-sar-ra","Hi escriu la mestra"],["to-mà-quet","Fruit vermell de l'amanida"],["di-no-sau-re","Rèptil gegant de fa milions d'anys"],["bar-ret","Te'l poses al cap per al sol"],
+ ["sa-ma-re-ta","Peça de màniga curta"],["ma-le-ta","L'omples de roba per anar de viatge"],["es-co-la","Lloc on aprens amb els companys"],["gi-ra-fa","Animal de coll molt llarg"],
+ ["pi-lo-ta","La xutes al pati"],["rat-pe-nat","Mamífer que vola de nit"],["te-lè-fon","Serveix per trucar"],["mot-xi-lla","Hi portes els llibres"],["ta-ron-ja","Fruita de color taronja"],["ca-ra-bas-sa","Hortalissa grossa i taronja"]];
+let pos=0;
+J.mini({
+ titulo:["Las sílabas","Les síl·labes"],tema:["Lengua: formar palabras","Llengua: formar paraules"],unidades:["palabras","paraules"],seg:30,
+ reglas:["Sale una pista y las sílabas de la palabra, desordenadas. El equipo al que le toca las toca en orden para formarla. Una sílaba fuera de su sitio es un fallo.",
+  "Surt una pista i les síl·labes de la paraula, desordenades. L'equip a qui toca les toca en ordre per formar-la. Una síl·laba fora de lloc és una errada."],
+ rondas(){return J.barajar((ca?CA:ES).slice()).slice(0,10).map(([s,pista])=>{const syl=s.split("-");let mez;do{mez=J.barajar(syl.map((x,i)=>i));}while(mez.every((x,i)=>x===i));return {syl,pista,mez,w:syl.join("")};});},
+ enunciado:q=>`<div class="k2">${L("Adivina","Endevina")}</div><h1>${L("Formad la palabra","Formeu la paraula")}</h1><p>${L("Tocad las sílabas en orden.","Toqueu les síl·labes en ordre.")}</p>`,
+ pinta(q,api){pos=0;const a=api.area();
+  a.innerHTML=`<div class="pista">«${q.pista}»</div><div class="hcs">${q.syl.map(()=>`<div class="hueco"></div>`).join("")}</div>
+   <div class="k3">${L("Tocad las sílabas en orden","Toqueu les síl·labes en ordre")}</div><div class="tks">${q.mez.map(i=>`<button class="tk" data-i="${i}">${q.syl[i]}</button>`).join("")}</div>`;
+  a.querySelectorAll(".tks .tk").forEach(b=>b.onclick=()=>{if(api.cerrada||b.disabled)return;
+   if(b.textContent===q.syl[pos]){b.disabled=true;const h=a.querySelectorAll(".hueco")[pos];h.textContent=q.syl[pos];h.classList.add("ok");pos++;J.son&&J.son("clic");
+    if(pos===q.syl.length)api.bien(L(`¡Es «${q.w}»!`,`És «${q.w}»!`));}
+   else{b.classList.add("sacude");setTimeout(()=>b.classList.remove("sacude"),500);api.mal(L(`«${b.textContent}» no va ahí.`,`«${b.textContent}» no va aquí.`));}});},
+ solucion(q,api){const a=api.area();a.querySelectorAll(".hueco").forEach((h,i)=>{h.textContent=q.syl[i];h.classList.add("ok");});a.querySelectorAll(".tks .tk").forEach(b=>b.disabled=true);
+  a.querySelector(".k3").outerHTML=`<div class="palabra">${q.w}</div>`;},
+ alAcertar(q,api){const k=api.area().querySelector(".k3");if(k)k.outerHTML=`<div class="palabra">${q.w}</div>`;},
+ costado:q=>q.syl.join("-")
+});
+</script>
+</body></html>

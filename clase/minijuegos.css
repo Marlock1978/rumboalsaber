@@ -1,0 +1,42 @@
+/* Estilos comunes de los minijuegos de la pizarra (12-12-2026). Misma composición que El mapa: zona grande a la izquierda y columna con la pregunta. */
+.zona{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:clamp(16px,2.2vw,40px)}
+.area{position:relative;background:#fff;border:4px solid var(--borde);border-radius:30px;box-shadow:0 8px 0 var(--crema2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,30px);padding:clamp(14px,2vw,32px);min-height:0;overflow:auto}
+.area .k3{font-size:clamp(15px,1.15vw,22px);font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);text-align:center}
+.lado{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1.6vh,20px);min-height:0}
+.busca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(16px,2.4vh,30px) 24px}
+.busca .k2{font-size:clamp(15px,1.2vw,22px);font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja)}
+.busca h1{font-size:clamp(30px,2.8vw,54px);line-height:1.08}
+.busca p{font-size:clamp(17px,1.35vw,25px)!important;color:var(--suave)}
+.busca.ok{background:#e9f6ee;border-color:var(--verde)}.busca.ok .k2,.busca.ok h1{color:#1f7a4b}
+.busca.no{background:#fdf0ec;border-color:#e0533d}.busca.no .k2{color:#b3261e}
+.extra:empty{display:none}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.turno{display:flex;align-items:center;gap:14px;font-size:clamp(20px,1.7vw,32px);font-weight:900}
+.turno .pt{width:26px;height:26px;border-radius:50%;flex:none}
+.msg{font-size:clamp(18px,1.5vw,26px);font-weight:900;min-height:1.3em;text-align:center}
+.msg.mal{color:#c8323c}.msg.bien{color:#1f7a4b}
+.lado .resps{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;flex:none;width:100%}
+.lado .resps .resp{min-height:clamp(70px,10vh,110px)!important;padding:0 12px 0 clamp(54px,3.8vw,70px)!important;justify-content:center;text-align:center;flex:none!important;min-width:0}
+.lado .resps .resp .le{left:10px!important;width:clamp(36px,2.6vw,48px)!important;height:clamp(36px,2.6vw,48px)!important;font-size:clamp(20px,1.6vw,28px)!important}
+.lado .resps .resp span:not(.ok):not(.le){overflow-wrap:anywhere}
+.lado .resps .resp span:not(.ok):not(.le){font-size:clamp(22px,1.9vw,40px)!important;line-height:1.05}
+.lado .resps.uno{grid-template-columns:1fr}
+.pie{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pie .bt{min-width:min(100%,240px)}
+.juego>.equipos .eq i{width:clamp(64px,5vw,100px)!important;height:clamp(64px,5vw,100px)!important}
+.juego>.equipos{margin-top:4px}
+/* fichas tocables grandes (para tableta y pizarra) */
+.tk{border:none;cursor:pointer;font-family:Nunito,Arial,sans-serif;font-weight:900;transition:transform .15s,opacity .3s,box-shadow .15s}
+.tk:active{transform:translateY(4px)}
+.tk:disabled{cursor:default}
+@keyframes sacude{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.sacude{animation:sacude .45s}
+@media (max-width:1300px) and (min-width:901px){.zona{grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);gap:14px}
+ .lado .busca{padding:12px 14px}.lado .busca h1{font-size:clamp(22px,2.3vw,32px)}.lado .busca p{font-size:15px!important}
+ .area{gap:10px;padding:12px}
+ html.con-prota .juego{padding:0 clamp(118px,11.5vw,150px) 0 clamp(165px,16vw,200px)}
+ .zona{grid-template-columns:minmax(0,1fr) minmax(200px,.55fr)}
+ .cuenta{font-size:clamp(60px,7vw,110px)!important}.hueco,.tks .tk{width:clamp(80px,8vw,120px)!important;height:clamp(70px,10vh,100px)!important;font-size:clamp(30px,3vw,46px)!important}
+ .pesa{width:clamp(60px,6vw,90px)!important;height:clamp(60px,6vw,90px)!important}}
+@media (max-width:900px){.zona{display:flex;flex-direction:column}.zona .lado{display:contents}.zona .area{order:1}.zona .pie{order:2}.app{overflow:auto}.area{min-height:52vh}}
+@media (max-width:520px){.lado .resps .resp span:not(.ok):not(.le){font-size:22px!important}}
