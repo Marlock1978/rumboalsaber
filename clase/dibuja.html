@@ -64,13 +64,17 @@ function dibujo(){
   <div class="marco"><canvas id="cv"></canvas><div class="reloj rl" id="rl"></div></div></div>
   <div class="pie" id="pie"><button class="bt sec" id="nadie">${L("Nadie la adivina","Ningú no l'endevina")}</button><button class="bt" id="bien">${L("¡Su equipo la adivina!","El seu equip l'endevina!")}</button></div>`;
  const cv=document.getElementById("cv"),x=cv.getContext("2d");let col=COLS[0],gro=GROS[1],goma=false,pinta=false,ult=null;
- const ajusta=()=>{const r=cv.getBoundingClientRect(),img=cv.width?x.getImageData(0,0,cv.width,cv.height):null;cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);if(img)x.putImageData(img,0,0);};
- ajusta();
- const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+ // el lienzo se mide por dentro del borde y se recalcula si cambia de tamaño; el dedo se pasa a píxeles del lienzo (arreglo del desplazamiento, Andrés 13-12)
+ const ajusta=()=>{const w=Math.round(cv.clientWidth*devicePixelRatio),h=Math.round(cv.clientHeight*devicePixelRatio);if(!w||!h||(w===cv.width&&h===cv.height))return;
+  let copia=null;if(cv.width&&cv.height){copia=document.createElement("canvas");copia.width=cv.width;copia.height=cv.height;copia.getContext("2d").drawImage(cv,0,0);}
+  cv.width=w;cv.height=h;if(copia)x.drawImage(copia,0,0,w,h);};
+ ajusta();if(window.ResizeObserver)new ResizeObserver(ajusta).observe(cv);
+ const pos=e=>{const r=cv.getBoundingClientRect(),k=r.width/cv.offsetWidth,bx=cv.clientLeft*k,by=cv.clientTop*(r.height/cv.offsetHeight),iw=r.width-2*bx,ih=r.height-2*by;
+  return [(e.clientX-r.left-bx)*cv.width/iw,(e.clientY-r.top-by)*cv.height/ih];};
  cv.onpointerdown=e=>{pinta=true;cv.setPointerCapture(e.pointerId);ult=pos(e);punto(ult,ult);};
  cv.onpointermove=e=>{if(!pinta)return;const p=pos(e);punto(ult,p);ult=p;};
  cv.onpointerup=cv.onpointercancel=()=>{pinta=false;};
- function punto(a,b){x.lineCap="round";x.lineJoin="round";x.lineWidth=goma?gro*2.4:gro;x.strokeStyle=goma?"#fff":col;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
+ function punto(a,b){x.lineCap="round";x.lineJoin="round";const esc=cv.width/(cv.clientWidth||1);x.lineWidth=(goma?gro*2.4:gro)*esc;x.strokeStyle=goma?"#fff":col;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
  const hr=document.getElementById("hr");
  hr.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{col=b.dataset.c;goma=false;hr.querySelectorAll("[data-c],[data-goma]").forEach(z=>z.classList.remove("on"));b.classList.add("on");});
  hr.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gro=+b.dataset.g;hr.querySelectorAll("[data-g]").forEach(z=>z.classList.remove("on"));b.classList.add("on");});
