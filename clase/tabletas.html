@@ -9,6 +9,10 @@
 .sala h1{font-size:clamp(44px,4vw,80px)}
 .paso{font-size:clamp(20px,1.5vw,28px);margin-top:18px}.paso b{color:var(--naranja)}
 .codigo{font-family:Fraunces,Georgia,serif;font-size:clamp(80px,9vw,170px);letter-spacing:.12em;line-height:1;margin-top:8px}
+.cod-qr{display:flex;align-items:center;gap:clamp(20px,3vw,48px);flex-wrap:wrap}
+.qrb{display:flex;align-items:center;gap:16px}.qrb .qr{width:clamp(190px,15vw,270px);aspect-ratio:1;background:#fff;border:4px solid var(--borde);border-radius:20px;padding:8px;box-shadow:0 6px 0 #e3d4bb}.qrb .qr svg{display:block;width:100%;height:100%}
+.qrb span{font-weight:800;font-size:clamp(16px,1.2vw,20px);color:var(--marron,#7a4a24);max-width:220px;line-height:1.3}
+.dirc{font-size:1.15em}
 .dentro{padding:28px 30px;align-self:stretch;display:flex;flex-direction:column}
 .dentro h2{font-size:clamp(26px,2vw,38px)}
 .alus{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;margin-top:16px;overflow:auto}
@@ -103,6 +107,7 @@ html.piel .cuerpo.cmap .resp>span:not(.ok):not(.cuantos){overflow:hidden;min-wid
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
+<script src="qrcode.js"></script>
 <script src="servidor.js"></script>
 <script src="canal.js"></script>
 <script src="mapas/mapa-espana.js"></script>
@@ -192,12 +197,19 @@ function recibe(m){
 }
 const PREG=()=>MODO==="clasifica"?L("rondas","rondes"):MODO==="ordena"?L("secuencias","seqüències"):MODO==="reloj"?L("horas","hores"):L("preguntas","preguntes");
 const NIVELES=()=>MODO!=="mapa"?"":`<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center"><b style="font-size:20px">${L("Jugar con:","Jugar amb:")}</b>${[["com",L("Comunidades","Comunitats")],["prov",L("Provincias","Províncies")],["bal",L("Islas Baleares","Illes Balears")],["pit",L("Pitiusas","Pitiüses")]].map(([k,t])=>`<button class="bt ${k===NIVEL?"":"sec"}" data-niv="${k}">${t}</button>`).join("")}</div>`;
+// dirección corta y QR para entrar sin escribir (Andrés, 12-12): en rumboalsaber.app, «rumboalsaber.app/jugar»
+const WEB=location.host==="rumboalsaber.app";
+const DIR_TAB=()=>Canal.enRed?(WEB?"rumboalsaber.app/jugar":location.host+location.pathname.replace(/[^/]*$/,"")+"tableta")+(ca?"?ca":""):"";
+const URL_QR=()=>(WEB?"https://rumboalsaber.app/jugar":location.origin+location.pathname.replace(/[^/]*$/,"")+"tableta")+(ca?"?ca":"")+"#"+SALA;
+function qrSVG(t){try{const q=qrcode(0,"M");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;
+ return `<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#2b2118"/></svg>`;}catch(e){return "";}}
 function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b),dentroN=dentroTodos().length;
  if(PR.length<MIN){J.sinNada(j,MODO==="pizarritas"?"preguntas de respuesta escrita":MODO==="clasifica"?"ejercicios de clasificar":MODO==="ordena"?"secuencias para ordenar":"preguntas");return;}
  if(MODO==="carrera"&&EQ.length<2){j.innerHTML=`<div class="inicio"><h1>${L("La carrera necesita 2 equipos o más","La cursa necessita 2 equips o més")}</h1><p>${L("Vuelve a la entrada y cambia el número de equipos.","Torna a l'entrada i canvia el nombre d'equips.")}</p><a href="index.html"><button class="bt">${L("Volver","Tornar")}</button></a></div>`;return;}
  const cuantas=MODO==="carrera"?L(`Meta a ${META} casillas`,`Meta a ${META} caselles`):`${PR.length} ${PREG()}`;
  j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">${L("SALA PRIVADA · ENTRAD CON EL CÓDIGO","SALA PRIVADA · ENTREU AMB EL CODI")}</div><h1>${TITULO}</h1><p class="desc">${DESC[MODO]}</p>
-  <div class="paso">1 · ${L("Abrid en el Chromebook o la tableta","Obriu al Chromebook o la tauleta")} <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta"+(ca?"?ca":""):L("la página de la tableta","la pàgina de la tauleta")}</b></div><div class="paso">2 · ${L("Escribid el código","Escriviu el codi")}</div><div class="codigo">${SALA}</div>
+  <div class="paso">1 · ${L("Abrid en el Chromebook o la tableta","Obriu al Chromebook o la tauleta")} <b class="dirc">${Canal.enRed?DIR_TAB():L("la página de la tableta","la pàgina de la tauleta")}</b></div><div class="paso">2 · ${L("Escribid el código","Escriviu el codi")}</div>
+  <div class="cod-qr"><div class="codigo">${SALA}</div>${Canal.enRed?`<div class="qrb"><div class="qr">${qrSVG(URL_QR())}</div><span>${L("O escanead con la cámara:<br>entráis directos y solo ponéis el número","O escanegeu amb la càmera:<br>entreu directes i només poseu el número")}</span></div>`:""}</div>
   <p class="aviso" style="margin-top:14px">${Canal.enRed?L("Las tabletas tienen que estar conectadas a internet.","Les tauletes han d'estar connectades a internet."):L("Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador.","Versió de prova: les tauletes han de ser pestanyes d'aquest mateix navegador.")} ${L("No hace falta cuenta ni nombre real.","No cal compte ni nom real.")}</p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">${L("Abrir un alumno de prueba","Obrir un alumne de prova")}</button><button class="bt sec" id="sim">${L("Simular 12 alumnos","Simular 12 alumnes")}</button><button class="bt sec" id="lista">${J.ICO&&J.ICO.lista||""}${L("Ver la lista de clase","Veure la llista de classe")}</button></div></div>
   <div class="dentro tarj"><h2>${L("Ya están dentro","Ja són dins")} · ${dentroN} ${L("de","de")} ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${[x,...(AL[x].con||[])].join(" · ")}</b>${MODO==="carrera"?`<span class="eqp" style="background:${EQ[equipoDe(x)].col}" title="${EQ[equipoDe(x)].nombre}"></span>`:""}</div>`).join("")||`<p class="aviso">${L("Aún no ha entrado nadie.","Encara no ha entrat ningú.")}</p>`}</div>

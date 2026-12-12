@@ -414,7 +414,7 @@ $("areas").onchange=()=>{const v=$("areas").value;if(v==="propias")c.set="propia
 $("temas").onchange=()=>{c.tema=$("temas").value;guarda();};
 $("son").onclick=()=>{J.sonido(!J.sonido());pintaSon();if(J.sonido())J.son("ok");};
 // ayuda: dirección de la tableta y si queda abierta o cerrada
-$("dirTab").textContent=(/^https?:$/.test(location.protocol)?location.host+location.pathname.replace(/[^/]*$/,""):"rumboalsaber.app/clase/")+"tableta"+(J.idioma()==="ca"?"?ca":"");
+$("dirTab").textContent=(location.host==="rumboalsaber.app"||!/^https?:$/.test(location.protocol)?"rumboalsaber.app/jugar":location.host+location.pathname.replace(/[^/]*$/,"")+"tableta")+(J.idioma()==="ca"?"?ca":""); // dirección corta (12-12)
 // la ayuda empieza siempre recogida
 function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pintaSon();
 document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();pintaClase();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});

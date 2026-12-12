@@ -134,7 +134,7 @@ J.estiloResultados=`.res{flex:1;display:grid;grid-template-columns:1.25fr 1fr;ga
 .bar{height:14px;border-radius:7px;background:#f3e8d6;margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--naranja);border-radius:7px}
 .bts{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
 .res>div:first-child{display:flex;flex-direction:column}
-.guardada{margin-top:14px;font-weight:900;color:var(--verde);font-size:18px}.guardada.mal{color:var(--suave)}
+.guardada{margin-top:28px;font-weight:900;color:var(--marron,#7a4a24);font-size:18px}.guardada.mal{color:var(--suave)}
 .animo-fin{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(20px,1.6vw,30px);color:var(--naranja);margin-top:14px}`;
 
 // --- purpurina y confeti: estallan desde unos puntos (los trofeos) y caen balanceándose ---
@@ -308,10 +308,10 @@ J.guardaPartida=function(datos,cont){const cl=J.clase();
  if(!J.API_DOCENTES||!J.token()||!cl||J.guardaPartida.hecha)return;J.guardaPartida.hecha=true;
  const c=J.config(),a=c.set==="propias"?null:J.area(c),t=a&&c.tema!=="todos"?(a.temas.find(x=>x.id===c.tema)||{}).n:"";
  const juego=J.juegoId||(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
- const nota=document.createElement("p");nota.className="guardada";
+ const nota=document.createElement("p");nota.className="guardada";nota.style.cssText="margin-top:28px;font-weight:900;font-size:18px;color:#7a4a24"; // separado del botón y en marrón en todos los juegos (Andrés, 12-12)
  J.api(`/clases/${cl.id}/partidas`,"POST",{juego,area:c.set==="propias"?"propias":c.area,tema:t||"",datos})
   .then(()=>{nota.textContent=(J.idioma()==="ca"?"✓ Desat a ":"✓ Guardado en ")+cl.nombre;})
-  .catch(()=>{nota.textContent=J.idioma()==="ca"?"No s'ha pogut desar la partida":"No se ha podido guardar la partida";nota.classList.add("mal");})
+  .catch(()=>{nota.textContent=J.idioma()==="ca"?"No s'ha pogut desar la partida":"No se ha podido guardar la partida";nota.classList.add("mal");nota.style.color="var(--suave)";})
   .finally(()=>{const d=cont&&(cont.querySelector(".bts")||cont.querySelector(".cost"));if(d)d.after(nota);});};
 // para «Repetir las falladas»: la ronda nueva se guarda como otra partida
 J.nuevaPartida=function(){J.marca=[];J.guardaPartida.hecha=false;};
