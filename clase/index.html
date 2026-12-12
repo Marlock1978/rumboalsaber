@@ -68,6 +68,15 @@ body{overflow:auto}
 .propias textarea{width:100%;height:150px;border:3px solid var(--borde);border-radius:20px;padding:16px 20px;font:700 20px Nunito,Arial;color:var(--tinta);background:#fff;resize:vertical}
 /* juegos */
 .grupo{margin-top:clamp(16px,1.8vw,28px);padding:0;overflow:visible}
+/* filtros por tipo de juego (12-12) */
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,14px);margin-top:clamp(18px,2vw,32px)}
+.filtros b{font-weight:900;font-size:clamp(17px,1.2vw,21px);color:var(--marron);margin-right:4px}
+.filtros button{min-height:56px;padding:0 clamp(16px,1.4vw,24px);border-radius:999px;border:3px solid var(--borde);background:#fff;font:900 clamp(16px,1.15vw,20px) Nunito,Arial,sans-serif;color:var(--tinta);box-shadow:0 4px 0 #e3d4bb;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:transform .15s}
+.filtros button:hover{transform:translateY(-2px)}.filtros button:active{transform:translateY(2px);box-shadow:0 2px 0 #e3d4bb}
+.filtros button i{width:15px;height:15px;border-radius:50%;display:inline-block;flex:none}
+.filtros button.on{background:var(--oscuro);color:#fff;border-color:var(--oscuro);box-shadow:0 4px 0 #000}
+.jg .tag{align-self:center;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:4px 13px;margin-bottom:4px}
+.sin-tipo{grid-column:1/-1;color:var(--suave);font-weight:800;font-size:19px;text-align:center;margin:8px 0}
 .grupo summary{border-radius:25px;list-style:none;cursor:pointer;display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px);border-radius:inherit;transition:background .2s}
 .grupo summary:hover{background:#fde4cf}.grupo summary:hover h2{color:#b24718}.grupo summary:hover .cuantos{background:#fff}
 .grupo summary:focus-visible{outline:4px solid var(--naranja);outline-offset:-4px}
@@ -251,6 +260,7 @@ body{overflow:auto}
   <span class="aviso" id="resumen" hidden></span>
  </section>
 
+ <div class="filtros" id="filtros" role="group" aria-label="Tipo de juego"></div>
  <details class="grupo tarj" id="dPiz"><summary><img class="gico" src="img/juegos/grupo-pizarra.webp" alt=""><div class="txt"><h2 data-i="g1">En la pizarra, por equipos</h2><span data-i="g1s">Sin aparatos para los alumnos</span></div><span class="cuantos" id="nPiz"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
  <div class="juegos" id="jPiz"></div></details>
  <details class="grupo tarj" id="dTab"><summary><img class="gico" src="img/juegos/grupo-chromebook.webp" alt=""><div class="txt"><h2 data-i="g2">Con Chromebook o tableta</h2><span data-i="g2s">Cada alumno contesta desde su aparato</span></div><span class="cuantos" id="nTab"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
@@ -350,15 +360,23 @@ function abreElige(i){const viejo=document.querySelector(".pick");const mismo=vi
 document.addEventListener("click",()=>{const p=document.querySelector(".pick");if(p)p.remove();});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){const p=document.querySelector(".pick");if(p)p.remove();}});
 const AREACOL={mates:["#2b6fcf","#1d4f97"],llengua:["#d9661f","#a24912"],medi:["#1f8a70","#14644f"],angles:["#7a4fc4","#56338f"],catala:["#c8323c","#921f27"]};
-function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];
+// --- etiquetas por tipo de juego para filtrar (Andrés, 12-12) ---
+const TIPOS={preg:[["Preguntas","Preguntes"],"#2f7bd8"],esc:[["Escribir","Escriure"],"#8a55d6"],mem:[["Memoria","Memòria"],"#d9568f"],ord:[["Ordenar y clasificar","Ordenar i classificar"],"#2a9d62"],toca:[["Tocar y mover","Tocar i moure"],"#d9661f"],dib:[["Dibujar","Dibuixar"],"#1a9fa1"]};
+const TIPOJ={"gran-reto":"preg",carrera:"preg",apuesta:"preg",barras:"preg",tablas:"preg",tabletas:"preg",pizarritas:"esc","palabra-secreta":"esc",falta:"esc",parejas:"mem",clasifica:"ord",ordena:"ord",silabas:"ord",reloj:"toca",mapa:"toca",mercado:"toca",balanza:"toca",acento:"toca",dibuja:"dib"};
+let FILTRO=localStorage.getItem("juegos:filtro")||"";if(FILTRO&&!TIPOS[FILTRO])FILTRO="";
+function filtros(){const b=(k,txt,col)=>`<button data-t="${k}" class="${FILTRO===k?"on":""}" aria-pressed="${FILTRO===k}">${col?`<i style="background:${col}"></i>`:""}${txt}</button>`;
+ $("filtros").innerHTML=`<b>${I(["Tipo de juego:","Tipus de joc:"])}</b>`+b("",I(["Todos","Tots"]))+Object.entries(TIPOS).map(([k,v])=>b(k,I(v[0]),v[1])).join("");
+ $("filtros").querySelectorAll("button").forEach(x=>x.onclick=()=>{FILTRO=x.dataset.t;localStorage.setItem("juegos:filtro",FILTRO);J.son&&J.son("clic");filtros();tarjetas();
+  if(FILTRO)for(const [d,g] of [["dPiz","jPiz"],["dTab","jTab"]])if(JUEGOS.some(j=>j.g===g&&TIPOJ[j.id]===FILTRO))$(d).open=true;});}
+function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];filtros();
  for(const g of ["jPiz","jTab"]){$(g).style.setProperty("--ac",ac?ac[0]:"");$(g).style.setProperty("--ac2",ac?ac[1]:"");}
- for(const g of ["jPiz","jTab"]){$(g).innerHTML=JUEGOS.filter(j=>j.g===g).map(j=>{
+ for(const g of ["jPiz","jTab"]){const L=JUEGOS.filter(j=>j.g===g&&(!FILTRO||TIPOJ[j.id]===FILTRO));$(g).innerHTML=(L.length?"":`<p class="sin-tipo">${I(["Aquí no hay juegos de este tipo.","Aquí no hi ha jocs d'aquest tipus."])}</p>`)+L.map(j=>{
   const n=cuantos(j), propiaNo=c.set==="propias"&&!["test","reloj","mapa","mini"].includes(j.tipo), ok=!propiaNo&&n>=j.min;
   const cuenta=propiaNo?`<span class="nohay">${T("soloTemas")}</span>`:j.min===0?"":ok?`<span class="hay">${n} ${T(UD[j.tipo]||"preguntas")}</span>`:`<span class="nohay">${T("noHay")}</span>`;
-  return `<div class="jg tarj${ok?"":" no"}" style="--n:${JUEGOS.filter(x=>x.g===g).indexOf(j)}"><div class="ico-j"><img src="img/juegos/${j.id}.webp" alt="" loading="lazy"></div><h3>${I(j.n)}</h3><div class="como">${T("como")}</div><p>${I(j.d)}</p>
+  return `<div class="jg tarj${ok?"":" no"}" style="--n:${L.indexOf(j)}"><div class="ico-j"><img src="img/juegos/${j.id}.webp" alt="" loading="lazy"></div>${TIPOS[TIPOJ[j.id]]?`<span class="tag" style="background:${TIPOS[TIPOJ[j.id]][1]}">${I(TIPOS[TIPOJ[j.id]][0])}</span>`:""}<h3>${I(j.n)}</h3><div class="como">${T("como")}</div><p>${I(j.d)}</p>
    <div class="et">${cuenta}${j.et.map(e=>`<span>${I(e)}</span>`).join("")}${j.net?`<span class="net">${T(window.SERVIDOR_SALAS?"internet":"local")}</span>`:""}</div>
    ${ok?`<a href="${j.href||j.id+".html"}"><button class="bt">${I(j.b)}</button></a>`:`<button class="bt" disabled>${I(j.b)}</button>`}</div>`;}).join("");}
- for(const [g,m,nn] of [["jPiz","mPiz","nPiz"],["jTab","mTab","nTab"]]){const l=JUEGOS.filter(j=>j.g===g);$(nn).textContent=l.length+" "+(l.length===1?T("nJuego"):T("nJuegos"));}
+ for(const [g,m,nn] of [["jPiz","mPiz","nPiz"],["jTab","mTab","nTab"]]){const l=JUEGOS.filter(j=>j.g===g&&(!FILTRO||TIPOJ[j.id]===FILTRO));$(nn).textContent=l.length+" "+(l.length===1?T("nJuego"):T("nJuegos"));}
  J.pinta();}
 for(const d of ["dPiz","dTab"]){if(localStorage.getItem("juegos:"+d)==="1")$(d).open=true;$(d).addEventListener("toggle",()=>{localStorage.setItem("juegos:"+d,$(d).open?"1":"0");if($(d).open)J.son("clic");});}
 function pinta(){
