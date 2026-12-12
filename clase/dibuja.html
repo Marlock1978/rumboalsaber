@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Dibuja y adivina · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Dibuja y adivina · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -31,7 +31,7 @@ canvas{width:100%;height:100%;background:#fff;border-radius:24px;border:4px soli
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -77,14 +77,14 @@ function dibujo(){
  hr.querySelector("[data-goma]").onclick=e=>{goma=true;hr.querySelectorAll("[data-c]").forEach(z=>z.classList.remove("on"));e.currentTarget.classList.add("on");};
  document.getElementById("limpia").onclick=()=>x.clearRect(0,0,cv.width,cv.height);
  reloj=J.reloj(document.getElementById("rl"),60,()=>rebote());
- document.getElementById("bien").onclick=()=>{reloj.parar();J.suma(j,EQ,turno,100);J.purpurina&&J.purpurina(100);cierra(true);};
+ document.getElementById("bien").onclick=()=>{reloj.parar();J.anota(turno,true);J.suma(j,EQ,turno,100);J.purpurina&&J.purpurina(100);cierra(true);};
  document.getElementById("nadie").onclick=()=>{reloj.parar();rebote();};}
 function rebote(){
  const pie=document.getElementById("pie");if(!pie||pie.dataset.r)return;pie.dataset.r=1;
  const otros=EQ.map((e,i)=>i).filter(i=>i!==turno);
  pie.innerHTML=`<div class="rebote"><span>${L("¿Algún otro equipo la sabe? Gana 50:","Algun altre equip la sap? Guanya 50:")}</span>${otros.map(i=>`<button style="--ce:${EQ[i].col}" data-i="${i}">${EQ[i].nombre}</button>`).join("")}</div><button class="bt sec" id="nadie2">${L("Nadie","Ningú")}</button>`;
- pie.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{J.suma(j,EQ,+b.dataset.i,50);cierra(true);});
- document.getElementById("nadie2").onclick=()=>cierra(false);}
+ pie.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{J.anota(turno,false);J.anota(+b.dataset.i,true);J.suma(j,EQ,+b.dataset.i,50);cierra(true);});
+ document.getElementById("nadie2").onclick=()=>{J.anota(turno,false);cierra(false);};}
 function cierra(ok){
  const p=PAL[k];if(!ok)costado.push({p:p.w,mal:1,total:1});
  const pie=document.getElementById("pie");

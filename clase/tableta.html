@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Reto con tabletas · Tableta</title>
+<html lang="es"><head><meta charset="utf-8"><title>Reto con tabletas · Tableta</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -16,13 +16,48 @@ h1{font-size:clamp(32px,6vw,56px)}
 .formas button.on{border-color:var(--tinta);box-shadow:0 0 0 3px var(--tinta)}
 .formas i{width:100%;height:100%}
 .grande i{width:min(260px,50vw);height:min(260px,50vw)}
+/* elegir mascota: forma, ojos y color (12-12) */
+.elige{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.opciones{display:flex;flex-direction:column;align-items:center;gap:6px}
+.et{font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.formas.ojos{grid-template-columns:repeat(3,1fr);width:min(420px,70vw)}
+.elige .grande i{width:min(220px,40vw,24vh);height:min(220px,40vw,24vh)}
+.elige .formas{width:min(520px,88vw)}
+.elige .formas{grid-template-columns:repeat(4,minmax(0,1fr))}.elige .formas.ojos{grid-template-columns:repeat(3,minmax(0,1fr))}.elige .formas button{min-width:0}.elige .formas i{display:block}.elige .formas i>svg{width:100%!important;height:100%!important}
+.elige .grande i>svg{width:100%!important;height:100%!important}
+@media (min-aspect-ratio:5/4){.elige{flex-direction:row;justify-content:center;gap:clamp(24px,4vw,70px)}.elige .grande i{width:min(300px,28vw,46vh);height:min(300px,28vw,46vh)}
+ .elige .formas{width:min(480px,46vw)}.elige .formas:not(.ojos) button{max-height:13vh}.formas.ojos{width:min(330px,34vw)}}
 .resps{width:100%;max-width:1000px;flex:1;max-height:70vh}
 .resps .resp{min-height:0;height:100%;justify-content:center;font-size:clamp(28px,5vw,54px)}
 .msg{font-size:clamp(26px,4vw,44px);font-family:Fraunces,Georgia,serif;font-weight:900}
 .sub{font-size:clamp(18px,2.4vw,26px);color:var(--suave)}
+/* tipos nuevos (12-12): escribir, clasificar, ordenar y reloj */
+.preg{font-size:clamp(20px,3vw,32px);font-weight:900;max-width:1000px;line-height:1.2}
+.campo.txt{width:min(720px,92vw);font:900 clamp(30px,5vw,46px) Nunito,Arial}
+.teclas.num{grid-template-columns:repeat(3,1fr)}
+.clas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px;width:min(1100px,96vw)}
+.pz{background:#fff;border:3px solid var(--borde);border-radius:22px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pz>b{font-size:clamp(20px,2.6vw,28px)}
+.pz .bs{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:8px}
+.pz .bs button{min-height:54px;border-radius:16px;border:3px solid var(--borde);background:#fff;font:800 clamp(15px,1.8vw,20px) Nunito,Arial;padding:4px 6px}
+.pz .bs button.on{color:#fff;border-color:transparent}
+.pz .bs button.on.b0{background:var(--c2)}.pz .bs button.on.b1{background:var(--naranja)}.pz .bs button.on.b2{background:#7a4fc0}.pz .bs button.on.b3{background:var(--c3)}
+.dirA{font-size:18px;color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.filaA{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:76px;width:min(1000px,94vw);padding:10px;border-radius:22px;border:3px dashed var(--borde);background:#fffdf8;align-items:center}
+.fichasA{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(1000px,94vw)}
+.fichasA button,.filaA button{min-height:64px;padding:0 20px;border-radius:20px;background:#fff;border:3px solid var(--tinta);font:900 clamp(18px,2.4vw,26px) Nunito,Arial;box-shadow:0 5px 0 var(--borde)}
+.filaA button{background:var(--verde);color:#fff;border-color:var(--verde);display:flex;align-items:center;gap:8px}
+.filaA button b{display:inline-flex;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:var(--verde);align-items:center;justify-content:center;font-size:.8em}
+.relA{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}
+.relA .esfera{width:min(46vh,80vw);height:min(46vh,80vw);cursor:grab}
+.ajA{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ajA button{min-height:60px;padding:0 18px;border-radius:30px;border:3px solid var(--borde);background:#fff;font:900 20px Nunito,Arial;box-shadow:0 4px 0 var(--borde)}
+.hora.dig{font-family:"Courier New",monospace;font-weight:900;font-size:clamp(34px,6vw,60px);letter-spacing:.04em;background:var(--oscuro);color:#7cf29a;padding:6px 26px;border-radius:18px}
+.ver{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:900}
+.solA{font-size:clamp(18px,2.4vw,24px);background:#e8f6ee;border:3px solid var(--verde);border-radius:18px;padding:10px 18px;color:#1d7a4b;font-weight:900}
 </style></head><body>
 <div class="app" id="a"></div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="juegos.js"></script>
 <script src="servidor.js"></script>
 <script src="canal.js"></script>
@@ -38,14 +73,18 @@ function teclado(titulo,sub,alOk,max){let v="";
   if(k==="⌫")v=v.slice(0,-1);else if(k==="OK"){if(v)alOk(v);return;}else if(v.length<max)v+=k;cv.value=v;});}
 function pideSala(){teclado("Escribe el código","Lo tienes en la pizarra.",v=>{sala=v;pideNum();},4);}
 function pideNum(){teclado("Tu número de lista","Solo el número, sin nombre.",v=>{num=+v;eligeMasc();},2);}
-function eligeMasc(){let f=FORMAS[num%8], col=COLS[(num*3)%8];
- const pinta=()=>{a.innerHTML=`<h1>Elige tu mascota</h1><div class="grande"><i data-m="${f} ${col} feliz 260"></i></div>
-  <div class="formas">${FORMAS.map(x=>`<button class="${x===f?"on":""}" data-f="${x}"><i data-m="${x} ${col} feliz 90"></i></button>`).join("")}</div>
-  <div class="formas">${COLS.map(x=>`<button class="${x===col?"on":""}" data-c="${x}" style="aspect-ratio:2/1;background:${MASCOTA.colores[x]}"></button>`).join("")}</div>
-  <button class="bt" id="ok">Entrar en la sala ${sala}</button>`;J.pinta(a);
+function eligeMasc(){let f=FORMAS[num%8], col=COLS[(num*3)%8], o="brillo";
+ const m=(x,c,oj)=>x+(oj&&oj!=="brillo"?"+"+oj:"")+" "+c;
+ const OJN={brillo:"Ojos brillantes",grande:"Ojos grandes",punto:"Ojos de puntito"};
+ const pinta=()=>{a.innerHTML=`<h1>Elige tu mascota</h1><div class="elige"><div class="grande"><i data-m="${m(f,col,o)} feliz 260"></i></div><div class="opciones">
+  <b class="et">Forma</b><div class="formas">${FORMAS.map(x=>`<button class="${x===f?"on":""}" data-f="${x}" aria-label="${x}"><i data-m="${m(x,col,o)} feliz 90"></i></button>`).join("")}</div>
+  <b class="et">Ojos</b><div class="formas ojos">${J.OJOS.map(x=>`<button class="${x===o?"on":""}" data-o="${x}" aria-label="${OJN[x]}"><i data-m="${m(f,col,x)} feliz 90"></i></button>`).join("")}</div>
+  <b class="et">Color</b><div class="formas">${COLS.map(x=>`<button class="${x===col?"on":""}" data-c="${x}" aria-label="${x}" style="aspect-ratio:2/1;background:${MASCOTA.colores[x]}"></button>`).join("")}</div>
+  </div></div><button class="bt" id="ok">Entrar en la sala ${sala}</button>`;J.pinta(a);
   a.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;pinta();});
+  a.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{o=b.dataset.o;pinta();});
   a.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{col=b.dataset.c;pinta();});
-  document.getElementById("ok").onclick=()=>{masc=f+" "+col;entra();};};pinta();}
+  document.getElementById("ok").onclick=()=>{masc=m(f,col,o);entra();};};pinta();}
 function entra(){
  canal=Canal(sala,recibe,{rol:"alumno",alAbrir:()=>canal.envia({t:"entra",num,masc}),
   alFallar:m=>{a.innerHTML=`<h1>${m==="no-existe"?"No hay ninguna sala con el código "+sala:"Se ha perdido la conexión"}</h1><p class="sub">${m==="no-existe"?"Revisa el código de la pizarra.":"Comprueba el wifi de la tableta."}</p><button class="bt" id="otra">Volver a intentarlo</button>`;
@@ -54,20 +93,57 @@ function entra(){
  if(!canal.red)canal.envia({t:"entra",num,masc});
  espera("Esperando…","Mira la pizarra. Empezamos enseguida.","pensando");}
 function espera(msg,sub,cara){a.innerHTML=`<div class="cabe"><span>Nº ${num}</span><span>${pts} puntos</span></div><div class="grande"><i data-m="${masc} ${cara} 260"></i></div><div class="msg">${msg}</div><p class="sub">${sub}</p>`;J.pinta(a);return a.querySelector("i[data-m]");}
+// --- una pregunta, según su tipo (m.k): test, num, esc, clas, ord, reloj ---
+const ca=()=>J.idioma()==="ca", L=(e,k)=>ca()?k:e;
+function contesta(v){if(yaResp)return;yaResp=true;canal.envia({t:"resp",num,v,i:typeof v==="number"?v:undefined});document.onkeydown=null;
+ espera(L("¡Contestado!","Respost!"),L("Espera a que se cierre la pregunta.","Espera que es tanqui la pregunta."),"pensando");}
+function cab(m){return `<div class="cabe"><span>Nº ${num} · ${L("Pregunta","Pregunta")} ${m.n+1}${m.total?" "+L("de","de")+" "+m.total:""}</span><span>${pts} ${L("puntos","punts")}</span></div>`;}
+const esc=t=>String(t).replace(/[<>&]/g,"");
+function pregunta(m){const k=m.k||"test";document.onkeydown=null;
+ if(k==="test"){a.innerHTML=cab(m)+`<p class="sub" style="margin-top:40px">${L("Mira la pregunta en la pizarra","Mira la pregunta a la pissarra")}</p><div class="resps" id="rs"></div>`;
+  J.respuestas(document.getElementById("rs"),{ops:m.ops},i=>contesta(i));return;}
+ if(k==="num"){let v="";a.innerHTML=cab(m)+`<p class="preg">${m.p}</p><input class="campo" id="cv" readonly><div class="teclas num">${[1,2,3,4,5,6,7,8,9,",",0,"⌫"].map(x=>`<button data-k="${x}">${x==="⌫"?J.ICO.borrar:x}</button>`).join("")}</div><button class="bt" id="env">${L("Enviar","Enviar")}</button>`;
+  const cv=document.getElementById("cv");
+  const toca=x=>{if(x==="⌫")v=v.slice(0,-1);else if(v.length<12&&!(x===","&&v.includes(",")))v+=x;cv.value=v;};
+  a.querySelectorAll(".teclas button").forEach(b=>b.onclick=()=>toca(b.dataset.k));
+  document.getElementById("env").onclick=()=>{if(v)contesta(v);};
+  document.onkeydown=e=>{if(/^[0-9]$/.test(e.key))toca(e.key);else if(e.key===","||e.key===".")toca(",");else if(e.key==="Backspace")toca("⌫");else if(e.key==="Enter"&&v)contesta(v);else return;e.preventDefault();};return;}
+ if(k==="esc"){a.innerHTML=cab(m)+`<p class="preg">${m.p}</p>${m.say?`<button class="bt sec" id="oir">${J.ICO.sonido} ${L("Escuchar","Escoltar")}</button>`:""}<input class="campo txt" id="tx" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button class="bt" id="env">${L("Enviar","Enviar")}</button>`;
+  if(m.say)document.getElementById("oir").onclick=()=>J.decir(m.say,m.voz||"es-ES");
+  const tx=document.getElementById("tx");tx.focus();tx.onkeydown=e=>{if(e.key==="Enter"&&tx.value.trim())contesta(tx.value.trim());};
+  document.getElementById("env").onclick=()=>{if(tx.value.trim())contesta(tx.value.trim());};return;}
+ if(k==="clas"){const v=m.pal.map(()=>-1);
+  a.innerHTML=cab(m)+`<p class="preg">${m.p}</p><div class="clas">${m.pal.map((p,w)=>`<div class="pz"><b>${p}</b><div class="bs" style="--n:${m.bins.length}">${m.bins.map((b,i)=>`<button class="b${i}" data-w="${w}" data-b="${i}">${b}</button>`).join("")}</div></div>`).join("")}</div><button class="bt" id="env" disabled>${L("Enviar","Enviar")}</button>`;
+  const env=document.getElementById("env");
+  a.querySelectorAll(".bs button").forEach(b=>b.onclick=()=>{const w=+b.dataset.w;v[w]=+b.dataset.b;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));env.disabled=v.includes(-1);});
+  env.onclick=()=>{if(!v.includes(-1))contesta(v);};return;}
+ if(k==="ord"){const puestos=[];
+  a.innerHTML=cab(m)+`<p class="preg">${m.p}</p>${m.dir?`<div class="dirA">${m.dir}</div>`:""}<div class="filaA" id="fa"></div><div class="fichasA" id="fi"></div><button class="bt" id="env" disabled>${L("Enviar","Enviar")}</button>`;
+  const pinta=()=>{document.getElementById("fa").innerHTML=puestos.length?puestos.map((f,p)=>`<button data-p="${p}"><b>${p+1}</b>${m.fichas[f]}</button>`).join(""):`<span class="sub">${L("Toca las fichas en orden. Si te equivocas, toca la ficha de arriba para quitarla.","Toca les fitxes en ordre. Si t'equivoques, toca la fitxa de dalt per treure-la.")}</span>`;
+   document.getElementById("fi").innerHTML=m.fichas.map((t,f)=>puestos.includes(f)?"":`<button data-f="${f}">${t}</button>`).join("");
+   a.querySelectorAll("#fi button").forEach(b=>b.onclick=()=>{puestos.push(+b.dataset.f);pinta();});
+   a.querySelectorAll("#fa button").forEach(b=>b.onclick=()=>{puestos.splice(+b.dataset.p,1);pinta();});
+   document.getElementById("env").disabled=puestos.length!==m.fichas.length;};
+  pinta();document.getElementById("env").onclick=()=>{if(puestos.length===m.fichas.length)contesta(puestos.slice());};return;}
+ if(k==="reloj"){a.innerHTML=cab(m)+`<p class="sub">${L("Pon el reloj a","Posa el rellotge a")}</p><div class="${m.dig?"hora dig":"ver"}">${m.p}</div><div class="relA">${J.esferaSVG("esfA")}<div class="ajA"><button data-d="-60">−1 h</button><button data-d="60">+1 h</button><button data-d="-5">−5 min</button><button data-d="5">+5 min</button></div></div><button class="bt" id="env">${L("Enviar","Enviar")}</button>`;
+  const R=J.relojMovil(document.getElementById("esfA"));
+  a.querySelectorAll(".ajA button").forEach(b=>b.onclick=()=>R.mueve(+b.dataset.d));
+  document.getElementById("env").onclick=()=>contesta({h:R.h,m:R.m});return;}}
 function recibe(m){
  if(m.l&&m.l!==J.idioma()){J.idioma(m.l);J.traduce();}
  if(m.a&&m.a!==num)return;
- if(m.t==="dentro"&&m.num===num)espera("¡Ya estás dentro!","Mira la pizarra. Empezamos enseguida.","feliz");
+ if(m.t==="dentro"&&m.num===num)espera("¡Ya estás dentro!",(m.eq?L("Vas con los "+m.eq+". ","Vas amb els "+m.eq+". "):"")+"Mira la pizarra. Empezamos enseguida.","feliz");
  if(m.t==="preg"&&m.n!==preg){preg=m.n;yaResp=false;
-  a.innerHTML=`<div class="cabe"><span>Nº ${num} · Pregunta ${m.n+1} de ${m.total}</span><span>${pts} puntos</span></div><p class="sub" style="margin-top:40px">Mira la pregunta en la pizarra</p><div class="resps" id="rs"></div>`;
-  J.respuestas(document.getElementById("rs"),{ops:m.ops},i=>{if(yaResp)return;yaResp=true;canal.envia({t:"resp",num,i});
-   espera("¡Contestado!","Espera a que se cierre la pregunta.","pensando");});}
+  pregunta(m);}
  if(m.t==="sol"){pts=m.pts;if(m.bien)aciertos++;
   const abajo=m.puesto>Math.ceil(m.de/2), subio=antes&&m.puesto<antes; antes=m.puesto;
   let tit,sub,cara;
   if(m.bien){tit="¡Correcto!";cara="super";sub=m.puesto<=3?`¡Estás en el podio! Vas el ${m.puesto}.º`:abajo?J.animo("acierto"):(subio?"¡Has subido puestos! Vas el "+m.puesto+".º":`Vas el ${m.puesto}.º de la clase`);}
   else{tit=yaResp?"¡Casi!":"¡Se acabó el tiempo!";cara=abajo?"feliz":"pensando";sub=abajo?J.animo("fallo"):`Vas el ${m.puesto}.º de la clase. ¡A por la siguiente!`;}
+  if(!m.bien&&m.parte){tit=L("¡Casi!","Gairebé!");sub=L("Tienes bien ","Tens bé ")+m.parte+". "+sub;}
+  if(m.eq)sub+=" "+(m.avanza?L("¡Los "+m.eq+" avanzan una casilla!","Els "+m.eq+" avancen una casella!"):L("Los "+m.eq+" no avanzan esta vez.","Els "+m.eq+" no avancen aquesta vegada."));
   const el=espera(tit,sub,cara);
+  if(!m.bien&&m.sol&&m.res!==undefined)a.insertAdjacentHTML("beforeend",`<div class="solA">${L("La respuesta era: ","La resposta era: ")}${esc(m.sol)}</div>`);
   setTimeout(()=>J.reac(el,m.bien?"felicita":"espera",{cara}),80);}
  if(m.t==="fin"){espera(antes&&antes<=3?"¡Estás en el podio!":"¡Reto terminado!",`Has acertado ${aciertos} ${aciertos===1?"pregunta":"preguntas"}. ${antes&&antes<=3?"¡Enhorabuena!":"¡Lo has dado todo! La próxima vez, aún mejor."}`,"fiesta");J.purpurina(null,{n:70,lluvia:80});}
 }

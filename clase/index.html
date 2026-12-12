@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Juegos de clase · Rumbo al Saber</title>
+<html lang="es"><head><meta charset="utf-8"><title>Juegos de clase · Rumbo al Saber</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -96,6 +96,10 @@ body{overflow:auto}
 .jg .bt{width:100%;background-color:var(--ac,var(--naranja));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12),0 6px 0 var(--ac2,var(--naranja2)),0 12px 18px -6px rgba(40,30,20,.35)}
 .jg .bt:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 var(--ac2,var(--naranja2)),0 3px 6px -2px rgba(40,30,20,.3)}
 /* equipos: las mascotas se unen dando un saltito */
+/* clase del espacio del docente (12-12, sin publicar): solo sale si hay servidor de cuentas */
+.claseC{margin-top:clamp(14px,2vw,30px);padding:clamp(14px,1.4vw,22px) clamp(18px,1.8vw,30px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.claseC h2{font-size:clamp(24px,2vw,36px);margin:0}.claseC select{font:800 20px Nunito,Arial;padding:10px 14px;border-radius:14px;border:3px solid var(--borde);background:#fff;min-width:220px}
+.claseC .aviso{flex:1;min-width:220px}.claseC a{font-weight:900;color:var(--naranja2)}
 .equiposC{margin-top:clamp(14px,2vw,30px);padding:clamp(16px,1.6vw,26px) clamp(18px,1.8vw,30px)}
 .equiposC .cabe{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .equiposC h2{font-size:clamp(26px,2.2vw,40px)}
@@ -105,6 +109,7 @@ body{overflow:auto}
 .ruletaB img{width:58px;height:58px;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ruletaB span{display:flex;flex-direction:column;line-height:1.1}.ruletaB b{font-family:Fraunces,Georgia,serif;font-size:24px}.ruletaB small{font-size:15px;font-weight:800;color:var(--suave)}
 .mascs{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,26px);margin-top:12px;justify-content:center}
 .mq{display:flex;flex-direction:column;align-items:center;width:clamp(120px,9vw,160px)}
+.mq .alus-eq{max-width:100%}.mascs{align-items:flex-start}
 .mq .sal{width:clamp(96px,7vw,130px);height:clamp(96px,7vw,130px)}
 .mq .sal i{width:100%;height:100%;display:block}.mq .sal svg.masc{width:100%!important;height:100%!important}
 .mq{position:relative}.mq .sal{cursor:pointer;border:0;background:none;padding:0}.mq .sal:hover{transform:scale(1.05)}.mq .sal{transition:transform .25s}
@@ -199,6 +204,8 @@ body{overflow:auto}
   </div>
  </details>
 
+ <section class="claseC tarj" id="claseC" hidden></section>
+
  <section class="equiposC tarj">
   <div class="cabe"><h2 data-i="losEq">Los equipos</h2><span class="aviso" data-i="eqAviso">Toca una mascota para cambiar su forma, sus ojos y su color, y escribe el nombre del equipo.</span>
    <span class="num"><span data-i="equipos">Equipos</span><button id="eqm" aria-label="Menos equipos">−</button><input id="eq" type="number" inputmode="numeric" min="2" aria-label="Número de equipos"><button id="eqp" aria-label="Más equipos">+</button></span></div>
@@ -224,7 +231,7 @@ body{overflow:auto}
  <div class="juegos" id="jTab"></div></details>
  <p class="pie" data-i="pie">No se guarda nada de los alumnos: solo vuestra elección, en este aparato.</p>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="servidor.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
@@ -275,6 +282,11 @@ const JUEGOS=[
  {g:"jPiz",id:"apuesta",n:["Apuesta segura","Aposta segura"],d:["Cada equipo apunta su respuesta y apuesta puntos según lo seguro que esté. Si acierta los gana; si falla, los pierde.","Cada equip apunta la resposta i aposta punts segons com n'estigui de segur. Si encerta, els guanya; si falla, els perd."],tipo:"test",min:3,m:["bola naranja acierto","malvavisco verde pensando"],et:[["Apuestas","Apostes"],["Papel","Paper"]],b:["Jugar","Jugar"]},
  {g:"jPiz",id:"reloj",n:["El reloj","El rellotge"],d:["Sale una hora en palabras o en digital y el equipo mueve las agujas del reloj grande hasta ponerla.","Surt una hora en paraules o en digital i l'equip mou les agulles del rellotge gran fins a posar-la."],tipo:"reloj",min:0,m:["estrella rojo feliz","brote naranja oh"],et:[["La hora","L'hora"],["Agujas","Agulles"]],b:["Jugar","Jugar"]},
  {g:"jTab",id:"tabletas",n:["Reto con Chromebook","Repte amb Chromebook"],d:["Cada alumno entra en la sala con su Chromebook o tableta y contesta él solo. Puntos por acertar y por rapidez, y podio al final.","Cada alumne entra a la sala amb el seu Chromebook o tauleta i respon ell sol. Punts per encertar i per rapidesa, i podi al final."],tipo:"test",min:4,m:["nube turquesa feliz vinilo punto","gema morado pensando"],et:[["1 por alumno","1 per alumne"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"pizarritas",href:"tabletas.html?juego=pizarritas",n:["Pizarritas con Chromebook","Pissarretes amb Chromebook"],d:["Cada alumno escribe la respuesta en su aparato y se corrige sola. Tú puedes dar por buena una respuesta que el programa no reconozca.","Cada alumne escriu la resposta al seu aparell i es corregeix sola. Tu pots donar per bona una resposta que el programa no reconegui."],tipo:"pizarritas",min:3,m:["malvavisco amarillo feliz vinilo punto","gota rosa acierto vinilo grande"],et:[["1 por alumno","1 per alumne"],["Escribir","Escriure"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"clasifica",href:"tabletas.html?juego=clasifica",n:["Clasifica con Chromebook","Classifica amb Chromebook"],d:["Cada alumno manda cada palabra a su grupo en su aparato. La pizarra enseña cuántos han acertado cada una.","Cada alumne envia cada paraula al seu grup al seu aparell. La pissarra mostra quants han encertat cadascuna."],tipo:"clasifica",min:1,m:["brote verde feliz vinilo grande","bola azul pensando"],et:[["1 por alumno","1 per alumne"],["Por grupos","Per grups"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"ordena",href:"tabletas.html?juego=ordena",n:["Ordena con Chromebook","Ordena amb Chromebook"],d:["Cada alumno ordena las fichas en su aparato. Puntos por cada ficha en su sitio.","Cada alumne ordena les fitxes al seu aparell. Punts per cada fitxa al seu lloc."],tipo:"ordena",min:1,m:["gelatina naranja oh","estrella amarillo super"],et:[["1 por alumno","1 per alumne"],["Secuencias","Seqüències"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"reloj",href:"tabletas.html?juego=reloj",n:["El reloj con Chromebook","El rellotge amb Chromebook"],d:["Sale una hora en la pizarra y cada alumno mueve las agujas de su propio reloj hasta ponerla.","Surt una hora a la pissarra i cada alumne mou les agulles del seu propi rellotge fins a posar-la."],tipo:"reloj",min:0,m:["estrella rojo feliz","brote naranja oh"],et:[["1 por alumno","1 per alumne"],["La hora","L'hora"]],net:1,b:["Crear sala privada","Crear sala privada"]},
+ {g:"jTab",id:"carrera",href:"tabletas.html?juego=carrera",n:["Carrera con Chromebook","Cursa amb Chromebook"],d:["Todos contestan a la vez en su aparato. Si acierta al menos la mitad de un equipo, su mascota avanza una casilla. Gana quien llega antes a la meta.","Tots responen alhora al seu aparell. Si encerta almenys la meitat d'un equip, la seva mascota avança una casella. Guanya qui arriba abans a la meta."],tipo:"test",min:4,m:["gota verde acierto","malvavisco amarillo nervioso vinilo punto"],et:[["1 por alumno","1 per alumne"],["Por equipos","Per equips"]],net:1,b:["Crear sala privada","Crear sala privada"]},
 ];
 const $=id=>document.getElementById(id);
 function cuantos(j){if(j.tipo==="palabras")return J.palabras(c).length;if(j.tipo==="reloj")return 0;if(j.tipo==="pizarritas")return J.cuenta(c,"num")+J.cuenta(c,"escribe")+J.cuenta(c,"vf");return J.cuenta(c,j.tipo);}
@@ -285,6 +297,7 @@ function mascotas(){const EQ=J.equiposDe(c),POR=J.equiposDe(Object.assign({},c,{
  cont.innerHTML=EQ.map((e,i)=>`<div class="mq${nuevo>=0&&i>=nuevo?" llega":""}" style="--ce:${e.col};--d:${nuevo>=0&&i>=nuevo?Math.min(i-nuevo,12)*.12:0}s"><button class="sal" data-q="${i}" aria-label="${T("cambiaM")}"><i data-m="${e.masc} ${nuevo>=0&&i>=nuevo?"super":"feliz"} ${innerWidth<=760?100:130}"></i></button><span class="lapiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
   <input data-n="${i}" maxlength="14" value="${(c.nombres&&c.nombres[i]||"").replace(/"/g,"&quot;")}" placeholder="${POR[i].nombre}" aria-label="${T("nomPh")}"></div>`).join("");
  J.pinta(cont);
+ {const L=J.alumnosEquipos(EQ.length);if(L)cont.querySelectorAll(".mq").forEach((m,i)=>m.insertAdjacentHTML("beforeend",J.listaAlumnos(L[i])));}
  if(nuevo>=0){const k=Math.min(EQ.length-nuevo,6);for(let q=0;q<k;q++)setTimeout(()=>J.son("salto"),q*120);setTimeout(()=>J.son("salto"),900);nuevo=-1;}
  cont.querySelectorAll(".sal").forEach(b=>b.onclick=ev=>{ev.stopPropagation();abreElige(+b.dataset.q);});
  cont.querySelectorAll("input").forEach(x=>x.oninput=()=>{c.nombres=c.nombres||[];c.nombres[+x.dataset.n]=x.value.slice(0,14);J.guarda(c);});}
@@ -309,7 +322,7 @@ function tarjetas(){const ac=c.set==="propias"?null:AREACOL[c.area];
   const cuenta=propiaNo?`<span class="nohay">${T("soloTemas")}</span>`:j.min===0?"":ok?`<span class="hay">${n} ${T(UD[j.tipo]||"preguntas")}</span>`:`<span class="nohay">${T("noHay")}</span>`;
   return `<div class="jg tarj${ok?"":" no"}" style="--n:${JUEGOS.filter(x=>x.g===g).indexOf(j)}"><div class="ico-j"><img src="img/juegos/${j.id}.webp" alt="" loading="lazy"></div><h3>${I(j.n)}</h3><div class="como">${T("como")}</div><p>${I(j.d)}</p>
    <div class="et">${cuenta}${j.et.map(e=>`<span>${I(e)}</span>`).join("")}${j.net?`<span class="net">${T(window.SERVIDOR_SALAS?"internet":"local")}</span>`:""}</div>
-   ${ok?`<a href="${j.id}.html"><button class="bt">${I(j.b)}</button></a>`:`<button class="bt" disabled>${I(j.b)}</button>`}</div>`;}).join("");}
+   ${ok?`<a href="${j.href||j.id+".html"}"><button class="bt">${I(j.b)}</button></a>`:`<button class="bt" disabled>${I(j.b)}</button>`}</div>`;}).join("");}
  for(const [g,m,nn] of [["jPiz","mPiz","nPiz"],["jTab","mTab","nTab"]]){const l=JUEGOS.filter(j=>j.g===g);$(nn).textContent=l.length+" "+(l.length===1?T("nJuego"):T("nJuegos"));}
  J.pinta();}
 for(const d of ["dPiz","dTab"]){if(localStorage.getItem("juegos:"+d)==="1")$(d).open=true;$(d).addEventListener("toggle",()=>{localStorage.setItem("juegos:"+d,$(d).open?"1":"0");if($(d).open)J.son("clic");});}
@@ -332,7 +345,7 @@ function pinta(){
  $("resumen").textContent=c.set==="propias"?(J.leePropias(c.propias).length+" "+T("propias")):J.nombreSet(c);
  const np=J.leePropias(c.propias).length;$("cuenta").textContent=np?`${np} ${T("listas")}`:T("escribe");
 
- mascotas();tarjetas();}
+ mascotas();tarjetas();pintaPie();}
 function guarda(){J.guarda(c);pinta();}
 $("txt").value=c.propias;$("txt").oninput=()=>{c.propias=$("txt").value;guarda();};
 const paso=(k,d,min,max)=>()=>{c[k]=Math.max(min,Math.min(max,c[k]+d));guarda();};
@@ -351,7 +364,21 @@ $("son").onclick=()=>{J.sonido(!J.sonido());pintaSon();if(J.sonido())J.son("ok")
 $("dirTab").textContent=(/^https?:$/.test(location.protocol)?location.host+location.pathname.replace(/[^/]*$/,""):"rumboalsaber.app/clase/")+"tableta"+(J.idioma()==="ca"?"?ca":"");
 // la ayuda empieza siempre recogida
 function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pintaSon();
-document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
+document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();pintaClase();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
+// --- clase del espacio del docente: al acabar cada juego, la partida se guarda en ella (sin nombres) ---
+function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
+function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCENTES){s.hidden=true;return;}s.hidden=false;
+ const h2=`<h2>${L("Tu clase","La teva classe")}</h2>`;
+ if(!J.token()){s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;return;}
+ J.api("/yo").then(yo=>{const act=J.clase(),hay=act&&yo.clases.some(x=>x.id===act.id);if(act&&!hay)J.clase(null);
+  if(hay)J.api("/clases/"+act.id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]);if(JSON.stringify(eqs)!==JSON.stringify(act.equipos||[])){J.clase(Object.assign({},act,{equipos:eqs}));mascotas();}}).catch(()=>{});
+  s.innerHTML=h2+`<select id="clase" aria-label="${L("Clase","Classe")}"><option value="">${L("Sin guardar resultados","Sense desar resultats")}</option>${yo.clases.map(x=>`<option value="${x.id}"${hay&&x.id===act.id?" selected":""}>${x.nombre.replace(/[<>&"]/g,"")}</option>`).join("")}</select>
+   <span class="aviso">${hay?L("Cada partida se guarda en esta clase: puntos y aciertos de los equipos, nunca nombres.","Cada partida es desa en aquesta classe: punts i encerts dels equips, mai noms."):L("Elige la clase para guardar los resultados.","Tria la classe per desar els resultats.")}</span><a href="docente/">${L("Ver resultados","Veure resultats")}</a>`;
+  $("clase").onchange=()=>{const id=$("clase").value;if(!id){J.clase(null);pintaClase();pintaPie();return;}
+   J.api("/clases/"+id).then(cl=>{J.clase({id:cl.id,nombre:cl.nombre,equipos:((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[])});pintaPie();c.alumnos=cl.alumnos;
+    const eq=(cl.config&&cl.config.equipos)||[];if(eq.length>=2)c.equipos=eq.length;else if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();pintaClase();});};})
+ .catch(e=>{s.innerHTML=h2+`<span class="aviso">${e.estado===401?L("La sesión ha caducado.","La sessió ha caducat."):L("No se puede conectar con el espacio del docente.","No es pot connectar amb l'espai del docent.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;});}
+pintaClase();
 pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));
 </script>
 </body></html>

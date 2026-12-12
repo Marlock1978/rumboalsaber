@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>El reloj · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>El reloj · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -26,7 +26,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -82,10 +82,10 @@ function arrastre(){
  sv.onpointermove=mover;sv.onpointerup=sv.onpointercancel=()=>{cual=null;sv.classList.remove("mueve");};}
 function comprueba(){
  const q=PR[n],msg=document.getElementById("msg");if(!msg)return;
- if(h12(q.h)===hh&&q.m===mm){J.suma(j,EQ,turno,intento?50:100);J.purpurina&&J.purpurina(80);msg.className="msg bien";msg.textContent=L("¡Muy bien! Es la hora correcta.","Molt bé! És l'hora correcta.");return cierra(true);}
+ if(h12(q.h)===hh&&q.m===mm){J.anota(turno,true);J.suma(j,EQ,turno,intento?50:100);J.purpurina&&J.purpurina(80);msg.className="msg bien";msg.textContent=L("¡Muy bien! Es la hora correcta.","Molt bé! És l'hora correcta.");return cierra(true);}
  J.son&&J.son("err");
- if(intento===0&&EQ.length>1){intento=1;turno=(turno+1)%EQ.length;pintaTurno();msg.className="msg mal";msg.textContent=L("No es esa hora. ¡Rebote para el equipo siguiente!","No és aquesta hora. Rebot per a l'equip següent!");return;}
- msg.className="msg mal";msg.textContent=L("Así se pone:","Així es posa:");hh=h12(q.h);mm=q.m;agujas();costado.push({p:q.txt,mal:1,total:1});cierra(false);}
+ if(intento===0&&EQ.length>1){J.anota(turno,false);intento=1;turno=(turno+1)%EQ.length;pintaTurno();msg.className="msg mal";msg.textContent=L("No es esa hora. ¡Rebote para el equipo siguiente!","No és aquesta hora. Rebot per a l'equip següent!");return;}
+ msg.className="msg mal";msg.textContent=L("Así se pone:","Així es posa:");hh=h12(q.h);mm=q.m;agujas();J.anota(turno,false);costado.push({p:q.txt,mal:1,total:1});cierra(false);}
 function cierra(){
  document.getElementById("pie").innerHTML=`<button class="bt" id="sig">${n+1<PR.length?L("Siguiente hora","Hora següent")+J.ICO.sig:L("Ver resultados","Veure resultats")}</button>`;
  document.getElementById("sig").onclick=()=>{n++;turno=(turno+(intento?0:1))%EQ.length;n<PR.length?ronda():fin();};}

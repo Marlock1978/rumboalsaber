@@ -117,6 +117,7 @@ J.resultados=function(cont,eq,costado,alRepetir){
  const r=cont.querySelector("#rep");if(r)r.onclick=alRepetir;
  setTimeout(()=>J.purpurinaEn(cont.querySelectorAll('.esc')),650);
  setTimeout(()=>J.son&&J.son("aplauso"),500);setTimeout(()=>J.son&&J.son("nivel"),300);
+ J.guardaPartida&&J.guardaPartida(J.datosEquipos(eq,costado),cont);
  if(peor>0){const ult=orden.filter(e=>puesto(e)===peor).map(e=>e.nombre).join(J.idioma()==='ca'?' i ':' y ');const m=document.createElement('p');m.className='animo-fin';m.textContent=ult+': '+J.animo('final');cont.querySelector('.podio').after(m);J.entra(m,1400);}
 };
 J.estiloResultados=`.res{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding-top:10px}
@@ -130,6 +131,7 @@ J.estiloResultados=`.res{flex:1;display:grid;grid-template-columns:1.25fr 1fr;ga
 .bar{height:14px;border-radius:7px;background:#f3e8d6;margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--naranja);border-radius:7px}
 .bts{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
 .res>div:first-child{display:flex;flex-direction:column}
+.guardada{margin-top:14px;font-weight:900;color:var(--verde);font-size:18px}.guardada.mal{color:var(--suave)}
 .animo-fin{text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(20px,1.6vw,30px);color:var(--naranja);margin-top:14px}`;
 
 // --- purpurina y confeti: estallan desde unos puntos (los trofeos) y caen balanceándose ---
@@ -198,7 +200,7 @@ J.portada=function(cont,titulo,texto,EQ,boton,alEmpezar){
  cont.innerHTML=`<div class="inicio"><h1>${titulo}</h1><p>${texto}</p>
   <div class="equipos" style="margin-top:10px">${EQ.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 150"></i><div class="pl" style="background:${e.col}">${e.nombre}</div></div>`).join("")}</div>
   <button class="bt" id="go">${boton}</button></div>`;
- J.pinta(cont);cont.querySelector("#go").onclick=alEmpezar;};
+ J.pinta(cont);J.ponAlumnos&&J.ponAlumnos(cont);cont.querySelector("#go").onclick=alEmpezar;};
 J.sinNada=function(cont,que){cont.innerHTML=`<div class="inicio"><h1>No hay ${que} en este tema</h1><p>Vuelve a la entrada y elige otro tema o «Todos los temas».</p><a href="index.html"><button class="bt">Volver</button></a></div>`;};
 J.decir=function(txt,lang){try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||"en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
 
@@ -213,7 +215,142 @@ J.palabras=function(c){c=c||J.config();if(c.set==="propias")return [];const ca=J
   (t.escribe||[]).forEach(g=>(g.a||[]).slice(0,1).forEach(w=>pon(w,c.area==="angles"?(ca?"Paraula en anglès":"Palabra en inglés"):/escucha|escolta|dictado|dictat/i.test(g.q)?(ca?"Paraula del dictat":"Palabra del dictado"):g.q)));}
  if(c.area==="mates")J.DIBUJO_MATES[ca?"ca":"es"].forEach(w=>pon(w,ca?"Geometria i mesura":"Geometría y medida"));
  return J.barajar(out);};
+// --- 12-12 (Andrés, maqueta 2): icono grande centrado con el nombre debajo y la mascota del equipo al que le toca,
+// grande y dando saltos, mientras las demás la miran. Funciona sola en todos los juegos de la pizarra.
+J.FICHA={"gran-reto":["Gran Reto","Gran Repte","#d9472f"],carrera:["Carrera de equipos","Cursa d'equips","#23874f"],parejas:["Parejas","Parelles","#2f6fc8"],
+ clasifica:["Clasifica","Classifica","#a87400"],ordena:["Ordena","Ordena","#c2551f"],pizarritas:["Pizarritas","Pissarretes","#16807f"],
+ "palabra-secreta":["Palabra secreta","Paraula secreta","#7d4fcf"],dibuja:["Dibuja y adivina","Dibuixa i endevina","#c4407c"],apuesta:["Apuesta segura","Aposta segura","#b24718"],
+ reloj:["El reloj","El rellotge","#3b5fc4"],tabletas:["Reto con Chromebook","Repte amb Chromebook","#4c5bd4"],ruleta:["Ruleta de la clase","Ruleta de la classe","#8a55d6"]};
+J.piel=function(){
+ const id=decodeURIComponent(location.pathname.split("/").pop()||"").replace(/\.html$/,""),F=J.FICHA[id],barra=document.querySelector(".barra");
+ if(!F||!barra||document.querySelector(".cabj"))return;
+ const ca=J.idioma()==="ca",R=document.documentElement;R.classList.add("piel");R.style.setProperty("--jc",F[2]);
+ let sub="";try{if(id!=="reloj"&&id!=="ruleta"&&!J.sinTema)sub=J.nombreSet(J.config());}catch(e){}
+ // la sala de Chromebook pone su propio título (Pizarritas con Chromebook, El reloj con Chromebook…)
+ const cab=document.createElement("div");cab.className="cabj";cab.innerHTML=`<img src="img/juegos/${id}.webp" alt=""><b>${J.tituloPiel||(ca?F[1]:F[0])}</b>${sub?`<small>${sub}</small>`:""}`;barra.after(cab);
+ const mk=document.createElement("img");mk.src=`img/juegos/${id}.webp`;mk.alt="";mk.className="pmarca";document.body.prepend(mk);
+ const j=document.querySelector(".juego");if(!j)return;
+ let prota=null,clave="",pend=0;
+ const actualiza=()=>{
+  const eqs=[...j.querySelectorAll(".equipos .eq")].filter(e=>!e.closest(".inicio,.res"));
+  let a=null;if(eqs.length>1){const on=eqs.filter(e=>!e.classList.contains("fuera"));if(on.length===1)a=on[0];}
+  eqs.forEach(e=>e.classList.toggle("yo",e===a));R.classList.toggle("con-prota",!!a);
+  if(!a){if(prota){prota.remove();prota=null;clave="";}return;}
+  const mi=a.querySelector("i"),pl=a.querySelector(".pl");if(!mi||!pl)return;
+  const d=(mi.dataset.m||"").split(" "),nom=pl.textContent.split("·")[0].trim(),col=pl.style.background||F[2];
+  const tu=j.querySelector(".turno"),txt=(tu&&tu.textContent.trim())||(ca?"Juguen els ":"Juegan los ")+nom;
+  const k=d[0]+" "+d[1]+"|"+nom;
+  if(k!==clave){clave=k;if(prota)prota.remove();
+   prota=document.createElement("div");prota.className="prota";
+   prota.innerHTML=`<div class="dice"><b>${ca?"Ens toca!":"¡Nos toca!"}</b><small></small></div><div class="salta"><i data-m="${d[0]} ${d[1]} feliz 280 ${d[4]||""} ${d[5]||""}"></i></div><div class="pl"></div>`;
+   j.parentNode.insertBefore(prota,j);J.pinta(prota);J.son&&J.son("salto");}
+  prota.style.setProperty("--pc",col);
+  const sm=prota.querySelector(".dice small");if(sm.textContent!==txt)sm.textContent=txt;
+  const pp=prota.querySelector(".pl");if(pp.innerHTML!==pl.innerHTML){pp.innerHTML=pl.innerHTML;pp.style.background=col;}
+ };
+ // 12-12 (Andrés): el texto de las respuestas, lo más grande que quepa; como mínimo, el tamaño del título si cabe
+ // 12-12 (Andrés): textos de respuesta lo más grandes posible (como mínimo, el tamaño del título si cabe), dos líneas como mucho,
+ // separados siempre igual de la letra y del mismo tamaño en todos los botones; si alguno no cabe, todos ocupan la fila entera
+ const cabe=(b,sp,base)=>{const minH=parseFloat(getComputedStyle(b).minHeight)||b.clientHeight,alto=minH-20;
+  const prueba=(fs,max)=>{sp.style.fontSize=fs+"px";const lineas=Math.round(sp.scrollHeight/(fs*1.08));return sp.scrollWidth<=sp.clientWidth+1&&sp.scrollHeight<=alto&&lineas<=max;};
+  const tope=Math.min(base*2.2,minH*.6);let fs;
+  for(fs=tope;fs>=base;fs-=2)if(prueba(fs,1))return fs; // mejor en una línea si sale como mínimo del tamaño del título
+  for(fs=tope;fs>14;fs-=2)if(prueba(fs,2))return fs;
+  return 14;};
+ const grupo=(bs,spDe,css,ensancha,base)=>{if(!bs.length)return;const P=bs.map(b=>[b,spDe(b)]).filter(x=>x[1]);
+  const huella=P.map(x=>x[1].textContent).join("|")+"|"+innerWidth+"|"+innerHeight+"|"+base;if(bs[0].dataset.aj===huella)return;
+  P.forEach(([b,sp])=>{sp.style.cssText=css;if(ensancha)b.classList.remove("ancho");});
+  let fs=Math.min(...P.map(([b,sp])=>cabe(b,sp,base)));
+  if(ensancha&&fs<Math.min(base*.75,(parseFloat(getComputedStyle(bs[0]).minHeight)||80)*.3)){P.forEach(([b])=>b.classList.add("ancho"));fs=Math.min(...P.map(([b,sp])=>cabe(b,sp,base)));}
+  P.forEach(([b,sp])=>{sp.style.fontSize=fs+"px";});bs[0].dataset.aj=huella;};
+ const ajusta=()=>{const h1=j.querySelector(".enun h1"),base=h1?parseFloat(getComputedStyle(h1).fontSize):40;
+  grupo([...j.querySelectorAll(".resp")],b=>b.querySelector(":scope>span:not(.ok)"),"flex:1 1 auto;min-width:0;display:block",!j.querySelector(".calle"),base);
+  grupo([...j.querySelectorAll(".ops>div")],b=>b.querySelector(":scope>span"),"flex:1 1 auto;min-width:0;display:block",false,base);
+  grupo([...j.querySelectorAll(".caja")],b=>{let t=b.querySelector(":scope>.tx");if(!t){t=document.createElement("span");t.className="tx";while(b.firstChild)t.appendChild(b.firstChild);b.appendChild(t);}return t;},"display:block;width:100%",false,base);};
+ addEventListener("resize",()=>requestAnimationFrame(ajusta));
+ new MutationObserver(()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;actualiza();ajusta();});}).observe(j,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+ actualiza();
+ // lo que les pasa a la mascota pequeña escondida (reacciones y bocadillos) lo hace la grande
+ const enYo=el=>prota&&el&&el.closest&&el.closest(".eq.yo")?prota.querySelector(".salta i"):null;
+ const r0=J.reac;J.reac=function(el,t,o){const g=enYo(el);r0(g||el,t,o);};
+ const b0=J.bocadillo;J.bocadillo=function(el,txt,col,lado){const g=enYo(el);b0(g||el,txt,col,g?"der":lado);};
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>J.piel());else setTimeout(()=>J.piel(),0);
 window.J=J;
 })();
 // textos en catalán: se cargan después de juegos.js
 document.write('<script src="trad-ca.js"><\/script><script src="sonidos.js"><\/script>');
+
+// --- Espacio del docente (12-12-2026, sin publicar) ---
+// Si el docente ha entrado con su cuenta y ha elegido una clase en la entrada, al acabar cada juego
+// se guarda la partida en esa clase: puntos y aciertos de cada equipo y las preguntas que más han costado.
+// Nunca se envían nombres: los equipos van por color y los alumnos por número de lista.
+// J.API_DOCENTES vacío = sin cuentas (los juegos funcionan igual que siempre, sin enviar nada).
+// En la prueba (puerto 8791) y en el servidor de docentes de Cloudflare (rumbo-docentes.*.workers.dev) la API está en la misma dirección.
+J.API_DOCENTES=window.DOCENTES_API!==undefined?window.DOCENTES_API:(location.port==="8791"||/^rumbo-docentes\./.test(location.hostname)?"/api":"");
+J.token=function(){try{return localStorage.getItem("docentes:token")||"";}catch(e){return "";}};
+J.clase=function(v){try{if(v!==undefined){if(v)localStorage.setItem("juegos:clase",JSON.stringify(v));else localStorage.removeItem("juegos:clase");}
+ return JSON.parse(localStorage.getItem("juegos:clase")||"null");}catch(e){return null;}};
+J.api=function(ruta,metodo,datos){return fetch(J.API_DOCENTES+ruta,{method:metodo||"GET",
+ headers:{"Content-Type":"application/json",Authorization:"Bearer "+J.token()},body:datos===undefined?undefined:JSON.stringify(datos)})
+ .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw Object.assign(new Error(j.error||"Error"),{estado:r.status});return j;}));};
+J.ID_EQ=["rojo","azul","verde","amarillo","morado","turquesa","naranja","rosa"];
+J.idEquipo=function(i){return J.ID_EQ[i%8]+(i>=8?"-"+(Math.floor(i/8)+1):"");};
+// aciertos de cada equipo en esta partida: J.anota(número de equipo, ¿ha acertado?)
+J.marca=[];J.anota=function(i,ok){const m=J.marca[i]||(J.marca[i]={a:0,t:0});m.t++;if(ok)m.a++;};
+J.guardaPartida=function(datos,cont){const cl=J.clase();
+ if(!J.API_DOCENTES||!J.token()||!cl||J.guardaPartida.hecha)return;J.guardaPartida.hecha=true;
+ const c=J.config(),a=c.set==="propias"?null:J.area(c),t=a&&c.tema!=="todos"?(a.temas.find(x=>x.id===c.tema)||{}).n:"";
+ const juego=J.juegoId||(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
+ const nota=document.createElement("p");nota.className="guardada";
+ J.api(`/clases/${cl.id}/partidas`,"POST",{juego,area:c.set==="propias"?"propias":c.area,tema:t||"",datos})
+  .then(()=>{nota.textContent=(J.idioma()==="ca"?"✓ Desat a ":"✓ Guardado en ")+cl.nombre;})
+  .catch(()=>{nota.textContent=J.idioma()==="ca"?"No s'ha pogut desar la partida":"No se ha podido guardar la partida";nota.classList.add("mal");})
+  .finally(()=>{const d=cont&&(cont.querySelector(".bts")||cont.querySelector(".cost"));if(d)d.after(nota);});};
+// para «Repetir las falladas»: la ronda nueva se guarda como otra partida
+J.nuevaPartida=function(){J.marca=[];J.guardaPartida.hecha=false;};
+J.datosEquipos=function(eq,costado){const equipos={};eq.forEach((e,i)=>{const m=J.marca[i]||{a:0,t:0};equipos[J.idEquipo(i)]={puntos:e.pts|0,aciertos:m.a,total:m.t};});
+ return {equipos,preguntas:(costado||[]).map(q=>({texto:String(q.p).slice(0,140),aciertos:q.total-q.mal,total:q.total}))};};
+// --- quién va en cada equipo, según la clase elegida (12-12, sin publicar) ---
+// Los equipos vienen de la clase (números de lista). Los nombres solo existen en este aparato
+// (los escribe el docente en su espacio) y nunca se envían.
+J.nombresClase=function(id){try{return JSON.parse(localStorage.getItem("docentes:nombres:"+id)||"{}");}catch(e){return {};}};
+J.alumnosEquipos=function(n){const cl=J.API_DOCENTES&&J.token()&&J.clase();if(!cl||!Array.isArray(cl.equipos)||cl.equipos.length!==n)return null;
+ const nom=J.nombresClase(cl.id);return cl.equipos.map(l=>(l||[]).map(a=>({n:a,nom:nom[a]||""})));};
+J.listaAlumnos=function(l){return `<div class="alus-eq">${l.map(a=>`<span class="al${a.nom?"":" solo"}"><b>${a.n}</b>${a.nom?String(a.nom).replace(/[<>&"]/g,""):""}</span>`).join("")}</div>`;};
+// añade la lista debajo de cada mascota de la portada (.inicio .equipos .eq)
+J.ponAlumnos=function(cont){const eqs=[...cont.querySelectorAll(".inicio .equipos .eq")],L=J.alumnosEquipos(eqs.length);if(!L)return;
+ eqs.forEach((e,i)=>e.insertAdjacentHTML("beforeend",J.listaAlumnos(L[i])));cont.querySelector(".inicio").classList.add("con-alus");};
+
+// --- Reloj de agujas compartido (sala de Chromebook, 12-12) ---
+// J.esferaSVG(id): esfera con agujas; J.agujas(svg,h,m): coloca las agujas;
+// J.relojMovil(svg,alCambiar): arrastrar con ratón o dedo; devuelve {h,m,pon(h,m),mueve(minutos)}.
+J.h12=h=>((h-1+12)%12)+1;
+J.esferaSVG=function(id,cls){let s=`<svg class="${cls||"esfera"}" id="${id}" viewBox="-110 -110 220 220"><circle r="104" fill="#fff" stroke="#3a2a1e" stroke-width="7"/><circle r="96" fill="none" stroke="#f3e8d6" stroke-width="4"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?88:82;s+=`<line x1="${(Math.sin(a)*r1).toFixed(2)}" y1="${(-Math.cos(a)*r1).toFixed(2)}" x2="${(Math.sin(a)*92).toFixed(2)}" y2="${(-Math.cos(a)*92).toFixed(2)}" stroke="#3a2a1e" stroke-width="${i%5?1.5:3.5}" stroke-linecap="round"/>`;}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${(Math.sin(a)*68).toFixed(2)}" y="${(-Math.cos(a)*68+8).toFixed(2)}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="22" fill="#2b2118">${i}</text>`;}
+ return s+`<g class="ah"><line x1="0" y1="10" x2="0" y2="-48" stroke="#e8622a" stroke-width="9" stroke-linecap="round"/></g><g class="am"><line x1="0" y1="14" x2="0" y2="-78" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/></g><circle r="7" fill="#2b2118"/></svg>`;};
+J.agujas=function(sv,h,m){if(!sv)return;sv.querySelector(".am").setAttribute("transform",`rotate(${m*6})`);sv.querySelector(".ah").setAttribute("transform",`rotate(${((h%12)+m/60)*30})`);};
+J.relojMovil=function(sv,alCambiar){const R={h:12,m:0};let cual=null,prev=0;
+ const pinta=()=>{J.agujas(sv,R.h,R.m);alCambiar&&alCambiar(R);};
+ R.pon=(h,m)=>{R.h=h;R.m=m;pinta();};
+ R.mueve=d=>{let t=((R.h%12)*60+R.m+d)%720;if(t<0)t+=720;R.h=Math.floor(t/60)||12;R.m=t%60;pinta();J.son&&J.son("click");};
+ const ang=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;let a=Math.atan2(x,-y)*180/Math.PI;return a<0?a+360:a;};
+ const dif=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d;};
+ const mover=e=>{if(!cual)return;const a=ang(e);
+  if(cual==="m"){const m=Math.round(a/30)*5%60;if(prev>=45&&m<=15)R.h=J.h12(R.h+1);else if(prev<=15&&m>=45)R.h=J.h12(R.h-1);if(m!==R.m){R.m=m;J.son&&J.son("click");}prev=m;}
+  else{let h=Math.round(a/30-R.m/60);h=J.h12(((h%12)+12)%12||12);if(h!==R.h){R.h=h;J.son&&J.son("click");}}
+  pinta();};
+ sv.style.touchAction="none";
+ sv.onpointerdown=e=>{const a=ang(e),r=sv.getBoundingClientRect(),dist=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/(r.width/2);
+  cual=(dif(a,((R.h%12)+R.m/60)*30)<dif(a,R.m*6)&&dist<.62)?"h":"m";prev=R.m;sv.setPointerCapture(e.pointerId);sv.classList.add("mueve");mover(e);};
+ sv.onpointermove=mover;sv.onpointerup=sv.onpointercancel=()=>{cual=null;sv.classList.remove("mueve");};
+ pinta();return R;};
+// frase de una hora en castellano o en catalán (en catalán solo en punto y quarts; si no hay, null)
+J.fraseHora=function(h,m){const ca=J.idioma()==="ca",ES=["doce","una","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce"],CA=["dotze","una","dues","tres","quatre","cinc","sis","set","vuit","nou","deu","onze","dotze"],MIN={5:"cinco",10:"diez",20:"veinte",25:"veinticinco"};
+ if(!ca){if(m===0)return (h===1?"Es la una":"Son las "+ES[h])+" en punto";
+  if(m<=30){const t=m===15?"cuarto":m===30?"media":MIN[m];return (h===1?"Es la una":"Son las "+ES[h])+" y "+t;}
+  const s=J.h12(h+1),t=m===45?"cuarto":MIN[60-m];return (s===1?"Es la una":"Son las "+ES[s])+" menos "+t;}
+ const s=J.h12(h+1),de=(s===1||s===11)?"d'"+CA[s]:"de "+CA[s];
+ if(m===0)return (h===1?"És la una":"Són les "+CA[h])+" en punt";
+ if(m===15)return "És un quart "+de;if(m===30)return "Són dos quarts "+de;if(m===45)return "Són tres quarts "+de;return null;};

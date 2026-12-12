@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Parejas · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Parejas · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -25,7 +25,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Parejas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -58,9 +58,9 @@ function toca(i){
  bloqueo=true;const [x,y]=abiertas.map(n=>cartas[n]), bs=abiertas.map(n=>j.querySelectorAll(".carta")[n]);abiertas=[];
  if(x.k===y.k&&x.l!==y.l){
   setTimeout(()=>{bs.forEach(z=>{z.classList.remove("vista");z.classList.add("hecha");z.style.setProperty("--ce",EQ[turno].col);});
-   J.suma(j,EQ,turno,100);hechas++;cont.textContent=`${hechas} de ${P.length} parejas`;J.purpurinaEn(bs);
+   J.anota(turno,true);J.suma(j,EQ,turno,100);hechas++;cont.textContent=`${hechas} de ${P.length} parejas`;J.purpurinaEn(bs);
    bloqueo=false;if(hechas===P.length)setTimeout(fin,1500);else J.bocadillo(j.querySelectorAll(".eq i")[turno],"¡Otra vez!",EQ[turno].col);},500);
- }else{fallos++;
+ }else{fallos++;J.anota(turno,false);
   setTimeout(()=>{bs.forEach(z=>z.classList.add("mal"));J.reac(j.querySelectorAll(".eq i")[turno],"preocupado");},500);
   setTimeout(()=>{bs.forEach(z=>z.classList.remove("vista","mal"));turno=(turno+1)%EQ.length;pintaTurno();bloqueo=false;},2300);}}
 function fin(){cont.textContent="Resultados";J.resultados(j,EQ,[],null);

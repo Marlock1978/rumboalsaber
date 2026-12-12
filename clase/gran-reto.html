@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Gran Reto · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Gran Reto · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -24,7 +24,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Gran Reto</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -40,7 +40,7 @@ function inicio(){
  j.innerHTML=`<div class="inicio"><h1>Gran Reto</h1><p>Cada equipo contesta por turnos. Acertar da 100 puntos y contestar rápido, hasta 50 más. Si un equipo falla, el siguiente puede robar la pregunta.</p>
   <div class="equipos" style="margin-top:10px">${EQ.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 170"></i><div class="pl" style="background:${e.col}">${e.nombre}</div></div>`).join("")}</div>
   <button class="bt" id="go">Empezar · ${PR.length} preguntas</button></div>`;
- J.pinta(j);document.getElementById("go").onclick=()=>pregunta();cont.textContent="";
+ J.pinta(j);J.ponAlumnos(j);document.getElementById("go").onclick=()=>pregunta();cont.textContent="";
 }
 function pregunta(robo){
  const q=PR[n], e=EQ[turno];
@@ -61,13 +61,13 @@ function contesta(i,ms,seg,robo){
  const mi=j.querySelectorAll(".eq i")[turno];
  if(i===q.ok){
   const extra=robo?0:Math.round(50*Math.max(0,1-ms/(seg*1000)));e.pts+=100+extra;
-  J.marcaBuena(rs,q.ok);J.reac(mi,"felicita");
+  J.anota(turno,true);J.marcaBuena(rs,q.ok);J.reac(mi,"felicita");
   j.querySelectorAll(".eq .pl b")[turno].textContent=e.pts;
   siguiente(`¡Correcto! +${100+extra}`,true);
  }else{
   if(!robo&&!fallos.includes(q.p))fallos.push(q.p);
   if(i>=0)rs.querySelectorAll(".resp")[i].classList.add("apaga");
-  J.reac(mi,"fallo");
+  J.anota(turno,false);J.reac(mi,"fallo");
   if(!robo&&EQ.length>1){setTimeout(()=>{turno=(turno+1)%EQ.length;pregunta(true);},1500);return;}
   J.marcaBuena(rs,q.ok);siguiente("La respuesta era esta. "+J.animo("fallo"),false);
  }
@@ -81,7 +81,7 @@ function siguiente(txt,ok){
 function fin(){
  cont.textContent="Resultados";
  const cost=fallos.slice(0,4).map(p=>({p,mal:1,total:1}));
- J.resultados(j,EQ,cost.map(c=>({p:c.p,mal:1,total:1})),fallos.length?()=>{PR=J.preguntas(c).filter(q=>fallos.includes(q.p));fallos=[];n=0;EQ.forEach(e=>e.pts=0);turno=0;pregunta();}:null);
+ J.resultados(j,EQ,cost.map(c=>({p:c.p,mal:1,total:1})),fallos.length?()=>{PR=J.preguntas(c).filter(q=>fallos.includes(q.p));fallos=[];n=0;EQ.forEach(e=>e.pts=0);J.nuevaPartida();turno=0;pregunta();}:null);
  j.querySelectorAll(".cf b").forEach(b=>b.textContent="Ningún equipo la acertó a la primera");
  j.querySelectorAll(".bar").forEach(b=>b.remove());
 }

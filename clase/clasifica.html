@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Clasifica · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Clasifica · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -17,7 +17,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Clasifica</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -42,8 +42,8 @@ function sale(){
  j.querySelectorAll(".caja").forEach(b=>b.onclick=()=>elige(+b.dataset.i));}
 function elige(i){
  const [txt,ok]=cola[0], cajas=j.querySelectorAll(".caja");cajas.forEach(b=>b.onclick=null);
- if(i===ok){cajas[ok].classList.add("buena");J.suma(j,EQ,turno,rebote?50:100);pie(`¡Bien! «${txt}» va en ${RONDAS[r].bins[ok]}.`,true);}
- else{cajas[i].classList.add("apaga");J.reac(j.querySelectorAll(".eq i")[turno],"fallo");fallos[txt]=RONDAS[r].bins[ok];
+ if(i===ok){J.anota(turno,true);cajas[ok].classList.add("buena");J.suma(j,EQ,turno,rebote?50:100);pie(`¡Bien! «${txt}» va en ${RONDAS[r].bins[ok]}.`,true);}
+ else{J.anota(turno,false);cajas[i].classList.add("apaga");J.reac(j.querySelectorAll(".eq i")[turno],"fallo");fallos[txt]=RONDAS[r].bins[ok];
   if(!rebote&&EQ.length>1){setTimeout(()=>{rebote=true;turno=(base+1)%EQ.length;sale();},1400);return;}
   cajas[ok].classList.add("buena");pie(`«${txt}» va en ${RONDAS[r].bins[ok]}. ${J.animo("fallo")}`,false);}}
 function pie(txt,ok){

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Carrera de equipos · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Carrera de equipos · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -25,7 +25,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Carrera de equipos</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -61,7 +61,7 @@ function avanza(q){
  if(ok.filter(x=>x).length<EQ.length/2&&!fallos.includes(q.p))fallos.push(q.p);
  const ms=[...j.querySelectorAll(".via i")];
  document.getElementById("av").disabled=true;document.getElementById("sol").disabled=true;
- EQ.forEach((e,i)=>{if(ok[i]){e.pos=Math.min(META,e.pos+1);e.pts+=100;}});
+ EQ.forEach((e,i)=>{J.anota(i,!!ok[i]);if(ok[i]){e.pos=Math.min(META,e.pos+1);e.pts+=100;}});
  const minP=Math.min(...EQ.map(e=>e.pos)), maxP=Math.max(...EQ.map(e=>e.pos));
  EQ.forEach((e,i)=>{const m=ms[i];
   if(ok[i]){m.style.left=izq(e.pos);J.reac(m,"felicita",{delay:i*90});}

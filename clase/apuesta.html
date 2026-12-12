@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Apuesta segura · Juegos de clase</title>
+<html lang="es"><head><meta charset="utf-8"><title>Apuesta segura · Juegos de clase</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -32,7 +32,7 @@
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk"></span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
@@ -70,7 +70,7 @@ function ver(){
  document.getElementById("pie").innerHTML=`<button class="bt" id="apl">${L("Repartir los puntos","Repartir els punts")}</button>`;
  document.getElementById("apl").onclick=()=>{
   if(ok.some(v=>v===null)){J.son&&J.son("err");return;}
-  let mal=0;EQ.forEach((e,i)=>{if(ok[i]){e.pts+=ap[i];}else{e.pts=Math.max(0,e.pts-ap[i]);mal++;}});
+  let mal=0;EQ.forEach((e,i)=>{J.anota(i,!!ok[i]);if(ok[i]){e.pts+=ap[i];}else{e.pts=Math.max(0,e.pts-ap[i]);mal++;}});
   if(ok.some(v=>v))J.purpurina&&J.purpurina(60);else J.son&&J.son("err");
   if(mal)costado.push({p:q.p,mal,total:EQ.length});
   n++;setTimeout(()=>n<PR.length?pregunta():fin(),700);};}

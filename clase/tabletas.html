@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Reto con Chromebook · Pizarra</title>
+<html lang="es"><head><meta charset="utf-8"><title>Reto con Chromebook · Pizarra</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos.css">
@@ -30,85 +30,244 @@
 .cost{padding:28px 32px}.cost h2{font-size:clamp(28px,2.2vw,40px);margin:6px 0 8px}
 .cf{margin-top:14px}.cf span{display:block;font-size:19px}.cf b{display:block;font-size:16px;color:var(--suave)}
 .bar{height:14px;border-radius:7px;background:#f3e8d6;margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--naranja)}
+/* modos nuevos con Chromebook (12-12) */
+.tipo{font-size:clamp(18px,1.5vw,26px);color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.cuerpo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,26px)}
+.cuerpo .grande{font-size:clamp(26px,2.2vw,42px);font-weight:900;color:var(--suave);text-align:center}
+.oir{align-self:center;min-height:72px;padding:0 30px;border-radius:38px;background:var(--c2);color:#fff;font-size:clamp(20px,1.7vw,30px);font-weight:900;box-shadow:0 6px 0 #1f5aa3}
+.sol{padding:clamp(16px,2vh,28px) clamp(22px,2.4vw,40px);border-radius:26px;background:#e8f6ee;border:4px solid var(--verde)}
+.sol b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(34px,3.6vw,70px);color:#1d7a4b;line-height:1.1}
+.sol span{display:block;margin-top:6px;font-size:clamp(17px,1.3vw,24px);color:var(--suave)}
+.dadas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.dadas>span{font-size:clamp(17px,1.3vw,22px);font-weight:900;color:var(--suave);width:100%}
+.dada{min-height:56px;padding:0 22px;border-radius:28px;border:3px solid var(--borde);background:#fff;font-size:clamp(20px,1.6vw,28px);font-weight:900;display:inline-flex;align-items:center;gap:10px}
+.dada em{font-style:normal;font-size:.75em;background:var(--crema2);border-radius:14px;padding:2px 10px}
+.dada.ok{border-color:var(--verde);background:#e8f6ee;color:#1d7a4b}
+.dada.mal{color:var(--suave)}.dada.mal:hover{border-color:var(--verde)}
+.cajasP{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:clamp(12px,1.4vw,26px)}
+.cajaP{border-radius:26px;color:#fff;padding:16px 18px;font-size:clamp(22px,2vw,38px);font-weight:900;text-align:center;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.cajaP.b0,.pc.b0{background:var(--c2)}.cajaP.b1,.pc.b1{background:var(--naranja)}.cajaP.b2,.pc.b2{background:#7a4fc0}.cajaP.b3,.pc.b3{background:var(--c3)}
+.cajaP ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cajaP li{background:rgba(255,255,255,.95);color:var(--tinta);border-radius:16px;padding:8px 12px;font-size:clamp(17px,1.3vw,24px);display:flex;justify-content:space-between;gap:10px}
+.cajaP li em{font-style:normal;color:var(--suave);font-size:.85em}
+.palsP{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.palsP span{padding:12px 22px;border-radius:20px;background:#fff;border:3px solid var(--tinta);font-size:clamp(20px,1.7vw,32px);font-weight:900;box-shadow:0 5px 0 var(--borde)}
+.dirP{font-size:clamp(18px,1.5vw,26px);color:var(--naranja);font-weight:900;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.filaP{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.puesto{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:20px;background:#fff;color:var(--tinta);border:3px solid var(--verde);font-size:clamp(18px,1.6vw,30px);font-weight:900}
+.puesto b{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--verde);color:#fff;font-size:.8em}
+.horaP{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,70px)}
+.horaP .esferaP{width:min(40vh,30vw);height:min(40vh,30vw)}
+.hora{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(38px,4.4vw,84px);line-height:1.05}
+.hora.dig{font-family:"Courier New",monospace;letter-spacing:.04em;background:var(--oscuro);color:#7cf29a;padding:10px 28px;border-radius:20px}
+.pista{display:flex;flex-direction:column;gap:8px}
+.calle{display:flex;align-items:center;gap:14px;height:clamp(54px,7vh,90px)}
+.calle .ac{flex:none;width:clamp(130px,10vw,190px);padding:8px 0;border-radius:30px;color:#fff;font-size:clamp(16px,1.2vw,22px);font-weight:900;text-align:center}
+.calle .ac small{display:block;font-size:.75em;opacity:.9}
+.via{position:relative;flex:1;height:100%;border-radius:20px;background:repeating-linear-gradient(90deg,#fff 0 calc(100%/8 - 3px),var(--crema2) calc(100%/8 - 3px) calc(100%/8))}
+.via .meta{position:absolute;right:0;top:0;bottom:0;width:20px;border-radius:0 20px 20px 0;background:repeating-conic-gradient(#2b2118 0 25%,#fff 0 50%) 0 0/10px 10px}
+.via i{position:absolute;bottom:-4px;width:clamp(64px,5.4vw,96px);height:clamp(64px,5.4vw,96px);margin-left:calc(clamp(64px,5.4vw,96px)/-2);transition:left 1.1s cubic-bezier(.16,1,.3,1)}
+.alu .eqp{width:14px;height:14px;border-radius:50%;margin-top:2px}
+.cuerpo.car{justify-content:flex-start;gap:10px}
+.cuerpo.car .resps{flex:none;grid-template-columns:1fr 1fr}.cuerpo.car .resps .resp{min-height:clamp(50px,6.5vh,80px);font-size:clamp(20px,1.7vw,32px)}
+.cuerpo.car .calle{height:clamp(44px,5.6vh,76px)}.cuerpo.car .via i{width:clamp(52px,4.4vw,80px);height:clamp(52px,4.4vw,80px);margin-left:calc(clamp(52px,4.4vw,80px)/-2)}
+.desc{font-size:clamp(18px,1.4vw,24px);color:var(--suave);margin-top:10px;max-width:640px}
 </style></head><body>
 <div class="app">
  <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">Reto con tabletas</span><span class="esp"></span><span class="chip" id="cont"></span></div>
  <div class="juego" id="j"></div>
 </div>
-<script src="mascotas.js"></script>
+<script src="../muestra-juegos/mascotas.js"></script>
 <script src="banco/banco-4.js"></script>
 <script src="banco/banco-4-ca.js"></script>
 <script src="juegos.js"></script>
 <script src="servidor.js"></script>
 <script src="canal.js"></script>
 <script>
-const c=J.config();let SALA=String(1000+Math.floor(Math.random()*9000));
-const PR=J.preguntas(c).slice(0,10), AL={}; // AL[num]={masc,pts,racha}
-let n=-1, resp={}, t0=0, reloj=null, abierta=false, stats=[];
+// Sala privada con Chromebook o tableta. Un mismo motor para varios juegos (?juego=…):
+//   reto (por defecto): test con puntos por rapidez · pizarritas: escribir la respuesta · clasifica · ordena
+//   reloj: poner las agujas · carrera: test por equipos, la mascota del equipo avanza.
+// La pizarra enseña la pregunta y los resultados; cada alumno contesta en su aparato con su número de lista.
+const c=J.config(), ca=J.idioma()==="ca", L=(e,k)=>ca?k:e;
+const MODO=((location.search.match(/[?&]juego=([a-z-]+)/)||[])[1])||"reto";
+const NOM={reto:["Reto con Chromebook","Repte amb Chromebook"],pizarritas:["Pizarritas con Chromebook","Pissarretes amb Chromebook"],clasifica:["Clasifica con Chromebook","Classifica amb Chromebook"],
+ ordena:["Ordena con Chromebook","Ordena amb Chromebook"],reloj:["El reloj con Chromebook","El rellotge amb Chromebook"],carrera:["Carrera con Chromebook","Cursa amb Chromebook"]};
+if(!NOM[MODO])location.replace("tabletas.html");
+const TITULO=NOM[MODO][ca?1:0];
+J.tituloPiel=TITULO;if(MODO==="reloj")J.sinTema=1;
+J.juegoId=MODO==="reto"?"tabletas":"tabletas-"+MODO;
+const DESC={reto:L("Pregunta con cuatro respuestas. Puntos por acertar y por rapidez.","Pregunta amb quatre respostes. Punts per encertar i per rapidesa."),
+ pizarritas:L("Cada alumno escribe la respuesta en su aparato y se corrige sola. El docente puede dar por buena una respuesta.","Cada alumne escriu la resposta al seu aparell i es corregeix sola. El docent pot donar per bona una resposta."),
+ clasifica:L("Cada alumno manda cada palabra a su grupo en su aparato.","Cada alumne envia cada paraula al seu grup al seu aparell."),
+ ordena:L("Cada alumno ordena las fichas en su aparato.","Cada alumne ordena les fitxes al seu aparell."),
+ reloj:L("Cada alumno mueve las agujas de su reloj hasta poner la hora.","Cada alumne mou les agulles del seu rellotge fins a posar l'hora."),
+ carrera:L("Todos contestan a la vez. Si acierta al menos la mitad de un equipo, su mascota avanza una casilla. Gana quien llega antes a la meta.","Tots responen alhora. Si encerta almenys la meitat d'un equip, la seva mascota avança una casella. Guanya qui arriba abans a la meta.")};
+let SALA=String(1000+Math.floor(Math.random()*9000));
+// --- las preguntas de cada modo ---
+const VF=ca?["Vertader","Fals"]:["Verdadero","Falso"];
+const VOZ=c.area==="angles"?"en-GB":c.area==="catala"?"ca-ES":"es-ES";
+const deTest=q=>({k:"test",p:q.p,ops:q.ops,ok:q.ok,x:q.x,seg:20});
+function construye(){
+ if(MODO==="reto")return J.preguntas(c).slice(0,10).map(deTest);
+ if(MODO==="carrera")return J.preguntas(c).slice(0,30).map(deTest);
+ if(MODO==="pizarritas"){
+  const N=J.items(c,"num").map(x=>({k:"num",p:x.q,a:[String(x.a).replace(".",",")],x:x.x,seg:40})),
+   E=J.items(c,"escribe").filter(x=>x.a.length).map(x=>({k:"esc",p:x.q,a:x.a.slice(),say:x.say,x:x.x,seg:45})),
+   V=J.items(c,"vf").map(x=>({k:"test",p:x.q,ops:VF,ok:x.v?0:1,x:x.x,seg:15,vf:1}));
+  const out=[],f=[N,E,V].filter(l=>l.length);let k=0;while(out.length<10&&f.some(l=>l.length)){const l=f[k++%f.length];if(l.length)out.push(l.shift());}return out;}
+ if(MODO==="clasifica")return J.items(c,"clasifica").filter(r=>r.bins.length<=4&&r.o.length>=3).slice(0,4).map(r=>{const o=J.barajar(r.o).slice(0,8);
+  return {k:"clas",p:r.q,bins:r.bins,pal:o.map(x=>x[0]),sol:o.map(x=>x[1]),x:r.x,seg:30+o.length*8};});
+ if(MODO==="ordena")return J.items(c,"ordena").filter(x=>x.o.length<=7).slice(0,6).map(s=>{let m=J.barajar(s.o.map((t,i)=>({t,i})));if(m.every((x,k)=>x.i===k))m.reverse();
+  return {k:"ord",p:s.q,dir:s.dir,fichas:m.map(x=>x.t),orden:m.map(x=>x.i),sol:s.o,x:s.x,seg:30+s.o.length*8};});
+ if(MODO==="reloj"){const out=[],ms=[0,15,30,45,5,10,20,25,35,40,50,55];
+  for(let i=0;i<8;i++){const h=1+Math.floor(Math.random()*12),m=i<4?[0,15,30,45][i]:ms[Math.floor(Math.random()*ms.length)],fr=J.fraseHora(h,m),dig=!fr||Math.random()<.35;
+   out.push({k:"reloj",h,m,dig,p:dig?`${String(h+(Math.random()<.5?12:0)).padStart(2,"0")}:${String(m).padStart(2,"0")}`:fr,seg:45});}
+  return J.barajar(out);}
+ return [];}
+const PR=construye(), AL={}; // AL[num]={masc,pts,ac,racha}
+const MIN=MODO==="pizarritas"?3:1;
+// --- equipos (solo para la carrera y para guardar en la clase) ---
+const EQ=J.equiposDe(c).map(e=>Object.assign({pos:0},e)), META=8;
+const LC=J.alumnosEquipos(EQ.length);
+const equipoDe=x=>{if(LC){const i=LC.findIndex(l=>l.some(a=>+a.n===+x));if(i>=0)return i;}return (x-1)%EQ.length;};
+const usaEquipos=MODO==="carrera"||!!LC;
+let n=-1, resp={}, t0=0, reloj=null, abierta=false;
+const R=[]; // R[n][num]={v,ms,f}
+const ACEPTA=[]; // respuestas escritas dadas por buenas por el docente, por pregunta
 const j=document.getElementById("j"), cont=document.getElementById("cont");
-document.getElementById("kk").textContent="Reto con Chromebook · "+J.nombreSet(c);
-let canal=null;
+document.getElementById("kk").textContent=TITULO+(MODO==="reloj"?"":" · "+J.nombreSet(c));
+if(MODO==="carrera")document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+let canal=null, fallosSala=0;
 function abreSala(){canal=Canal(SALA,recibe,{rol:"pizarra",
  alFallar:m=>{if(m==="ocupada"&&++fallosSala<4){SALA=String(1000+Math.floor(Math.random()*9000));abreSala();pintaSala();}
   else cont.textContent="Sin conexión con el servidor de salas";}});
  // cada mensaje lleva el idioma de la pizarra, para que las tabletas salgan igual
  const e=canal.envia.bind(canal);canal.envia=m=>e(Object.assign({l:J.idioma()},m));}
-let fallosSala=0;
 abreSala();addEventListener("pagehide",()=>canal&&canal.cierra());
 function recibe(m){
- if(m.t==="entra"&&m.num){const nuevo=!AL[m.num];AL[m.num]=AL[m.num]||{masc:m.masc,pts:0,racha:0};AL[m.num].masc=m.masc;
-  canal.envia({t:"dentro",num:m.num});if(n>=0&&abierta)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
- if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={i:m.i,ms:Date.now()-t0};pintaEstado();}
+ if(m.t==="entra"&&m.num){const nuevo=!AL[m.num];AL[m.num]=AL[m.num]||{masc:m.masc,pts:0,ac:0,racha:0};AL[m.num].masc=m.masc;
+  canal.envia({t:"dentro",num:m.num,eq:MODO==="carrera"?EQ[equipoDe(m.num)].nombre:""});if(n>=0&&abierta)mandaPregunta(m.num);if(n<0&&nuevo)pintaSala();}
+ if(m.t==="resp"&&abierta&&AL[m.num]&&!(m.num in resp)){resp[m.num]={v:m.v!==undefined?m.v:m.i,ms:Date.now()-t0};pintaEstado();}
 }
+const PREG=()=>MODO==="clasifica"?L("rondas","rondes"):MODO==="ordena"?L("secuencias","seqüències"):MODO==="reloj"?L("horas","hores"):L("preguntas","preguntes");
 function pintaSala(){const nums=Object.keys(AL).map(Number).sort((a,b)=>a-b);
- j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">SALA PRIVADA · ENTRAD CON EL CÓDIGO</div><h1>Reto con Chromebook</h1>
-  <div class="paso">1 · Abrid en el Chromebook o la tableta <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta"+(J.idioma()==="ca"?"?ca":""):"la página de la tableta"}</b></div><div class="paso">2 · Escribid el código</div><div class="codigo">${SALA}</div>
-  <p class="aviso" style="margin-top:14px">${Canal.enRed?"Las tabletas tienen que estar conectadas a internet.":"Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador."} No hace falta cuenta ni nombre real.</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">Abrir un alumno de prueba</button><button class="bt sec" id="sim">Simular 12 alumnos</button></div></div>
-  <div class="dentro tarj"><h2>Ya están dentro · ${nums.length} de ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${x}</b></div>`).join("")||`<p class="aviso">Aún no ha entrado nadie.</p>`}</div>
-  <p class="aviso">Cada alumno entra con su número de lista. Al cerrar el juego no queda nada guardado.</p>
-  <button class="bt" id="emp" style="margin-top:16px"${nums.length?"":" disabled"}>Empezar · ${PR.length} preguntas</button></div></div>`;
- J.pinta(j);cont.textContent="Código "+SALA;
- document.getElementById("abre").onclick=()=>window.open("tableta.html"+(J.idioma()==="ca"?"?ca":"")+"#"+SALA,"_blank");
+ if(PR.length<MIN){J.sinNada(j,MODO==="pizarritas"?"preguntas de respuesta escrita":MODO==="clasifica"?"ejercicios de clasificar":MODO==="ordena"?"secuencias para ordenar":"preguntas");return;}
+ if(MODO==="carrera"&&EQ.length<2){j.innerHTML=`<div class="inicio"><h1>${L("La carrera necesita 2 equipos o más","La cursa necessita 2 equips o més")}</h1><p>${L("Vuelve a la entrada y cambia el número de equipos.","Torna a l'entrada i canvia el nombre d'equips.")}</p><a href="index.html"><button class="bt">${L("Volver","Tornar")}</button></a></div>`;return;}
+ const cuantas=MODO==="carrera"?L(`Meta a ${META} casillas`,`Meta a ${META} caselles`):`${PR.length} ${PREG()}`;
+ j.innerHTML=`<div class="sala"><div><div class="k" style="font-size:18px;letter-spacing:.14em;color:var(--naranja);font-weight:900">${L("SALA PRIVADA · ENTRAD CON EL CÓDIGO","SALA PRIVADA · ENTREU AMB EL CODI")}</div><h1>${TITULO}</h1><p class="desc">${DESC[MODO]}</p>
+  <div class="paso">1 · ${L("Abrid en el Chromebook o la tableta","Obriu al Chromebook o la tauleta")} <b>${Canal.enRed?location.host+location.pathname.replace(/[^/]*$/,"")+"tableta"+(ca?"?ca":""):L("la página de la tableta","la pàgina de la tauleta")}</b></div><div class="paso">2 · ${L("Escribid el código","Escriviu el codi")}</div><div class="codigo">${SALA}</div>
+  <p class="aviso" style="margin-top:14px">${Canal.enRed?L("Las tabletas tienen que estar conectadas a internet.","Les tauletes han d'estar connectades a internet."):L("Versión de prueba: las tabletas tienen que ser pestañas de este mismo navegador.","Versió de prova: les tauletes han de ser pestanyes d'aquest mateix navegador.")} ${L("No hace falta cuenta ni nombre real.","No cal compte ni nom real.")}</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px"><button class="bt sec" id="abre">${L("Abrir un alumno de prueba","Obrir un alumne de prova")}</button><button class="bt sec" id="sim">${L("Simular 12 alumnos","Simular 12 alumnes")}</button></div></div>
+  <div class="dentro tarj"><h2>${L("Ya están dentro","Ja són dins")} · ${nums.length} ${L("de","de")} ${c.alumnos}</h2><div class="alus">${nums.map(x=>`<div class="alu"><i data-m="${AL[x].masc} feliz 76"></i><b>Nº ${x}</b>${MODO==="carrera"?`<span class="eqp" style="background:${EQ[equipoDe(x)].col}" title="${EQ[equipoDe(x)].nombre}"></span>`:""}</div>`).join("")||`<p class="aviso">${L("Aún no ha entrado nadie.","Encara no ha entrat ningú.")}</p>`}</div>
+  <p class="aviso">${L("Cada alumno entra con su número de lista.","Cada alumne entra amb el seu número de llista.")} ${MODO==="carrera"?(LC?L("Los equipos son los de la clase.","Els equips són els de la classe."):L(`Los equipos se reparten por número de lista: 1 ${EQ[0].nombre}, 2 ${EQ[1].nombre}…`,`Els equips es reparteixen per número de llista: 1 ${EQ[0].nombre}, 2 ${EQ[1].nombre}…`)):""} ${J.clase()&&J.token()&&J.API_DOCENTES?L("Al acabar se guardan en «"+J.clase().nombre.replace(/[<>&]/g,"")+"» los aciertos de cada número, nunca nombres.","En acabar es desen a «"+J.clase().nombre.replace(/[<>&]/g,"")+"» els encerts de cada número, mai noms."):L("Al cerrar el juego no queda nada guardado.","En tancar el joc no queda res desat.")}</p>
+  <button class="bt" id="emp" style="margin-top:16px"${nums.length?"":" disabled"}>${L("Empezar","Començar")} · ${cuantas}</button></div></div>`;
+ J.pinta(j);cont.textContent=L("Código ","Codi ")+SALA;
+ document.getElementById("abre").onclick=()=>window.open("tableta.html"+(ca?"?ca":"")+"#"+SALA,"_blank");
  document.getElementById("sim").onclick=simula;
  document.getElementById("emp").onclick=siguiente;}
 // alumnos simulados para probar sin tabletas
 const SIM={};
 function simula(){const F=Object.keys(MASCOTA.formas||{nube:1,gelatina:1,gota:1,bola:1,malvavisco:1,gema:1,estrella:1,brote:1}),C=["coral","naranja","amarillo","verde","turquesa","azul","morado","rosa"];
- let k=0;for(let x=1;x<=c.alumnos&&k<12;x++){if(AL[x])continue;AL[x]={masc:F[x%F.length]+" "+C[(x*3)%C.length],pts:0,racha:0};SIM[x]=.45+Math.random()*.5;k++;}pintaSala();}
-function mandaPregunta(num){const q=PR[n];canal.envia({t:"preg",n,total:PR.length,p:q.p,ops:q.ops,a:num||null});}
-function siguiente(){n++;if(n>=PR.length){fin();return;}
- resp={};abierta=true;t0=Date.now();const q=PR[n];cont.textContent=`Pregunta ${n+1} de ${PR.length} · Código ${SALA}`;
- j.innerHTML=`<div class="enun"><h1>${q.p}</h1><div class="reloj" id="rl"></div></div><div class="resps" id="rs"></div>
-  <div class="estado"><span id="han"></span><div class="barraC"><div id="bc"></div></div></div><div class="pie" id="pie"><button class="bt sec" id="cierra">Cerrar la pregunta</button></div>`;
- J.respuestas(document.getElementById("rs"),q,null);
- document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));
- J.entra(j.querySelector(".enun"));mandaPregunta();pintaEstado();
- reloj=J.reloj(document.getElementById("rl"),20,cierra);
+ let k=0;for(let x=1;x<=c.alumnos&&k<12;x++){if(AL[x])continue;AL[x]={masc:F[x%F.length]+" "+C[(x*3)%C.length],pts:0,ac:0,racha:0};SIM[x]=.45+Math.random()*.5;k++;}pintaSala();}
+function respSimulada(q,p){const ok=Math.random()<p;
+ if(q.k==="test")return ok?q.ok:(q.ok+1+Math.floor(Math.random()*(q.ops.length-1)))%q.ops.length;
+ if(q.k==="num"||q.k==="esc")return ok?q.a[0]:(q.k==="num"?String((parseInt(q.a[0])||0)+1+Math.floor(Math.random()*3)):q.a[0].slice(0,-1));
+ if(q.k==="clas")return q.sol.map(b=>Math.random()<p?b:(b+1)%q.bins.length);
+ if(q.k==="ord"){const bien=q.orden.map((_,pos)=>q.orden.indexOf(pos));if(ok)return bien;const v=bien.slice();const a=Math.floor(Math.random()*v.length),b=(a+1)%v.length;[v[a],v[b]]=[v[b],v[a]];return v;}
+ if(q.k==="reloj")return ok?{h:J.h12(q.h),m:q.m}:{h:J.h12(q.h+1),m:q.m};}
+// --- lo que recibe cada aparato ---
+function carga(q){if(q.k==="test")return {ops:q.ops};if(q.k==="clas")return {bins:q.bins,pal:q.pal};if(q.k==="ord")return {dir:q.dir||"",fichas:q.fichas};if(q.k==="reloj")return {dig:q.dig};if(q.say)return {say:q.say,voz:VOZ};return {};}
+function mandaPregunta(num){const q=PR[n];canal.envia(Object.assign({t:"preg",n,total:MODO==="carrera"?0:PR.length,k:q.k,p:q.p,seg:q.seg,a:num||null},carga(q)));}
+// --- corrección: f = parte acertada, de 0 a 1 ---
+const normTxt=s=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?¡¿]+$/,"");
+const numVal=s=>{const t=String(s==null?"":s).replace(/\s/g,"");if(!/^-?[\d.,]+$/.test(t))return NaN;return parseFloat(t.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));};
+function nota(k,v){const q=PR[k];
+ if(q.k==="test")return v===q.ok?1:0;
+ if(q.k==="num"){const ac=(ACEPTA[k]||[]);if(ac.includes(normTxt(v)))return 1;const a=numVal(q.a[0]),b=numVal(v);return !isNaN(a)&&a===b?1:0;}
+ if(q.k==="esc"){const t=normTxt(v);return q.a.some(a=>normTxt(a)===t)||(ACEPTA[k]||[]).includes(t)?1:0;}
+ if(q.k==="clas"){if(!Array.isArray(v))return 0;let b=0;q.sol.forEach((s,i)=>{if(v[i]===s)b++;});return b/q.sol.length;}
+ if(q.k==="ord"){if(!Array.isArray(v))return 0;let b=0;v.forEach((fi,pos)=>{if(q.orden[fi]===pos)b++;});return b/q.orden.length;}
+ if(q.k==="reloj")return v&&J.h12(q.h)===+v.h&&q.m===+v.m?1:0;return 0;}
+// puntos de todos desde cero: así, si el docente da por buena una respuesta, todo cuadra
+function recalcula(){Object.values(AL).forEach(a=>{a.pts=0;a.ac=0;a.racha=0;});
+ R.forEach((rk,k)=>{const q=PR[k];Object.keys(AL).forEach(x=>{const a=AL[x],r=rk[x];
+  if(r){r.f=nota(k,r.v);if(r.f>0)a.pts+=Math.round(r.f*(500+500*Math.max(0,1-r.ms/(q.seg*1000))));}
+  if(r&&r.f===1){a.ac++;a.racha++;if(a.racha>2)a.pts+=100;}else a.racha=0;});});}
+function orden(){return Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts);}
+function textoSol(q){if(q.k==="test")return q.ops[q.ok];if(q.k==="num"||q.k==="esc")return q.a[0];if(q.k==="ord")return q.sol.join(" → ");
+ if(q.k==="reloj")return `${J.h12(q.h)}:${String(q.m).padStart(2,"0")}`;if(q.k==="clas")return "";return "";}
+function mandaSol(solo){const o=orden(),q=PR[n];
+ Object.keys(AL).forEach(x=>{if(solo&&!solo.includes(x))return;const r=R[n][x],f=r?r.f:0;
+  const extra=MODO==="carrera"?{eq:EQ[equipoDe(x)].nombre,avanza:!!avanzaron[equipoDe(x)]}:{};
+  let parte="";if((q.k==="clas"||q.k==="ord")&&r&&f<1){const tot=q.k==="clas"?q.sol.length:q.orden.length;parte=`${Math.round(f*tot)} ${L("de","de")} ${tot}`;}
+  canal.envia(Object.assign({t:"sol",a:+x,bien:f===1,f,parte,res:r?1:0,sol:textoSol(q),pts:AL[x].pts,puesto:o.indexOf(x)+1,de:o.length},extra));});}
+// --- una pregunta en la pizarra ---
+const TIPO={num:L("Escribid el número","Escriviu el número"),esc:L("Escribid la respuesta","Escriviu la resposta"),vf:L("¿Verdadero o falso?","Vertader o fals?"),clas:L("Mandad cada palabra a su grupo","Envieu cada paraula al seu grup"),ord:L("Ordenad las fichas","Ordeneu les fitxes"),reloj:L("Poned el reloj a","Poseu el rellotge a")};
+let avanzaron=[];
+function siguiente(){n++;
+ if(MODO==="carrera"&&(EQ.some(e=>e.pos>=META)||n>=PR.length)){fin();return;}
+ if(n>=PR.length){fin();return;}
+ resp={};R[n]={};abierta=true;t0=Date.now();avanzaron=[];const q=PR[n];
+ cont.textContent=MODO==="carrera"?`${L("Pregunta","Pregunta")} ${n+1} · ${L("Código","Codi")} ${SALA}`:`${L("Pregunta","Pregunta")} ${n+1} ${L("de","de")} ${PR.length} · ${L("Código","Codi")} ${SALA}`;
+ const tipo=q.vf?TIPO.vf:TIPO[q.k]||"";
+ j.innerHTML=`${tipo?`<div class="tipo">${tipo}</div>`:""}<div class="enun"><h1${q.k==="reloj"?` class="hora${q.dig?" dig":""}"`:""}>${q.p}</h1><div class="reloj" id="rl"></div></div><div class="cuerpo" id="cu"></div>
+  <div class="estado"><span id="han"></span><div class="barraC"><div id="bc"></div></div></div><div class="pie" id="pie"><button class="bt sec" id="cierra">${L("Cerrar la pregunta","Tancar la pregunta")}</button></div>`;
+ const cu=document.getElementById("cu");
+ if(q.k==="test"){cu.innerHTML=`<div class="resps" id="rs"></div>`;J.respuestas(document.getElementById("rs"),q,null);document.querySelectorAll("#rs .resp").forEach(b=>b.insertAdjacentHTML("beforeend",'<span class="cuantos">0</span>'));}
+ else if(q.k==="num"||q.k==="esc"){cu.innerHTML=`<div class="grande">${L("Escribid la respuesta en el Chromebook","Escriviu la resposta al Chromebook")}</div>${q.say?`<button class="oir" id="oir">${J.ICO.sonido}<span>${L("Escuchar","Escoltar")}</span></button>`:""}`;
+  if(q.say){const o=document.getElementById("oir");o.onclick=()=>J.decir(q.say,VOZ);setTimeout(()=>J.decir(q.say,VOZ),600);}}
+ else if(q.k==="clas")cu.innerHTML=`<div class="cajasP" style="--n:${q.bins.length}">${q.bins.map((b,i)=>`<div class="cajaP b${i}">${b}</div>`).join("")}</div><div class="palsP">${q.pal.map(p=>`<span>${p}</span>`).join("")}</div>`;
+ else if(q.k==="ord")cu.innerHTML=`${q.dir?`<div class="dirP">${q.dir}</div>`:""}<div class="palsP">${q.fichas.map(p=>`<span>${p}</span>`).join("")}</div>`;
+ else if(q.k==="reloj")cu.innerHTML=`<div class="grande">${L("Mueve las agujas de tu reloj en el Chromebook","Mou les agulles del teu rellotge al Chromebook")}</div>`;
+ if(MODO==="carrera"){cu.classList.add("car");cu.insertAdjacentHTML("beforeend",pista());}
+ J.pinta(j);J.entra(j.querySelector(".enun"));mandaPregunta();pintaEstado();
+ reloj=J.reloj(document.getElementById("rl"),q.seg,cierra);
  document.getElementById("cierra").onclick=cierra;
- Object.keys(SIM).forEach(x=>setTimeout(()=>{if(!abierta)return;const ok=Math.random()<SIM[x];recibe({t:"resp",num:+x,i:ok?q.ok:(q.ok+1+Math.floor(Math.random()*3))%4});},1500+Math.random()*12000));}
+ Object.keys(SIM).forEach(x=>setTimeout(()=>{if(!abierta)return;recibe({t:"resp",num:+x,v:respSimulada(q,SIM[x])});},1500+Math.random()*Math.min(12000,q.seg*500)));}
+const izq=p=>`calc(${(p/META)*100}% * .92 + 4%)`;
+function presentes(i){return Object.keys(AL).filter(x=>equipoDe(x)===i);}
+function pista(){return `<div class="pista">${EQ.map((e,i)=>`<div class="calle"><div class="ac" style="background:${e.col}">${e.nombre}<small>${presentes(i).length} ${L("dentro","dins")}</small></div>
+  <div class="via"><div class="meta"></div><i data-m="${e.masc} pensando 96" style="left:${izq(e.pos)}"></i></div></div>`).join("")}</div>`;}
 function pintaEstado(){const tot=Object.keys(AL).length,h=Object.keys(resp).length;
- document.getElementById("han").textContent=`Han contestado ${h} de ${tot}`;document.getElementById("bc").style.width=(tot?100*h/tot:0)+"%";
+ document.getElementById("han").textContent=`${L("Han contestado","Han respost")} ${h} ${L("de","de")} ${tot}`;document.getElementById("bc").style.width=(tot?100*h/tot:0)+"%";
  if(h>=tot&&tot)setTimeout(cierra,600);}
-function cierra(){if(!abierta)return;abierta=false;reloj&&reloj.parar();const q=PR[n],rs=document.getElementById("rs");
- const cu=[0,0,0,0];let bien=0;
- Object.entries(resp).forEach(([x,r])=>{cu[r.i]++;const a=AL[x];if(r.i===q.ok){bien++;a.racha++;a.pts+=500+Math.round(500*Math.max(0,1-r.ms/20000))+(a.racha>2?100:0);}else a.racha=0;});
- Object.keys(AL).forEach(x=>{if(!(x in resp))AL[x].racha=0;});
- stats.push({p:q.p,total:Object.keys(AL).length,mal:Object.keys(AL).length-bien});
- rs.classList.add("ver");rs.querySelectorAll(".cuantos").forEach((s,i)=>s.textContent=cu[i]);J.marcaBuena(rs,q.ok);
- const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts);
- Object.keys(AL).forEach(x=>canal.envia({t:"sol",a:+x,ok:q.ok,bien:resp[x]?resp[x].i===q.ok:false,pts:AL[x].pts,puesto:orden.indexOf(x)+1,de:orden.length}));
- document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} de ${Object.keys(AL).length} han acertado</span><button class="bt" id="sg">${n+1<PR.length?"Siguiente pregunta"+J.ICO.sig:"Ver resultados"}</button>`;
+function cierra(){if(!abierta)return;abierta=false;reloj&&reloj.parar();const q=PR[n];
+ Object.entries(resp).forEach(([x,r])=>R[n][x]={v:r.v,ms:r.ms,f:0});
+ recalcula();
+ if(MODO==="carrera")EQ.forEach((e,i)=>{const p=presentes(i);if(!p.length)return;const ok=p.filter(x=>R[n][x]&&R[n][x].f===1).length;if(ok*2>=p.length){avanzaron[i]=1;e.pos=Math.min(META,e.pos+1);}});
+ pintaSolucion();mandaSol();}
+function pintaSolucion(){const q=PR[n],cu=document.getElementById("cu"),rk=R[n],tot=Object.keys(AL).length,bien=Object.keys(AL).filter(x=>rk[x]&&rk[x].f===1).length;
+ if(q.k==="test"){const rs=document.getElementById("rs"),cuc=[0,0,0,0];Object.values(rk).forEach(r=>{if(r.v>=0&&r.v<4)cuc[r.v]++;});rs.classList.add("ver");rs.querySelectorAll(".cuantos").forEach((s,i)=>s.textContent=cuc[i]);J.marcaBuena(rs,q.ok);}
+ else if(q.k==="num"||q.k==="esc"){const cu2={};Object.values(rk).forEach(r=>{const t=String(r.v==null?"":r.v).trim();if(!t)return;cu2[t]=cu2[t]||{n:0,f:r.f};cu2[t].n++;cu2[t].f=r.f;});
+  const malas=Object.keys(cu2).filter(t=>cu2[t].f<1);
+  cu.innerHTML=`<div class="sol"><b>${q.a[0]}</b>${q.x?`<span>${q.x}</span>`:""}</div><div class="dadas">${Object.keys(cu2).length?`<span>${malas.length?L("Respuestas de la clase. Toca una en gris para darla por buena:","Respostes de la classe. Toca'n una en gris per donar-la per bona:"):L("Respuestas de la clase:","Respostes de la classe:")}</span>`:""}${Object.keys(cu2).sort((a,b)=>cu2[b].n-cu2[a].n).slice(0,14).map(t=>`<button class="dada ${cu2[t].f===1?"ok":"mal"}" data-t="${encodeURIComponent(t)}">${t.replace(/[<>&]/g,"")}<em>${cu2[t].n}</em></button>`).join("")}</div>`;
+  cu.querySelectorAll(".dada.mal").forEach(b=>b.onclick=()=>{const t=normTxt(decodeURIComponent(b.dataset.t));(ACEPTA[n]=ACEPTA[n]||[]).push(t);
+   const tocados=Object.keys(rk).filter(x=>normTxt(rk[x].v)===t);recalcula();pintaSolucion();mandaSol(tocados);});}
+ else if(q.k==="clas"){cu.innerHTML=`<div class="cajasP" style="--n:${q.bins.length}">${q.bins.map((b,i)=>`<div class="cajaP b${i}">${b}<ul>${q.pal.map((p,w)=>q.sol[w]!==i?"":`<li>${p}<em>${Object.values(rk).filter(r=>Array.isArray(r.v)&&r.v[w]===i).length}/${Object.keys(rk).length}</em></li>`).join("")}</ul></div>`).join("")}</div>`;}
+ else if(q.k==="ord"){cu.innerHTML=`${q.dir?`<div class="dirP">${q.dir}</div>`:""}<div class="filaP">${q.sol.map((t,i)=>`<div class="puesto"><b>${i+1}</b>${t}</div>`).join("")}</div>`;}
+ else if(q.k==="reloj"){cu.innerHTML=`<div class="horaP">${J.esferaSVG("esfS","esferaP")}<div class="sol"><b>${J.h12(q.h)}:${String(q.m).padStart(2,"0")}</b><span>${L("La aguja corta marca la hora; la larga, los minutos.","L'agulla curta marca l'hora; la llarga, els minuts.")}</span></div></div>`;J.agujas(document.getElementById("esfS"),J.h12(q.h),q.m);}
+ if(MODO==="carrera"){const vieja=cu.querySelector(".pista");if(vieja)vieja.remove();cu.insertAdjacentHTML("beforeend",pista());J.pinta(cu);const ms=[...cu.querySelectorAll(".via i")];
+  EQ.forEach((e,i)=>{const m=ms[i];if(avanzaron[i]){m.style.left=izq(Math.max(0,e.pos-1));requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.left=izq(e.pos);}));J.reac(m,"felicita",{delay:300+i*90});}else J.reac(m,"espera",{cara:"feliz"});});}
+ const gana=MODO==="carrera"&&EQ.some(e=>e.pos>=META), ultima=gana||(MODO!=="carrera"&&n+1>=PR.length)||(MODO==="carrera"&&n+1>=PR.length);
+ document.getElementById("pie").innerHTML=`<span class="aviso" style="font-size:22px;margin-right:auto">${bien} ${L("de","de")} ${tot} ${q.k==="clas"||q.k==="ord"?L("lo han hecho perfecto","ho han fet perfecte"):L("han acertado","han encertat")}</span><button class="bt" id="sg">${ultima?L("Ver resultados","Veure resultats"):L("Siguiente","Següent")+J.ICO.sig}</button>`;
  document.getElementById("sg").onclick=siguiente;}
-function fin(){cont.textContent="Resultados";canal.envia({t:"fin"});
- const orden=Object.keys(AL).sort((a,b)=>AL[b].pts-AL[a].pts).slice(0,3), alt=[230,170,130], col=["#e2a20f","#9aa5b4","#c9824a"];
- const pod=[orden[1],orden[0],orden[2]].filter(Boolean);
- const cost=stats.filter(s=>s.mal>0).sort((a,b)=>b.mal/b.total-a.mal/a.total).slice(0,4);
- j.innerHTML=`<div class="top"><div class="podio">${pod.map(x=>{const p=orden.indexOf(x);return `<div class="pd"><i data-m="${AL[x].masc} ${p?"feliz":"super"} 170"></i><div class="esc" style="height:${alt[p]}px;background:${col[p]}"><b>${p+1}.º</b><span>Nº ${x}</span><em>${AL[x].pts} puntos</em></div></div>`;}).join("")}</div>
-  <div class="cost tarj"><div style="font-size:16px;letter-spacing:.14em;color:var(--naranja);font-weight:900">PARA EL DOCENTE</div><h2>Lo que más ha costado</h2>
-  ${cost.length?cost.map(s=>`<div class="cf"><span>${s.p}</span><b>${s.total-s.mal} de ${s.total} aciertan</b><div class="bar"><div style="width:${Math.round(100*(s.total-s.mal)/s.total)}%"></div></div></div>`).join(""):`<p class="aviso">¡Todo acertado!</p>`}
-  <div style="display:flex;gap:14px;margin-top:24px"><a href="index.html"><button class="bt">Otro juego</button></a></div></div></div>`;
- J.pinta(j);setTimeout(()=>J.purpurinaEn(j.querySelectorAll(".esc")),650);j.querySelectorAll(".pd").forEach((d,k)=>{J.entra(d,k*140);const m=d.querySelector("i");setTimeout(()=>J.reac(m,m.dataset.m.includes("super")?"felicita":"espera",{cara:m.dataset.m.includes("super")?"super":"feliz"}),700+k*120);});}
+// --- final ---
+function datosGuardar(){const alumnos={};Object.keys(AL).forEach(x=>alumnos[x]={aciertos:AL[x].ac||0,total:R.length});
+ const preguntas=R.map((rk,k)=>{const tot=Object.keys(AL).length;return {texto:String(PR[k].p).slice(0,140),aciertos:Object.keys(AL).filter(x=>rk[x]&&rk[x].f===1).length,total:tot};});
+ const equipos={};if(usaEquipos)EQ.forEach((e,i)=>{const p=presentes(i);if(!p.length)return;let a=0,t=0,pts=0;p.forEach(x=>{a+=AL[x].ac;t+=R.length;pts+=AL[x].pts;});equipos[J.idEquipo(i)]={puntos:MODO==="carrera"?e.pos:Math.round(pts/p.length),aciertos:a,total:t};});
+ return {equipos,alumnos,preguntas};}
+function costado(){return R.map((rk,k)=>{const tot=Object.keys(AL).length,b=Object.keys(AL).filter(x=>rk[x]&&rk[x].f===1).length;return {p:PR[k].p,total:tot,mal:tot-b};}).filter(s=>s.mal>0&&s.total).sort((a,b)=>b.mal/b.total-a.mal/a.total).slice(0,4);}
+function fin(){cont.textContent=L("Resultados","Resultats");canal.envia({t:"fin",eqGana:MODO==="carrera"?EQ.filter(e=>e.pos===Math.max(...EQ.map(x=>x.pos))).map(e=>e.nombre):[]});
+ J.guardaPartida(datosGuardar(),j);
+ if(MODO==="carrera"){J.resultados(j,EQ.map(e=>Object.assign({},e,{pts:e.pos})),costado(),null);
+  j.querySelectorAll(".esc em").forEach(em=>em.textContent=/^1 /.test(em.textContent)?"1 "+L("casilla","casella"):em.textContent.replace("puntos",L("casillas","caselles")));return;}
+ const ord=orden().slice(0,3), alt=[230,170,130], col=["#e2a20f","#9aa5b4","#c9824a"];
+ const pod=[ord[1],ord[0],ord[2]].filter(Boolean), cost=costado();
+ j.innerHTML=`<div class="top"><div class="podio">${pod.map(x=>{const p=ord.indexOf(x);return `<div class="pd"><i data-m="${AL[x].masc} ${p?"feliz":"super"} 170"></i><div class="esc" style="height:${alt[p]}px;background:${col[p]}"><b>${p+1}.º</b><span>Nº ${x}</span><em>${AL[x].pts} ${L("puntos","punts")}</em></div></div>`;}).join("")}</div>
+  <div class="cost tarj"><div style="font-size:16px;letter-spacing:.14em;color:var(--naranja);font-weight:900">${L("PARA EL DOCENTE","PER AL DOCENT")}</div><h2>${L("Lo que más ha costado","El que més ha costat")}</h2>
+  ${cost.length?cost.map(s=>`<div class="cf"><span>${s.p}</span><b>${s.total-s.mal} ${L("de","de")} ${s.total} ${L("lo hacen perfecto","ho fan perfecte")}</b><div class="bar"><div style="width:${Math.round(100*(s.total-s.mal)/s.total)}%"></div></div></div>`).join(""):`<p class="aviso">${L("¡Todo acertado!","Tot encertat!")}</p>`}
+  <div class="bts" style="display:flex;gap:14px;margin-top:24px"><a href="index.html"><button class="bt">${L("Otro juego","Un altre joc")}</button></a></div></div></div>`;
+ J.pinta(j);setTimeout(()=>J.purpurinaEn(j.querySelectorAll(".esc")),650);j.querySelectorAll(".pd").forEach((d,k)=>{J.entra(d,k*140);const m=d.querySelector("i");setTimeout(()=>J.reac(m,m.dataset.m.includes("super")?"felicita":"espera",{cara:m.dataset.m.includes("super")?"super":"feliz"}),700+k*120);});
+ const nota=j.querySelector(".guardada");if(nota)j.querySelector(".bts").after(nota);}
 pintaSala();
 </script>
 </body></html>
