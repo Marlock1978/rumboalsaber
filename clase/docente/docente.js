@@ -25,9 +25,16 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 function aviso(t) { const a = $("#aviso"); a.textContent = t; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.hidden = true, 2600); }
 
 async function api(ruta, metodo = "GET", datos) {
-  const r = await fetch(API + ruta, { method: metodo,
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
-    body: datos === undefined ? undefined : JSON.stringify(datos) });
+  // si el servidor no contesta en 15 s, se avisa en lugar de quedarse esperando sin decir nada (Andrés, 12-12)
+  const corta = new AbortController(), t = setTimeout(() => corta.abort(), 15000);
+  let r;
+  try {
+    r = await fetch(API + ruta, { method: metodo, signal: corta.signal,
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+      body: datos === undefined ? undefined : JSON.stringify(datos) });
+  } catch (e) {
+    throw new Error("No se puede conectar con el servidor y no se ha enviado nada. Puede ser un corte de tu conexión o de tu operador; vuelve a intentarlo en un rato o desde otra red.");
+  } finally { clearTimeout(t); }
   let j = {}; try { j = await r.json(); } catch {}
   if (r.status === 401 && token) { token = ""; localStorage.removeItem("docentes:token"); muestraEntrada(); }
   if (!r.ok) throw new Error(j.error || "No se ha podido hacer");
@@ -35,10 +42,13 @@ async function api(ruta, metodo = "GET", datos) {
 }
 
 // ---------- entrada ----------
+// aviso de la entrada con la señal roja de vinilo (vacío = se borra)
+function avisoEntrada(t) { const p = $("#error-entrada"); p.classList.toggle("con-aviso", !!t);
+  p.innerHTML = t ? `<img src="../img/juegos/aviso.webp" alt="" width="320" height="320"><span>${esc(t)}</span>` : ""; }
 function muestraEntrada() { $("#panel").hidden = true; $("#entrada").hidden = false; $("#f-correo").hidden = false; $("#f-codigo").hidden = true; $("#correo").focus(); }
 $("#f-correo").addEventListener("submit", async e => {
-  e.preventDefault(); $("#error-entrada").textContent = "";
-  const b = e.submitter || e.target.querySelector("button"); b.disabled = true;
+  e.preventDefault(); avisoEntrada("");
+  const b = e.submitter || e.target.querySelector("button"), txt = b.textContent; b.disabled = true; b.textContent = "Enviando el código…"; $("#enviando").hidden = false;
   try {
     correoPendiente = $("#correo").value.trim();
     const r = await api("/entrar", "POST", { correo: correoPendiente });
@@ -46,19 +56,19 @@ $("#f-correo").addEventListener("submit", async e => {
     $("#f-correo").hidden = true; $("#f-codigo").hidden = false; $("#codigo").value = ""; $("#codigo").focus();
     $("#prueba").hidden = !r.codigoPrueba;
     if (r.codigoPrueba) $("#prueba").innerHTML = `<b>Prueba en el ordenador:</b> no se envía ningún correo. Tu código es <b>${esc(r.codigoPrueba)}</b>.`;
-  } catch (err) { $("#error-entrada").textContent = err.message; }
-  b.disabled = false;
+  } catch (err) { avisoEntrada(err.message); }
+  b.disabled = false; b.textContent = txt; $("#enviando").hidden = true;
 });
 $("#f-codigo").addEventListener("submit", async e => {
-  e.preventDefault(); $("#error-entrada").textContent = "";
+  e.preventDefault(); avisoEntrada("");
   try {
     const r = await api("/verificar", "POST", { correo: correoPendiente, codigo: $("#codigo").value });
     token = r.token; localStorage.setItem("docentes:token", token);
     await arranca();
-  } catch (err) { $("#error-entrada").textContent = err.message; }
+  } catch (err) { avisoEntrada(err.message); }
 });
 $("#codigo").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6); if (e.target.value.length === 6) $("#f-codigo").requestSubmit(); });
-$("#otro-correo").onclick = () => { $("#error-entrada").textContent = ""; $("#f-codigo").hidden = true; $("#f-correo").hidden = false; };
+$("#otro-correo").onclick = () => { avisoEntrada(""); $("#f-codigo").hidden = true; $("#f-correo").hidden = false; };
 
 // ---------- panel ----------
 async function arranca() {
