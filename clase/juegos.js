@@ -287,7 +287,8 @@ document.write('<script src="trad-ca.js"><\/script><script src="sonidos.js"><\/s
 // Nunca se envían nombres: los equipos van por color y los alumnos por número de lista.
 // J.API_DOCENTES vacío = sin cuentas (los juegos funcionan igual que siempre, sin enviar nada).
 // En la prueba (puerto 8791) y en el servidor de docentes de Cloudflare (rumbo-docentes.*.workers.dev) la API está en la misma dirección.
-J.API_DOCENTES=window.DOCENTES_API!==undefined?window.DOCENTES_API:(location.port==="8791"||/^rumbo-docentes\./.test(location.hostname)?"/api":"");
+// en rumboalsaber.app/clase (GitHub Pages) la cuenta vive en el servidor de Cloudflare (12-12, Andrés: «tiene que ser posible desde la propia pagina»)
+J.API_DOCENTES=window.DOCENTES_API!==undefined?window.DOCENTES_API:(location.port==="8791"||/^rumbo-docentes\./.test(location.hostname)?"/api":location.hostname==="rumboalsaber.app"?"https://rumbo-docentes.rumbo-juegos-clase.workers.dev/api":"");
 J.token=function(){try{return localStorage.getItem("docentes:token")||"";}catch(e){return "";}};
 J.clase=function(v){try{if(v!==undefined){if(v)localStorage.setItem("juegos:clase",JSON.stringify(v));else localStorage.removeItem("juegos:clase");}
  return JSON.parse(localStorage.getItem("juegos:clase")||"null");}catch(e){return null;}};

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi clase · Juegos de clase · Rumbo al Saber</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docente.css">
+</head>
+<body>
+<!-- Panel del docente (12-12-2026, sin publicar). Plan: centros/PLAN-REGISTRO-DOCENTE.md
+     Los nombres de los alumnos se guardan SOLO en este navegador (localStorage); la cuenta solo guarda números de lista. -->
+
+<main id="entrada" class="entrada" hidden>
+  <div class="tarjeta-entrada">
+    <img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase">
+    <h1>Tu espacio de docente</h1>
+    <p class="sub">Guarda tus clases, los equipos y los resultados de los juegos. Gratis durante la prueba.</p>
+    <form id="f-correo">
+      <label for="correo">Tu correo</label>
+      <input id="correo" type="email" autocomplete="email" required placeholder="nombre@correo.es">
+      <button class="bt">Enviarme un código</button>
+    </form>
+    <form id="f-codigo" hidden>
+      <label for="codigo">Escribe el código de 6 cifras que te hemos enviado a <b id="a-correo"></b></label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required placeholder="000000">
+      <div id="prueba" class="prueba" hidden></div>
+      <button class="bt">Entrar</button>
+      <button type="button" class="enlace" id="otro-correo">Usar otro correo</button>
+    </form>
+    <p class="error" id="error-entrada" role="alert"></p>
+    <p class="nota">Sin contraseñas: cada vez que entres en un aparato nuevo te llegará un código. El correo solo sirve para entrar.</p>
+  </div>
+</main>
+
+<div id="panel" class="panel" hidden>
+  <aside class="lado">
+    <img class="etiqueta" src="../img/etiqueta-clase.webp" alt="Clase">
+    <div class="cuenta"><span class="avatar" id="avatar">M</span><div><b>Mi cuenta</b><small id="correo-oculto"></small></div></div>
+    <h3 class="tit-lado">Mis clases</h3>
+    <nav id="lista-clases"></nav>
+    <button class="nueva" id="nueva-clase">+ Nueva clase</button>
+    <div class="acciones-cuenta">
+      <a href="../index.html" class="enlace">Ir a los juegos</a>
+      <button class="enlace" id="exportar">Descargar mis datos</button>
+      <button class="enlace" id="salir">Salir</button>
+      <button class="enlace peligro" id="borrar-cuenta">Borrar mi cuenta</button>
+    </div>
+    <p class="aviso-prueba"><b>Gratis durante la prueba.</b> Más adelante, suscripción para centros. Tus datos se pueden descargar o borrar cuando quieras.</p>
+  </aside>
+
+  <section class="contenido">
+    <div id="sin-clases" class="vacio" hidden>
+      <h1>Crea tu primera clase</h1>
+      <p>Una clase por grupo: 4.º A, 4.º B, 5.º A Inglés…</p>
+      <button class="bt" id="nueva-clase-2">+ Nueva clase</button>
+    </div>
+    <div id="vista-clase" hidden>
+      <header class="cab">
+        <div>
+          <h1 id="c-nombre"></h1>
+          <p class="sub" id="c-sub"></p>
+        </div>
+        <div class="pestanas" role="tablist">
+          <button role="tab" data-p="alumnos">Alumnos</button>
+          <button role="tab" data-p="equipos">Equipos</button>
+          <button role="tab" data-p="resultados">Resultados</button>
+          <button role="tab" data-p="criterios">Criterios</button>
+          <button role="tab" data-p="ajustes" aria-label="Ajustes de la clase" class="ajustes">⚙</button>
+        </div>
+      </header>
+      <div id="p-alumnos" class="pestana" hidden></div>
+      <div id="p-equipos" class="pestana" hidden></div>
+      <div id="p-resultados" class="pestana" hidden></div>
+      <div id="p-criterios" class="pestana" hidden></div>
+      <div id="p-ajustes" class="pestana" hidden></div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg-clase">
+  <form method="dialog" id="f-clase">
+    <h2 id="dlg-titulo">Nueva clase</h2>
+    <label>Nombre <input id="f-nombre" maxlength="40" required placeholder="4.º A"></label>
+    <label>Curso
+      <select id="f-curso"><option value="1">1.º</option><option value="2">2.º</option><option value="3">3.º</option><option value="4" selected>4.º</option><option value="5">5.º</option><option value="6">6.º</option></select>
+    </label>
+    <label>Número de alumnos <input id="f-alumnos" type="number" min="1" max="40" value="24" required></label>
+    <div class="botones"><button value="no" class="bt sec" formnovalidate>Cancelar</button><button value="si" class="bt">Guardar</button></div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" hidden></div>
+<script src="docente.js"></script>
+</body>
+</html>

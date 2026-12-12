@@ -1,0 +1,132 @@
+/* Panel del docente · mismos colores que los juegos (juegos.css) */
+:root{--oscuro:#3a2a1e;--naranja:#e8622a;--naranja2:#b24718;--crema:#fbf6ee;--crema2:#f3e8d6;--tinta:#2b2118;--suave:#7d6a59;--borde:#eadcc6;--verde:#2a9d62;
+ --c1:#e0533d;--c2:#2f7bd8;--c3:#2a9d62;--c4:#e2a20f;--c5:#8a55d6;--c6:#1a9fa1;--sal:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Nunito,"Segoe UI",Arial,sans-serif;font-weight:700;color:var(--tinta);background:var(--crema);font-size:17px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:900;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.bt{border:0;border-radius:999px;background:var(--naranja);color:#fff;font-weight:900;padding:14px 26px;font-size:17px;box-shadow:0 5px 0 var(--naranja2);transition:transform .15s}
+.bt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--naranja2)}
+.bt.sec{background:#fff;color:var(--tinta);border:3px solid var(--tinta);box-shadow:0 5px 0 var(--borde)}
+.bt.peq{padding:9px 18px;font-size:15px}
+.enlace{background:none;border:0;padding:6px 0;color:var(--suave);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:15px}
+.enlace.peligro{color:#b3261e}
+input,select,textarea{border:3px solid var(--borde);border-radius:16px;padding:12px 14px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--naranja)}
+label{display:block;font-weight:900;margin:14px 0 6px}
+.sub{color:var(--suave);margin:6px 0 0;font-weight:800}
+.etiqueta{width:180px;height:auto;display:block}
+
+/* entrada */
+.entrada{min-height:100vh;display:grid;place-items:center;padding:24px}
+.tarjeta-entrada{width:min(100%,520px);background:#fff;border:3px solid var(--borde);border-radius:32px;padding:clamp(24px,5vw,44px);box-shadow:0 14px 0 var(--crema2)}
+.tarjeta-entrada .etiqueta{margin:0 auto 18px}
+.tarjeta-entrada h1{font-size:clamp(28px,4vw,38px);text-align:center}
+.tarjeta-entrada .sub{text-align:center}
+.tarjeta-entrada form{margin-top:22px;display:flex;flex-direction:column}
+.tarjeta-entrada .bt{margin-top:18px}
+#codigo{font-size:34px;letter-spacing:.4em;text-align:center;font-family:Fraunces,Georgia,serif}
+.prueba{margin-top:12px;background:#fff6d8;border:2px dashed var(--c4);border-radius:14px;padding:10px 14px;font-size:15px}
+.error{color:#b3261e;min-height:1.3em;margin:12px 0 0;text-align:center}
+.nota{color:var(--suave);font-size:14px;text-align:center;margin:10px 0 0}
+#otro-correo{margin:12px auto 0;text-align:center}
+
+/* panel */
+.panel{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+.lado{background:#fff;border-right:3px solid var(--borde);padding:24px 22px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.cuenta{display:flex;align-items:center;gap:12px;background:var(--crema);border-radius:20px;padding:12px}
+.cuenta small{display:block;color:var(--suave);font-size:13px;word-break:break-all}
+.avatar{flex:none;width:46px;height:46px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center;font:900 22px Fraunces,Georgia,serif}
+.tit-lado{font:900 13px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-top:8px}
+#lista-clases{display:flex;flex-direction:column;gap:10px}
+.clase-bt{display:flex;align-items:center;gap:10px;border:3px solid var(--borde);background:#fff;border-radius:18px;padding:13px 14px;text-align:left;font-weight:900;font-size:18px}
+.clase-bt i{width:12px;height:12px;border-radius:50%;flex:none}
+.clase-bt span{flex:1}
+.clase-bt small{color:var(--suave);font-size:14px}
+.clase-bt.on{border-color:var(--naranja);background:#fff4ec}
+.nueva{border:3px dashed var(--borde);background:none;border-radius:18px;padding:13px;font-weight:900;color:var(--suave);font-size:17px}
+.acciones-cuenta{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:14px}
+.aviso-prueba{background:#eef8f1;border:2px solid #cfe9d8;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--suave);margin:0}
+.aviso-prueba b{color:var(--verde)}
+
+.contenido{padding:clamp(22px,3vw,44px);min-width:0}
+.vacio{max-width:560px;margin:12vh auto;text-align:center}
+.vacio h1{font-size:40px}
+.vacio .bt{margin-top:22px}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.cab h1{font-size:clamp(40px,4vw,62px);line-height:1}
+.pestanas{display:flex;flex-wrap:wrap;gap:10px}
+.pestanas button{border:3px solid var(--borde);background:#fff;border-radius:999px;padding:12px 22px;font-weight:900;font-size:17px}
+.pestanas button[aria-selected=true]{background:var(--oscuro);border-color:var(--oscuro);color:#fff}
+.pestanas .ajustes{padding:12px 16px}
+
+.caja{background:#fff;border:3px solid var(--borde);border-radius:28px;padding:clamp(18px,2vw,30px);margin-bottom:22px}
+.caja h2{font-size:clamp(24px,2vw,32px)}
+.caja .sub{margin-bottom:16px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:22px}
+.ficha{background:#fff;border:3px solid var(--borde);border-radius:24px;padding:20px 22px}
+.ficha small{display:block;color:var(--suave);font-weight:800}
+.ficha b{display:block;font:900 clamp(32px,3vw,46px)/1.1 Fraunces,Georgia,serif;margin:6px 0 4px}
+.dos{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+
+/* alumnos */
+.alumnos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 18px;margin-top:10px}
+.alumno{display:flex;align-items:center;gap:10px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--crema2);display:grid;place-items:center;font-weight:900}
+.alumno input{padding:9px 12px;border-radius:12px}
+.candado{font-size:14px;color:var(--suave);margin-top:16px}
+.candado b{color:var(--tinta)}
+textarea{min-height:140px;resize:vertical}
+
+/* equipos */
+.equipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.equipo{border:3px solid var(--c);border-radius:22px;padding:14px;min-height:120px}
+.equipo h3{font:900 18px Nunito,sans-serif;color:#fff;background:var(--c);display:inline-block;padding:5px 16px;border-radius:999px;margin-bottom:10px}
+.equipo ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.equipo li{display:flex;align-items:center;gap:8px}
+.equipo li select{width:auto;padding:4px 8px;border-radius:10px;border-width:2px;font-size:14px;margin-left:auto}
+
+/* resultados */
+.leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+.leyenda span{display:flex;align-items:center;gap:6px}
+.leyenda i{width:14px;height:14px;border-radius:4px}
+.grafica .juego{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:2px solid var(--crema2)}
+.grafica .juego:first-child{border-top:0}
+.grafica .nombre{display:flex;align-items:center;gap:8px;font-weight:900}
+.grafica .nombre img{width:34px;height:34px}
+.barras{display:flex;flex-direction:column;gap:2px}
+.barra{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900}
+.barra i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.cuesta{list-style:none;margin:0;padding:0}
+.cuesta li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid var(--crema2)}
+.cuesta small{color:var(--suave)}
+.cuesta b{font:900 22px Fraunces,Georgia,serif;color:var(--naranja2)}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);text-align:left;padding:10px 8px;border-bottom:3px solid var(--crema2)}
+td{padding:10px 8px;border-bottom:2px solid var(--crema2)}
+.puntos{display:flex;gap:4px}
+.puntos button{width:24px;height:24px;border-radius:6px;border:0;background:var(--crema2);padding:0}
+.puntos button.on1{background:var(--c4)}
+.puntos button.on2{background:var(--verde)}
+.puntos button.on3{background:var(--verde)}
+.chip{display:inline-block;color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:900}
+.tabla-scroll{overflow-x:auto}
+
+dialog{border:0;border-radius:28px;padding:28px;width:min(92vw,440px);box-shadow:0 20px 60px rgba(40,20,0,.25)}
+dialog::backdrop{background:rgba(43,33,24,.45)}
+dialog h2{font-size:28px}
+dialog .botones{display:flex;gap:12px;justify-content:flex-end;margin-top:22px}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--oscuro);color:#fff;padding:12px 22px;border-radius:999px;font-weight:900;z-index:9}
+
+@media (max-width:900px){
+ .panel{grid-template-columns:1fr}
+ .lado{position:static;height:auto;border-right:0;border-bottom:3px solid var(--borde)}
+ .dos{grid-template-columns:1fr}
+ .grafica .juego{grid-template-columns:1fr}
+}
+.equipo li .nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.fichas{grid-template-columns:1fr 1fr;gap:12px}.ficha{padding:14px}.cab h1{font-size:40px}}
