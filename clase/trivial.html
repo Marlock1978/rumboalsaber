@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>El tablero del saber · Juegos de clase</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos.css">
+<style>
+/* El tablero del saber (Andrés, 13-12): tablero por materias, dado que rueda por la pantalla y quesitos para ganar */
+.juego{flex:1;display:flex;flex-direction:row;gap:clamp(16px,2vw,40px);min-height:0;align-items:stretch}
+.tablero{position:relative;flex:none;height:100%;aspect-ratio:1;max-width:62vw;align-self:center}
+.tablero svg.rueda{width:100%;height:100%;display:block;overflow:visible}
+.tablero .cas{transition:filter .3s}
+.tablero .cas.dest{animation:late 1s ease-in-out infinite;cursor:pointer}
+.tablero .cas.dest rect:first-child{stroke:#fff;stroke-width:.14}
+.tablero .cas.dest+.cas,.tablero .cas{paint-order:stroke}
+@keyframes late{50%{filter:brightness(1.35) drop-shadow(0 0 14px #fff)}}
+.ficha{position:absolute;width:var(--fs,64px)!important;height:var(--fs,64px)!important;margin:calc(var(--fs,64px)/-2) 0 0 calc(var(--fs,64px)/-2);transition:left .22s ease-out,top .22s ease-out;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.ficha.va{z-index:5}
+.ficha svg,.ficha img,.ficha>*{width:100%!important;height:100%!important}
+.centro{position:relative;min-height:clamp(96px,13vh,150px);padding:clamp(8px,1vh,14px) clamp(12px,1.2vw,20px);border:3px solid var(--borde);border-radius:22px;background:#fff;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(6px,1vh,14px);text-align:center;z-index:2}
+.centro .quien{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:900;font-size:clamp(17px,1.5vw,28px);line-height:1.1;max-width:92%}
+.centro .quien i>svg,.team i>svg{width:100%!important;height:100%!important}
+.centro .quien i{flex:none;width:clamp(56px,5vw,92px);height:clamp(56px,5vw,92px)}
+.centro .bt{min-height:clamp(62px,7vh,86px);padding:0 clamp(18px,1.6vw,32px);font-size:clamp(19px,1.6vw,30px)}
+.centro .msj{font-weight:900;font-size:clamp(16px,1.3vw,24px);color:var(--suave);max-width:86%}
+.lado{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,16px);overflow:auto;padding:4px 4px 10px}
+.lado h2{font-size:clamp(22px,1.8vw,34px)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px}
+.leyenda span{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(15px,1.1vw,20px)}
+.leyenda i{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center}
+.leyenda i .ia{width:30px;height:30px;background:#fff;border-radius:50%;padding:2px}
+img.im{width:40px;height:40px;flex:none}
+.preg .cab img.ic{width:clamp(48px,4vw,72px);height:clamp(48px,4vw,72px);background:#fff;border-radius:50%;padding:4px;flex:none}
+.team{display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:clamp(6px,.8vh,12px) clamp(10px,1vw,18px);border:3px solid var(--borde);border-radius:22px;background:#fff;transition:transform .3s var(--sal),border-color .3s}
+.team.turno{border-color:var(--ce);box-shadow:0 0 0 4px var(--ce);transform:scale(1.02)}
+.team i{flex:none;width:clamp(52px,4.4vw,90px);height:clamp(52px,4.4vw,90px)}
+.team .nom{flex:1;min-width:0;font-weight:900;font-size:clamp(18px,1.6vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .nom small{display:block;font-size:clamp(14px,1.1vw,20px);color:var(--suave)}
+.team svg.qs{flex:none;width:clamp(64px,5.4vw,110px);height:clamp(64px,5.4vw,110px)}
+#teams{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.4vh,18px)}
+#teams .team{flex:1;max-height:150px}
+.lado .pie{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+/* dado 3D que rueda por toda la pantalla */
+.mesa{position:fixed;inset:0;z-index:40;pointer-events:none}
+.dado{position:absolute;left:0;top:0;width:var(--d);height:var(--d);perspective:900px}
+.dado .cubo{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.dado .cara{position:absolute;inset:0;border-radius:18%;background:radial-gradient(circle at 30% 25%,#fff,#f4eee4 60%,#e6dccb);box-shadow:inset 0 0 0 3px #e2d5bf,inset 0 -6px 12px rgba(120,80,40,.15);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%}
+.dado .cara b{width:72%;height:72%;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a4636,#20150d);visibility:hidden}
+.dado .cara.c1 b{background:radial-gradient(circle at 35% 30%,#f07a4a,#b8401a)}
+.dado .sombra{position:absolute;left:8%;right:8%;bottom:-12%;height:18%;border-radius:50%;background:rgba(40,25,10,.28);filter:blur(6px)}
+.dado .num{position:absolute;left:50%;top:-34%;transform:translateX(-50%);font-family:Fraunces,Georgia,serif;font-weight:900;font-size:calc(var(--d)*.42);color:var(--naranja);text-shadow:0 3px 0 #fff;opacity:0}
+/* pregunta */
+.velo{position:fixed;inset:0;z-index:30;background:rgba(40,28,18,.55);display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,40px)}
+.preg{width:min(1500px,100%);max-height:100%;overflow:auto;background:var(--crema);border-radius:32px;border:6px solid var(--ac);display:flex;flex-direction:column;gap:clamp(12px,1.8vh,24px);padding:0 0 clamp(16px,2vw,32px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.preg .cab{display:flex;align-items:center;gap:16px;padding:clamp(12px,1.4vw,22px) clamp(18px,2vw,34px);background:var(--ac);color:#fff;font-weight:900;font-size:clamp(20px,1.7vw,32px)}
+.preg .cab .esp{flex:1}
+.preg .cab .q{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ac);border-radius:999px;padding:6px 16px;font-size:clamp(16px,1.2vw,22px)}
+.preg .cuerpo{padding:0 clamp(18px,2vw,34px);display:flex;flex-direction:column;gap:clamp(12px,1.8vh,24px)}
+.preg .enun{display:flex;align-items:center;gap:24px}
+.preg .enun h1{flex:1;font-size:clamp(28px,2.8vw,56px);line-height:1.1}
+.preg .pie{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.preg .pie .aviso{margin-right:auto;font-size:clamp(18px,1.4vw,26px)}
+.inicio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,28px);text-align:center;overflow:auto}
+.inicio h1{font-size:clamp(44px,4.6vw,90px)}.inicio p{font-size:clamp(19px,1.45vw,27px);color:var(--suave);max-width:980px}
+.opc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.opc b{font-weight:900;font-size:clamp(18px,1.3vw,24px);margin-right:6px}
+.opc button{min-height:62px;padding:0 22px;border-radius:999px;border:3px solid var(--borde);background:#fff;font-weight:900;font-size:clamp(17px,1.25vw,23px);display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 0 #e3d4bb}
+.opc button i{width:18px;height:18px;border-radius:5px;display:inline-block}
+.opc button.on{background:var(--oscuro);color:#fff;border-color:var(--oscuro);box-shadow:0 4px 0 #000}
+.opc button.mat.on{background:var(--ca);border-color:var(--ca);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.opc button.mat.on i{background:#fff!important}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ body{overflow:auto}.app{height:auto;min-height:100vh}
+ .juego{flex-direction:column}.tablero{height:auto;width:min(100%,92vh);max-width:none}
+ .lado{overflow:visible}}
+</style></head><body>
+<div class="app">
+ <div class="barra"><a href="index.html"><button class="volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Juegos</span></button></a><span class="k" id="kk">El tablero del saber</span><span class="esp"></span><span class="chip" id="cont"></span></div>
+ <div class="juego" id="j"></div>
+</div>
+<div class="mesa" id="mesa"></div>
+<script src="mascotas.js"></script>
+<script src="banco/banco-4.js"></script>
+<script src="banco/banco-4-ca.js"></script>
+<script src="juegos.js"></script>
+<script>
+J.juegoId="trivial";
+const c=J.config(), KEY="juegos:trivial:partida";
+// partida guardada en este aparato (Andrés, 13-12: «el avance se quede guardado si se sale del juego para continuar otro día»)
+let GUARD=null;try{GUARD=JSON.parse(localStorage.getItem(KEY)||"null");if(GUARD&&(GUARD.v!==2||GUARD.curso!==c.curso||!Array.isArray(GUARD.eq)))GUARD=null;}catch(e){GUARD=null;}
+let EQ=J.equiposDe(c).map(e=>Object.assign({pos:0,qs:[]},e));
+const ca=()=>J.idioma()==="ca", L=(es,cat)=>ca()?cat:es;
+const j=document.getElementById("j"), cont=document.getElementById("cont"), mesa=document.getElementById("mesa"), $=id=>document.getElementById(id);
+document.head.insertAdjacentHTML("beforeend","<style>"+J.estiloResultados+"</style>");
+const COL={mates:"#2b6fcf",llengua:"#d9661f",medi:"#1f8a70",angles:"#7a4fc4",catala:"#c8323c"};
+const CORTO={mates:["Matemáticas","Matemàtiques"],llengua:["Lengua","Llengua"],medi:["Ciencias","Ciències"],angles:["Inglés","Anglès"],catala:["Catalán","Català"]};
+const b=J.curso(c), AREAS=(b?b.areas:[]).filter(a=>COL[a.id]);
+const nomA=id=>CORTO[id]?CORTO[id][ca()?1:0]:id;
+// iconos de vinilo de cada asignatura (Andrés, 13-12: «ponle iconos a cada asignatura»)
+const ICO=id=>`img/juegos/mat-${id}.webp`, icoH=(id,c)=>`<img class="${c||"ia"}" src="${ICO(id)}" alt="">`;
+// materias en juego (el catalán, solo si la entrada está en catalán) y quesitos para ganar
+let MAT=AREAS.map(a=>a.id).filter(id=>id!=="catala"||ca()), META=0, TAB=[], N=0, POOL={}, USADAS={}, ultOk=-1, turno=0, tiradas=0, ocupado=false, fallos=[], FASE={f:"tirar"};
+try{const g=JSON.parse(localStorage.getItem("juegos:trivial")||"{}");if(Array.isArray(g.mat)){const m=g.mat.filter(id=>AREAS.some(a=>a.id===id));if(m.length>=2)MAT=m;}if(g.meta)META=g.meta;}catch(e){}
+
+/* ---------- sonidos: dado de madera (Web Audio, sin archivos) ---------- */
+let AC=null;const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;};
+let RB=null;function rbuf(x){if(!RB){RB=x.createBuffer(1,x.sampleRate*.5,x.sampleRate);const d=RB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}return RB;}
+// golpe del dado contra la madera: chasquido seco + cuerpo grave de la mesa
+function golpe(fuerza,t0){if(!J.sonido())return;const x=ac();if(!x)return;const t=x.currentTime+(t0||0),v=Math.max(.05,Math.min(1,fuerza));
+ const s=x.createBufferSource();s.buffer=rbuf(x);const bp=x.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1700+Math.random()*900;bp.Q.value=1.4;
+ const g=x.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9*v,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.07);
+ s.connect(bp);bp.connect(g);g.connect(x.destination);s.start(t,Math.random()*.3,.09);
+ const o=x.createOscillator(),og=x.createGain();o.type="sine";o.frequency.setValueAtTime(170+Math.random()*40,t);o.frequency.exponentialRampToValueAtTime(95,t+.12);
+ og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.55*v,t+.004);og.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(og);og.connect(x.destination);o.start(t);o.stop(t+.2);
+ const k=x.createOscillator(),kg=x.createGain();k.type="triangle";k.frequency.value=780+Math.random()*260;kg.gain.setValueAtTime(.12*v,t);kg.gain.exponentialRampToValueAtTime(.001,t+.05);k.connect(kg);kg.connect(x.destination);k.start(t);k.stop(t+.06);}
+// rodando: muchos golpecitos flojos seguidos
+function rueda(dur,t0){for(let k=0,t=0;t<dur;k++){t+=.045+Math.random()*.05;golpe(.14+Math.random()*.12*(1-t/dur),(t0||0)+t);}}
+function paso(){if(!J.sonido())return;golpe(.22);}
+
+/* ---------- tablero cuadrado de cajas (Andrés, 13-12) ---------- */
+// 32 casillas alrededor: 9 por lado con las esquinas grandes. Salida arriba a la izquierda, «tira otra vez» en las otras esquinas,
+// un quesito por materia repartido por el tablero y el resto de casillas de color, las mismas de cada materia, barajadas en cada partida
+// sin dos iguales juntas (así el tablero nunca es el mismo).
+const LADO=9, NT=4*(LADO-1), ESQ=[0,8,16,24], G=10.3; // unidades: esquinas 1,5 × 1,5; cajas 1 × 1,5
+// Atajos (Andrés, 13-12): dos carriles por dentro unen norte-sur y este-oeste y se cruzan en el centro.
+// El centro es la salida y la meta: se empieza ahí y, con todos los quesitos, se gana al volver.
+const HUB=32, BRAZO=3, CRUCES=[4,12,20,28]; // casillas del borde donde empieza cada carril (N, E, S, O)
+const arm=(a,k)=>33+a*BRAZO+k; // k=0 junto al borde … k=2 junto al centro
+function montaTablero(){const K=MAT.length;N=NT;
+ const QP=[];for(let k=0;k<K;k++){let q=Math.round(4+k*NT/K)%NT;while(ESQ.includes(q)||QP.includes(q))q=(q+1)%NT;QP.push(q);}
+ const libres=[...Array(NT).keys()].filter(i=>!ESQ.includes(i)&&!QP.includes(i)).concat([...Array(4*BRAZO).keys()].map(k=>33+k));
+ for(let intento=0;intento<600;intento++){TAB=Array(33+4*BRAZO).fill(null);
+  ESQ.forEach(e=>TAB[e]={t:"otra"});QP.forEach((q,k)=>TAB[q]={t:"queso",a:MAT[k]});TAB[HUB]={t:"centro"};
+  // reparto: casilla a casilla, la materia que menos sale de las que no tiene al lado
+  const cuenta={};MAT.forEach(m=>cuenta[m]=0);let ok=true;
+  for(const x of J.barajar(libres.slice())){const veto=new Set(vecinos(x).map(v=>TAB[v]&&TAB[v].a).filter(Boolean));
+   const posibles=J.barajar(MAT.filter(m=>!veto.has(m)));if(!posibles.length){ok=false;break;}
+   posibles.sort((m1,m2)=>cuenta[m1]-cuenta[m2]);TAB[x]={t:"area",a:posibles[0]};cuenta[posibles[0]]++;}
+  if(ok&&TAB.every((t,i)=>!t.a||vecinos(i).every(v=>TAB[v].a!==t.a)))break;}
+ if(!META||META>K)META=K;}
+function vecinos(i){if(i<NT){const v=[(i+1)%NT,(i-1+NT)%NT],a=CRUCES.indexOf(i);if(a>=0)v.push(arm(a,0));return v;}
+ if(i===HUB)return [0,1,2,3].map(a=>arm(a,BRAZO-1));
+ const a=Math.floor((i-33)/BRAZO),k=(i-33)%BRAZO;return [k===0?CRUCES[a]:arm(a,k-1),k===BRAZO-1?HUB:arm(a,k+1)];}
+// destinos con el número exacto del dado, sin dar marcha atrás; con todos los quesitos, el centro vale aunque sobren puntos
+function caminos(p,n,meta){const R=new Map();
+ (function ve(x,prev,cam){if(cam.length===n){if(!R.has(x))R.set(x,cam);return;}
+  for(const v of vecinos(x)){if(v===prev)continue;const c2=cam.concat(v);if(v===HUB&&meta){if(!R.has(HUB))R.set(HUB,c2);continue;}ve(v,x,c2);}})(p,-1,[]);
+ return R;}
+function caja(i){const u=1.5,LB=(4.25-1.5)/BRAZO;
+ if(i===HUB)return [4.25,4.25,1.5,1.5];
+ if(i>HUB){const a=Math.floor((i-33)/BRAZO),k=(i-33)%BRAZO;
+  if(a===0)return [4.5,1.5+k*LB,1,LB];if(a===1)return [8.5-(k+1)*LB,4.5,LB,1];if(a===2)return [4.5,8.5-(k+1)*LB,1,LB];return [1.5+k*LB,4.5,LB,1];}
+ if(i===0)return [0,0,u,u];if(i===8)return [8.5,0,u,u];if(i===16)return [8.5,8.5,u,u];if(i===24)return [0,8.5,u,u];
+ if(i<8)return [u+(i-1),0,1,u];if(i<16)return [8.5,u+(i-9),u,1];if(i<24)return [8.5-(i-16),8.5,1,u];return [0,8.5-(i-24),u,1];}
+function centroCas(i){const [x,y,w,h]=caja(i);return [x+w/2,y+h/2];}
+const xy=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+function quesito(cx,cy,r,col,a){const a0=a-.5,a1=a+.5,[x0,y0]=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)],[x1,y1]=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)];
+ return `<path d="M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z" fill="${col}" stroke="#fff" stroke-width="${r*.12}" stroke-linejoin="round"/>`;}
+function dadito(x,y,r,rot){let s=`<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.3}" fill="#fff" stroke="#5a3418" stroke-width=".035"/>`;
+ for(const [dx,dy] of [[-.45,-.45],[0,0],[.45,.45]])s+=`<circle cx="${x+dx*r}" cy="${y+dy*r}" r="${r*.17}" fill="#3a2a1e"/>`;return s+`</g>`;}
+function svgTablero(){let s=`<svg class="rueda" viewBox="-.15 -.15 ${G} ${G}" aria-label="${L("Tablero","Tauler")}">
+ <defs><linearGradient id="bri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="mad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e6cb"/><stop offset="1" stop-color="#e6cca5"/></linearGradient></defs>
+ <rect x="-.15" y="-.15" width="${G}" height="${G}" rx=".35" fill="#7a4a26"/><rect x="-.05" y="-.05" width="10.1" height="10.1" rx=".28" fill="#5a3418"/>
+ <rect x="1.5" y="1.5" width="7" height="7" fill="url(#mad)"/>`;
+ TAB.forEach((t,i)=>{const [x,y,w,h]=caja(i),m=.05,f=t.a?(t.t==="queso"?"#fff":COL[t.a]):t.t==="centro"?"#fff3d6":"#fffaf1";
+  s+=`<g class="cas" data-c="${i}"><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="${f}" stroke="${t.t==="queso"?COL[t.a]:t.t==="centro"?"#e8a20f":"#5a3418"}" stroke-width="${t.t==="queso"||t.t==="centro"?.1:.035}"/><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="url(#bri)"/>`;
+  const [cx,cy]=centroCas(i),mn=Math.min(w,h);
+  if(t.t==="area"){const r=mn*.36;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".9"/><image href="${ICO(t.a)}" x="${cx-r*.92}" y="${cy-r*.92}" width="${r*1.84}" height="${r*1.84}"/>`;}
+  if(t.t==="queso"){s+=`<circle cx="${cx}" cy="${cy}" r=".4" fill="${COL[t.a]}" opacity=".14"/>`+quesito(cx,cy+.3,.34,COL[t.a],-Math.PI/2)+`<image href="${ICO(t.a)}" x="${cx-.36}" y="${cy-.56}" width=".72" height=".72"/>`;}
+  else if(t.t==="otra")s+=dadito(cx-.2,cy-.15,.26,-14)+dadito(cx+.22,cy+.2,.26,12);
+  else if(t.t==="centro")s+=`<path transform="translate(${cx} ${cy-.2}) scale(.36)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#e8a20f" stroke="#a86d0a" stroke-width=".08"/><text x="${cx}" y="${cy+.42}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size=".2" fill="#7a4a26">${L("SALIDA · META","SORTIDA · META")}</text>`;
+  else if(t.t==="salida")s+=`<path transform="translate(${cx} ${cy-.18}) scale(.42)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#e8a20f" stroke="#a86d0a" stroke-width=".08"/><text x="${cx}" y="${cy+.5}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size=".27" fill="#7a4a26">${L("SALIDA","SORTIDA")}</text>`;
+  s+=`</g>`;});
+ return s+`</svg>`;}
+
+/* ---------- guardar la partida ---------- */
+function guarda(o){o=o||{};try{localStorage.setItem(KEY,JSON.stringify({v:2,t:Date.now(),curso:c.curso,idioma:J.idioma(),MAT,META,TAB,turno:o.turno??turno,tiradas:o.tiradas??tiradas,FASE,fallos:fallos.slice(-20),marca:J.marca,ultOk,
+ usadas:USADAS,eq:EQ.map(e=>({nombre:e.nombre,col:e.col,masc:e.masc,propio:!!e.propio,pos:e.pos,qs:e.qs,pts:e.pts}))}));}catch(e){}}
+function borra(){try{localStorage.removeItem(KEY);}catch(e){}GUARD=null;}
+// preguntas ya salidas: se guardan por materia y no se repiten hasta que se acaban todas (también entre días)
+try{USADAS=JSON.parse(localStorage.getItem("juegos:trivial:usadas")||"{}")||{};}catch(e){USADAS={};}
+const guardaUsadas=()=>{try{localStorage.setItem("juegos:trivial:usadas",JSON.stringify(USADAS));}catch(e){}};
+
+/* ---------- quesitos de cada equipo ---------- */
+function rueditaQS(e){const K=MAT.length;let s=`<svg class="qs" viewBox="-1.1 -1.1 2.2 2.2"><circle r="1.05" fill="#fff" stroke="#5a3418" stroke-width=".08"/>`;
+ MAT.forEach((a,k)=>{const a0=(k/K)*Math.PI*2-Math.PI/2,a1=((k+1)/K)*Math.PI*2-Math.PI/2,r=.92,[x0,y0]=xy(r,a0),[x1,y1]=xy(r,a1),tiene=e.qs.includes(a);
+  s+=`<path d="M0 0L${x0} ${y0}A${r} ${r} 0 ${K===1?1:0} 1 ${x1} ${y1}Z" fill="${tiene?COL[a]:"#f1e8da"}" stroke="#fff" stroke-width=".07" ${tiene?"":`stroke-dasharray=".1 .06"`}/>`;});
+ return s+`</svg>`;}
+
+/* ---------- portada ---------- */
+function inicio(){cont.textContent="";
+ if(AREAS.length<2){j.innerHTML=`<div class="inicio"><h1>${L("No hay preguntas","No hi ha preguntes")}</h1><p>${L("Este juego usa las preguntas del curso. Elige un curso en la entrada.","Aquest joc fa servir les preguntes del curs. Tria un curs a l'entrada.")}</p><a href="index.html"><button class="bt">${L("Volver","Tornar")}</button></a></div>`;return;}
+ if(GUARD){const g=GUARD,d=new Date(g.t),fecha=d.toLocaleDateString(ca()?"ca-ES":"es-ES",{weekday:"long",day:"numeric",month:"long"});
+  j.innerHTML=`<div class="inicio"><h1>${L("El tablero del saber","El tauler del saber")}</h1>
+   <p>${L("Hay una partida guardada del ","Hi ha una partida desada del ")}${fecha}. ${L("¿Seguimos donde la dejasteis?","Continuem on la vau deixar?")}</p>
+   <div class="equipos" style="margin-top:4px">${g.eq.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 150"></i><div class="pl" style="background:${e.col}">${e.nombre} · <b>${e.qs.length}</b> ${L("quesitos","formatgets")}</div></div>`).join("")}</div>
+   <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center"><button class="bt" id="sigue">${L("Continuar la partida","Continuar la partida")}</button><button class="bt sec" id="nueva">${L("Empezar una nueva","Començar-ne una de nova")}</button></div></div>`;
+  J.pinta(j);$("sigue").onclick=continua;$("nueva").onclick=()=>{borra();inicio();};return;}
+ const pinta=()=>{if(META>MAT.length)META=MAT.length;
+  j.innerHTML=`<div class="inicio"><h1>${L("El tablero del saber","El tauler del saber")}</h1>
+  <p>${L("Por turnos, cada equipo tira el dado y elige hacia dónde moverse. La casilla dice de qué materia es la pregunta. Si acierta en una casilla de quesito, lo gana. Todos salen del centro y, con los quesitos, gana el primer equipo que vuelve a él. Los carriles de dentro son atajos.","Per torns, cada equip tira el dau i tria cap a on es mou. La casella diu de quina matèria és la pregunta. Si encerta en una casella de formatget, el guanya. Tots surten del centre i, amb els formatgets, guanya el primer equip que hi torna. Els carrils de dins són dreceres.")}</p>
+  <div class="opc" id="om"><b>${L("Materias:","Matèries:")}</b>${AREAS.map(a=>`<button class="mat${MAT.includes(a.id)?" on":""}" data-a="${a.id}" style="--ca:${COL[a.id]}">${icoH(a.id,"im")}${nomA(a.id)}</button>`).join("")}</div>
+  <div class="opc" id="oq"><b>${L("Quesitos para ganar:","Formatgets per guanyar:")}</b>${[3,4,5].filter(n=>n<MAT.length).map(n=>`<button data-q="${n}" class="${META===n?"on":""}">${n}</button>`).join("")}<button data-q="${MAT.length}" class="${!META||META>=MAT.length?"on":""}">${L("Todos","Tots")} (${MAT.length})</button></div>
+  <div class="equipos" style="margin-top:4px">${EQ.map(e=>`<div class="eq"><i data-m="${e.masc} feliz 150"></i><div class="pl" style="background:${e.col}">${e.nombre}</div></div>`).join("")}</div>
+  <button class="bt" id="go">${L("Empezar","Començar")}</button></div>`;
+  J.pinta(j);J.ponAlumnos&&J.ponAlumnos(j);
+  j.querySelectorAll("#om button").forEach(x=>x.onclick=()=>{const a=x.dataset.a,i=MAT.indexOf(a);if(i>=0){if(MAT.length>2)MAT.splice(i,1);}else MAT=AREAS.map(z=>z.id).filter(id=>id===a||MAT.includes(id));J.son&&J.son("click");pinta();});
+  j.querySelectorAll("#oq button").forEach(x=>x.onclick=()=>{META=+x.dataset.q;J.son&&J.son("click");pinta();});
+  $("go").onclick=empieza;};
+ pinta();}
+function empieza(){localStorage.setItem("juegos:trivial",JSON.stringify({mat:MAT,meta:META}));
+ if(!META||META>MAT.length)META=MAT.length;montaTablero();
+ J.nuevaPartida();EQ.forEach(e=>{e.pos=HUB;e.qs=[];e.pts=0;});turno=0;tiradas=0;fallos=[];FASE={f:"tirar"};
+ pantalla();turnoNuevo();}
+function continua(){const g=GUARD;MAT=g.MAT;META=g.META;TAB=g.TAB;N=TAB.length;turno=g.turno%g.eq.length;tiradas=g.tiradas|0;fallos=g.fallos||[];ultOk=g.ultOk??-1;
+ EQ=g.eq.map(e=>Object.assign({},e));J.nuevaPartida();J.marca=Array.isArray(g.marca)?g.marca:[];
+ pantalla();const F=g.FASE||{f:"tirar"};
+ if(F.f==="pregunta"&&TAB[F.d]&&TAB[F.d].a){turnoNuevo(tiradas>0);ocupado=true;pregunta(TAB[F.d].a,!!F.q,F.d);}else turnoNuevo(tiradas>0);}
+function pantalla(){
+ j.innerHTML=`<div class="tablero" id="tab">${svgTablero()}${EQ.map((e,i)=>`<i class="ficha" id="f${i}" data-m="${e.masc} feliz 120"></i>`).join("")}</div>
+  <div class="lado"><div class="centro" id="cen"></div><div class="leyenda">${MAT.map(a=>`<span><i style="background:${COL[a]}">${icoH(a)}</i>${nomA(a)}</span>`).join("")}<span><i style="background:#fff;border:2px solid #5a3418"></i>${L("Tira otra vez","Torna a tirar")}</span><span><i style="background:#fff3d6;border:2px solid #e8a20f"></i>${L("Centro: salida y meta","Centre: sortida i meta")}</span></div>
+   <div id="teams"></div>
+   <div class="pie"><button class="bt sec" id="acaba">${L("Terminar la partida","Acabar la partida")}</button></div></div>`;
+ J.pinta(j);$("acaba").onclick=()=>{if(!ocupado)fin();};
+ j.querySelectorAll(".cas").forEach(g=>g.onclick=()=>{if(g.classList.contains("dest"))elige(+g.dataset.c);});
+ equipos();colocaFichas();addEventListener("resize",colocaFichas);}
+function equipos(){$("teams").innerHTML=EQ.map((e,i)=>`<div class="team${i===turno?" turno":""}" style="--ce:${e.col}"><i data-m="${e.masc} ${i===turno?"pensando":"feliz"} 90"></i><div class="nom" style="color:${e.col}">${e.nombre}<small>${e.qs.length} / ${META} ${L("quesitos","formatgets")}</small></div>${rueditaQS(e)}</div>`).join("");J.pinta($("teams"));}
+function colocaFichas(){const t=$("tab");if(!t)return;const W=t.clientWidth,k1=W/G,grupos={};EQ.forEach((e,i)=>(grupos[e.pos]=grupos[e.pos]||[]).push(i));
+ for(const [p,l] of Object.entries(grupos)){const [cx,cy]=centroCas(+p),[,,bw,bh]=caja(+p),n=l.length,fs=Math.round(k1*(n>4?.5:n>2?.6:n>1?.72:.95));
+  const col=n>4?3:2,nf=Math.ceil(n/col),u=fs*.78/k1,horiz=bw>=bh; // en las cajas de los lados, las fichas se reparten a lo largo
+  l.forEach((i,k)=>{const f=$("f"+i);if(!f)return;let dx=0,dy=0;
+   if(n>1){const fila=Math.floor(k/col),cl=k%col,a=(cl-(Math.min(col,n-fila*col)-1)/2)*u,b=(fila-(nf-1)/2)*u;if(horiz){dx=a;dy=b;}else{dx=b;dy=a;}}
+   f.style.setProperty("--fs",fs+"px");f.style.left=((cx+dx+.15)/G*100)+"%";f.style.top=((cy+dy+.15)/G*100)+"%";});}}
+
+/* ---------- turno ---------- */
+function turnoNuevo(extra){const e=EQ[turno];ocupado=false;cont.textContent=e.nombre;equipos();FASE={f:"tirar"};guarda();
+ $("cen").innerHTML=`<div class="quien"><i data-m="${e.masc} ${extra?"super":"pensando"} 120"></i><span style="color:${e.col}">${extra?L("¡Otra vez!","Una altra vegada!")+"<br>":""}${J.turno("juegan",e)}</span></div>
+  <button class="bt" id="tira">🎲 ${L("Tirar el dado","Tirar el dau")}</button>`;
+ J.pinta($("cen"));J.entra($("cen").firstChild);$("tira").onclick=tirar;}
+function tirar(){if(ocupado)return;ocupado=true;ac();$("tira").disabled=true;const v=1+Math.floor(Math.random()*6);
+ dado(v,()=>{$("cen").innerHTML=`<div class="quien"><span style="font-family:Fraunces,Georgia,serif;font-size:clamp(46px,4.4vw,84px);color:${EQ[turno].col}">${v}</span></div><div class="msj">${L("Tocad la casilla a la que queréis ir.","Toqueu la casella on voleu anar.")}</div>`;
+  const e=EQ[turno];CAM=caminos(e.pos,v,e.qs.length>=META);
+  if(e.qs.length>=META&&CAM.has(HUB))$("cen").insertAdjacentHTML("beforeend",`<div class="msj" style="color:var(--verde)">${L("¡Podéis llegar al centro y ganar!","Podeu arribar al centre i guanyar!")}</div>`);
+  [...CAM.keys()].forEach(d=>{const g=j.querySelector(`.cas[data-c="${d}"]`);g.classList.add("dest");g.parentNode.appendChild(g);});ocupado=false;tirada=v;});}
+let CAM=new Map();
+let tirada=0;
+function elige(d){if(ocupado||!CAM.has(d))return;ocupado=true;j.querySelectorAll(".cas.dest").forEach(g=>g.classList.remove("dest"));
+ const e=EQ[turno],cam=CAM.get(d),f=$("f"+turno);f.classList.add("va");J.reac(f,"felicita",{cara:"super"});
+ let k=0;(function salta(){if(k>=cam.length){f.classList.remove("va");setTimeout(()=>cae(d),250);return;}e.pos=cam[k++];colocaFichas();paso();setTimeout(salta,260);})();}
+function cae(d){const t=TAB[d],e=EQ[turno];
+ if(t.t==="centro"&&e.qs.length>=META){J.son&&J.son("genial");fin();return;}
+ if(t.t==="otra"||t.t==="centro"){J.son&&J.son("salto");turnoNuevo(true);return;}
+ pregunta(t.a,t.t==="queso"&&!e.qs.includes(t.a),d);}
+
+/* ---------- pregunta ---------- */
+// pregunta al azar de la materia que aún no haya salido; si ya salieron todas, se empieza la vuelta otra vez
+function saca(a){let todas=J.preguntas(Object.assign({},c,{set:"banco",area:a,tema:"todos"}));
+ // fuera las de «Escucha…»: aquí no suena ninguna voz
+ todas=todas.filter(q=>!/^(escucha|escolta|listen)/i.test(String(q.p).trim()));if(!todas.length)return null;
+ const u=new Set(USADAS[a]||[]);let quedan=todas.filter(q=>!u.has(q.p));
+ if(!quedan.length){USADAS[a]=[];quedan=todas;}
+ const q=quedan[Math.floor(Math.random()*quedan.length)];(USADAS[a]=USADAS[a]||[]).push(q.p);guardaUsadas();
+ // la respuesta buena no cae en el mismo sitio que en la pregunta anterior
+ if(q.ops.length>1&&q.ok===ultOk){const buena=q.ops[q.ok],otras=q.ops.filter((x,i)=>i!==q.ok),pos=J.barajar([...Array(q.ops.length).keys()].filter(i=>i!==ultOk))[0];otras.splice(pos,0,buena);q.ops=otras;q.ok=pos;}
+ ultOk=q.ok;return q;}
+function pregunta(a,esQueso,d){const q=saca(a),e=EQ[turno];FASE={f:"pregunta",d,q:esQueso};guarda();
+ if(!q){siguiente(false);return;}
+ const v=document.createElement("div");v.className="velo";v.style.setProperty("--ac",COL[a]);
+ v.innerHTML=`<div class="preg"><div class="cab">${icoH(a,"ic")}<span>${nomA(a)}</span><span class="esp"></span>${esQueso?`<span class="q"><svg width="26" height="26" viewBox="-1 -1 2 2">${quesito(0,.25,1,COL[a],-Math.PI/2)}</svg>${L("¡Pregunta de quesito!","Pregunta de formatget!")}</span>`:""}</div>
+  <div class="cuerpo"><div class="turno"><span class="pt" style="background:${e.col}"></span>${J.turno("contestan",e)}</div>
+  <div class="enun"><h1>${q.p}</h1><div class="reloj" id="rl"></div></div><div class="resps" id="rs"></div><div class="pie" id="pp"></div></div></div>`;
+ document.body.appendChild(v);J.entra(v.firstChild);
+ const rs=$("rs");let hecho=false;
+ const rl=J.reloj($("rl"),30,()=>contesta(-1));
+ J.respuestas(rs,q,i=>contesta(i));
+ function contesta(i){if(hecho)return;hecho=true;rl.parar();rs.querySelectorAll(".resp").forEach(x=>x.onclick=null);
+  const ok=i===q.ok;J.anota(turno,ok);J.marcaBuena(rs,q.ok);if(i>=0&&!ok)rs.querySelectorAll(".resp")[i].classList.add("apaga");
+  const pp=$("pp");
+  if(ok){e.pts+=1;J.son&&J.son("ok");
+   if(esQueso){e.qs.push(a);J.son&&J.son("genial");setTimeout(()=>J.purpurinaEn&&J.purpurinaEn([v.querySelector(".cab")]),100);}
+   tiradas++;
+   const gana=false,todos=esQueso&&e.qs.length>=META,otra=tiradas<3;
+   pp.innerHTML=`<span class="aviso" style="color:var(--verde)">${esQueso?L("¡Quesito para ","Formatget per a ")+e.nombre+"!":L("¡Correcto!","Correcte!")}${todos?" "+L("¡Ya los tenéis todos! Volved al centro para ganar.","Ja els teniu tots! Torneu al centre per guanyar."):""}${otra?" "+L("Volvéis a tirar.","Torneu a tirar."):""}</span><button class="bt" id="sg">${gana?L("¡Ver quién ha ganado!","Veure qui ha guanyat!"):otra?L("Tirar otra vez","Tornar a tirar"):L("Siguiente equipo","Següent equip")}${J.ICO.sig||""}</button>`;
+   $("sg").onclick=()=>{v.remove();equipos();if(gana){fin();return;}if(otra)turnoNuevo(true);else siguiente(true);};
+  }else{if(!fallos.includes(q.p))fallos.push(q.p);J.son&&J.son("err");
+   pp.innerHTML=`<span class="aviso">${i<0?L("Se acabó el tiempo. ","S'ha acabat el temps. "):""}${L("La respuesta buena era esta.","La resposta bona era aquesta.")}</span><button class="bt" id="sg">${L("Siguiente equipo","Següent equip")}${J.ICO.sig||""}</button>`;
+   $("sg").onclick=()=>{v.remove();siguiente(false);};}
+  // si se sale ahora, al volver juega quien toca: el mismo equipo si vuelve a tirar, el siguiente si no
+  FASE={f:"tirar"};const sigue=ok&&tiradas<3;guarda(sigue?{}:{turno:(turno+1)%EQ.length,tiradas:0});J.entra(pp);}}
+function siguiente(){tiradas=0;turno=(turno+1)%EQ.length;turnoNuevo(false);}
+
+/* ---------- dado ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+// cara → giro que la deja mirando a la pantalla
+const GIRO={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+const CARAS={1:"translateZ(calc(var(--d)/2))",2:"rotateY(90deg) translateZ(calc(var(--d)/2))",3:"rotateX(90deg) translateZ(calc(var(--d)/2))",4:"rotateX(-90deg) translateZ(calc(var(--d)/2))",5:"rotateY(-90deg) translateZ(calc(var(--d)/2))",6:"rotateY(180deg) translateZ(calc(var(--d)/2))"};
+function dado(v,alAcabar){mesa.innerHTML="";const W=innerWidth,H=innerHeight,D=Math.round(Math.max(90,Math.min(W,H)*.16));
+ const el=document.createElement("div");el.className="dado";el.style.setProperty("--d",D+"px");
+ el.innerHTML=`<div class="sombra"></div><div class="cubo">${[1,2,3,4,5,6].map(n=>`<div class="cara c${n}" style="transform:${CARAS[n]}">${[0,1,2,3,4,5,6,7,8].map(k=>`<b style="visibility:${PIPS[n].includes(k)?"visible":"hidden"}"></b>`).join("")}</div>`).join("")}</div><div class="num">${v}</div>`;
+ mesa.appendChild(el);const cubo=el.querySelector(".cubo"),sombra=el.querySelector(".sombra");
+ // destino: el centro del tablero
+ const t=$("tab").getBoundingClientRect(),fx=t.left+t.width/2-D/2,fy=t.top+t.height/2-D/2;
+ const desdeIzq=Math.random()<.5,x0=desdeIzq?-D*1.5:W+D*.5,y0=H*(.15+Math.random()*.25);
+ // 3 botes cada vez más bajos y un último tramo rodando
+ const P=[[x0,y0,0],[x0+(fx-x0)*.35,H*.72,1],[x0+(fx-x0)*.62,fy-H*.05,0],[x0+(fx-x0)*.8,fy+H*.08,1],[x0+(fx-x0)*.9,fy-D*.4,0],[fx+(desdeIzq?-1:1)*D*.15,fy,1],[fx,fy,1]];
+ const off=[0,.26,.44,.6,.72,.86,1],dur=1900;
+ el.animate(P.map((p,k)=>({transform:`translate(${p[0]}px,${p[1]}px)`,offset:off[k],easing:p[2]?"ease-out":"ease-in"})),{duration:dur,fill:"forwards"});
+ sombra.animate(P.map((p,k)=>({opacity:p[2]?.9:.35,transform:`scale(${p[2]?1:.7})`,offset:off[k]})),{duration:dur,fill:"forwards"});
+ const [gx,gy]=GIRO[v],vx=(desdeIzq?1:-1)*(720+360*Math.floor(Math.random()*2)),vy=(desdeIzq?1:-1)*(1080+360*Math.floor(Math.random()*2));
+ cubo.animate([{transform:`rotateX(${Math.random()*360}deg) rotateY(${Math.random()*360}deg) rotateZ(${Math.random()*90}deg)`},{transform:`rotateX(${gx+vx*.4}deg) rotateY(${gy+vy*.5}deg) rotateZ(40deg)`,offset:.45},{transform:`rotateX(${gx+vx}deg) rotateY(${gy+vy}deg) rotateZ(${(desdeIzq?1:-1)*8}deg)`,offset:.86,easing:"ease-out"},{transform:`rotateX(${gx}deg) rotateY(${gy}deg) rotateZ(0deg)`}],{duration:dur,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+ // sonido sincronizado con los botes
+ golpe(1,off[1]*dur/1000);golpe(.7,off[3]*dur/1000);golpe(.45,off[5]*dur/1000);rueda(.35,off[5]*dur/1000+.03);golpe(.2,dur/1000-.02);
+ setTimeout(()=>{el.querySelector(".num").animate([{opacity:0,transform:"translate(-50%,20px) scale(.6)"},{opacity:1,transform:"translate(-50%,0) scale(1)"}],{duration:450,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});J.son&&J.son("pop");},dur+60);
+ setTimeout(()=>{el.animate([{opacity:1,transform:`translate(${fx}px,${fy}px) scale(1)`},{opacity:0,transform:`translate(${fx}px,${fy}px) scale(.4)`}],{duration:400,fill:"forwards"}).onfinish=()=>mesa.innerHTML="";alAcabar();},dur+1100);}
+
+/* ---------- final ---------- */
+function fin(){borra();cont.textContent=L("Resultados","Resultats");removeEventListener("resize",colocaFichas);document.querySelectorAll(".velo").forEach(v=>v.remove());mesa.innerHTML="";
+ // manda quien ha llegado a la meta; después, quien tiene más quesitos
+ const meta=e=>e.pos===HUB&&e.qs.length>=META, res=EQ.map(e=>Object.assign({},e,{pts:e.qs.length*10+(meta(e)?5:0)}));
+ J.resultados(j,res,fallos.slice(0,4).map(p=>({p,mal:1,total:1})),null);
+ j.querySelectorAll(".esc").forEach(x=>{const e=EQ.find(z=>z.nombre===(x.querySelector("span")||{}).textContent),em=x.querySelector("em");if(e&&em)em.textContent=e.qs.length+" "+L("quesitos","formatgets")+(meta(e)?" · "+L("¡meta!","meta!"):"");});
+ j.querySelectorAll(".cf b").forEach(x=>x.textContent=L("La falló el equipo que la contestó","La va fallar l'equip que la va respondre"));
+ j.querySelectorAll(".bar").forEach(x=>x.remove());
+ j.style.display="block";j.style.overflow="auto";}
+inicio();
+</script>
+</body></html>
