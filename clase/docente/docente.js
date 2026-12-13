@@ -82,7 +82,7 @@ $("#f-nombre").addEventListener("submit", async e => { e.preventDefault();
     $("#f-nombre").hidden = true; $("#cambia-nombre").hidden = false; aviso("Nombre guardado"); } catch (err) { aviso(err.message); } });
 async function arranca() {
   if (!token) return muestraEntrada();
-  try { const yo = await api("/yo"); estado.correo = yo.correo; estado.nombre = yo.nombre || ""; estado.clases = yo.clases; }
+  try { const yo = await api("/yo"); estado.correo = yo.correo; estado.nombre = yo.nombre || ""; estado.clases = yo.clases; try { localStorage.setItem("docentes:yo", JSON.stringify({ correo: yo.correo, nombre: yo.nombre || "" })); } catch {} }
   catch { return; }
   $("#entrada").hidden = true; $("#panel").hidden = false;
   const [u, d] = estado.correo.split("@");

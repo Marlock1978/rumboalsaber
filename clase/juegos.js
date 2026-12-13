@@ -307,7 +307,8 @@ J.API_DOCENTES=window.DOCENTES_API!==undefined?window.DOCENTES_API:(location.por
 J.token=function(){try{return localStorage.getItem("docentes:token")||"";}catch(e){return "";}};
 J.clase=function(v){try{if(v!==undefined){if(v)localStorage.setItem("juegos:clase",JSON.stringify(v));else localStorage.removeItem("juegos:clase");}
  return JSON.parse(localStorage.getItem("juegos:clase")||"null");}catch(e){return null;}};
-J.api=function(ruta,metodo,datos){return fetch(J.API_DOCENTES+ruta,{method:metodo||"GET",
+// si el servidor no contesta en 10 s (p. ej. bloqueos de Cloudflare en España), se da por caído en vez de esperar sin fin
+J.api=function(ruta,metodo,datos){const ab=window.AbortController?new AbortController():null;if(ab)setTimeout(()=>ab.abort(),10000);return fetch(J.API_DOCENTES+ruta,{method:metodo||"GET",signal:ab&&ab.signal,
  headers:{"Content-Type":"application/json",Authorization:"Bearer "+J.token()},body:datos===undefined?undefined:JSON.stringify(datos)})
  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw Object.assign(new Error(j.error||"Error"),{estado:r.status});return j;}));};
 J.ID_EQ=["rojo","azul","verde","amarillo","morado","turquesa","naranja","rosa"];

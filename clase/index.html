@@ -24,6 +24,7 @@ body{overflow:auto}
 .yo .av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--naranja,#e8692e);color:#fff;display:grid;place-items:center;font:900 26px Fraunces,Georgia,serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.25)}
 .yo span:last-child{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .yo small{font-size:14px;font-weight:800;color:var(--suave)}
+.yo em{font-style:normal;font-size:15px;font-weight:900;color:var(--naranja,#e8692e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yo b{font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* pestaña de idioma */
 .idioma{position:absolute;top:clamp(12px,1.4vw,24px);right:clamp(12px,1.6vw,30px);z-index:20;display:flex;background:#fff;border:3px solid var(--borde);border-radius:40px;padding:5px;box-shadow:0 6px 18px rgba(60,40,20,.12)}
@@ -85,7 +86,7 @@ body{overflow:auto}
 .visor .tit span{opacity:.7;margin-right:12px}
 .visor .bts{display:flex;gap:clamp(10px,1.2vw,18px);flex-wrap:wrap;justify-content:center}
 .visor .bts button{min-width:72px;min-height:72px;padding:0 26px;border-radius:999px;border:0;background:#fff;color:var(--tinta);font:900 22px Nunito,Arial,sans-serif;box-shadow:0 5px 0 #c9b79c;cursor:pointer}
-.visor .bts button:disabled{opacity:.35}.visor .bts .cierra{background:var(--naranja);color:#fff;box-shadow:0 5px 0 #a24912}
+.visor .bts button:disabled{opacity:.35}.visor .bts .pausa.on{background:#ffd23f}.visor .bts .vel{min-width:96px;background:#2f7fd8;color:#fff;box-shadow:0 5px 0 #1f5aa3}.visor .bts .cierra{background:var(--naranja);color:#fff;box-shadow:0 5px 0 #a24912}
 @media (max-width:760px){.temario{grid-template-columns:1fr;padding:14px 12px}.visor .bts button{min-width:60px;min-height:60px;font-size:19px;padding:0 18px}}
 /* juegos */
 .grupo{margin-top:clamp(16px,1.8vw,28px);padding:0;overflow:visible}
@@ -228,7 +229,7 @@ body{overflow:auto}
 }
 </style></head><body data-sin-trad>
 <div class="app">
- <div class="arriba"><a class="yo" id="yo" href="docente/" hidden><span class="av" id="yoAv"></span><span><small id="yoTx"></small><b id="yoNom"></b></span></a>
+ <div class="arriba"><a class="yo" id="yo" href="docente/" hidden><span class="av" id="yoAv"></span><span><small id="yoTx"></small><b id="yoNom"></b><em id="yoCl" hidden></em></span></a>
  <div class="idioma" role="group" aria-label="Idioma"><button data-l="es" title="Castellano">ES</button><button data-l="ca" title="Català">CA</button><button class="son" id="son" title="Sonido"></button></div></div>
  <header class="cab" style="margin-top:clamp(20px,2.4vw,44px)">
   <div class="izq"><span class="k" data-i="prof">Para el profesorado</span>
@@ -283,7 +284,7 @@ body{overflow:auto}
 
  <details class="grupo tarj" id="dTem"><summary><img class="gico" src="img/juegos/temario.webp" alt=""><div class="txt"><h2 data-i="tem">Temario</h2><span data-i="temS">Infografías animadas del tema, para verlas en la pizarra</span></div><span class="cuantos" id="nTem"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
  <div class="temario" id="jTem"></div></details>
- <div class="visor" id="visor" hidden role="dialog" aria-modal="true"><div class="tit" id="vTit"></div><div class="lam" id="vImg" role="img"></div><div class="bts"><button id="vAnt" aria-label="Anterior">‹</button><button id="vRep" data-i="repite">↻ Repetir</button><button id="vSig" aria-label="Siguiente">›</button><button class="cierra" id="vCie" data-i="cierra">✕ Cerrar</button></div></div>
+ <div class="visor" id="visor" hidden role="dialog" aria-modal="true"><div class="tit" id="vTit"></div><div class="lam" id="vImg" role="img"></div><div class="bts"><button id="vAnt" aria-label="Anterior">‹</button><button id="vRep" data-i="repite">↻ Repetir</button><button id="vPau" class="pausa">⏸ Pausa</button><button id="vVel" class="vel" title="Velocidad">1,5×</button><button id="vSig" aria-label="Siguiente">›</button><button class="cierra" id="vCie" data-i="cierra">✕ Cerrar</button></div></div>
 
  <div class="filtros" id="filtros" role="group" aria-label="Tipo de juego"></div>
  <details class="grupo tarj" id="dPiz"><summary><img class="gico" src="img/juegos/grupo-pizarra.webp" alt=""><div class="txt"><h2 data-i="g1">En la pizarra, por equipos</h2><span data-i="g1s">Sin aparatos para los alumnos</span></div><span class="cuantos" id="nPiz"></span><svg class="ico flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
@@ -448,16 +449,24 @@ function temario(){const box=$("jTem"),TM=(window.TEMARIO||{})[c.curso]||{},a=J.
  // las láminas van dentro de la página para usar sus letras (Andrés, 13-12: «la misma tipografía que estás usando en la página»)
  box.querySelectorAll(".mini[data-svg]").forEach(m=>svgEn(m,m.dataset.svg));}
 const SVGC={};
-function svgEn(el,url){const pon=t=>{if(el.isConnected||el.id==="vImg")el.innerHTML=t;};if(SVGC[url]){pon(SVGC[url]);return;}
+function svgEn(el,url){const pon=t=>{if(el.isConnected||el.id==="vImg"){el.innerHTML=t;if(el.id==="vImg")ritmo();}};if(SVGC[url]){pon(SVGC[url]);return;}
  fetch(url).then(r=>r.ok?r.text():"").then(t=>{if(t){SVGC[url]=t;pon(t);}}).catch(()=>{});}
-function abreVisor(k){VI=Math.max(0,Math.min(VL.length-1,k));const l=VL[VI];if(!l)return;
+function abreVisor(k){PAUSA=false;VI=Math.max(0,Math.min(VL.length-1,k));const l=VL[VI];if(!l)return;
  $("vImg").innerHTML="";svgEn($("vImg"),`temario/${c.curso}/${c.tema}_L${l[0]}_${ca()?"ca":"es"}.svg`); // al volver a ponerla, la animación empieza desde el principio
  $("vTit").innerHTML=`<span>${l[0]} / ${VL.length}</span>${ca()?l[2]:l[1]}`;
  $("vAnt").disabled=VI===0;$("vSig").disabled=VI===VL.length-1;$("visor").hidden=false;document.body.style.overflow="hidden";}
+// velocidad y pausa de la explicación (Andrés, 13-12: «debería poderse modificar la velocidad y pausar; de primeras va algo lento»)
+const VELS=[1,1.5,2,.75];let VEL=+(localStorage.getItem("juegos:temVel")||1.5);if(!VELS.includes(VEL))VEL=1.5;let PAUSA=false;
+const anims=()=>{const e=$("vImg");return e&&e.getAnimations?e.getAnimations({subtree:true}):[];};
+function ritmo(){anims().forEach(a=>{a.playbackRate=VEL;if(PAUSA)a.pause();else a.play();});
+ $("vVel").textContent=String(VEL).replace(".",",")+"×";$("vVel").setAttribute("aria-label",(ca()?"Velocitat ":"Velocidad ")+String(VEL).replace(".",","));
+ $("vPau").textContent=PAUSA?(ca()?"▶ Continua":"▶ Seguir"):(ca()?"⏸ Pausa":"⏸ Pausa");$("vPau").classList.toggle("on",PAUSA);}
+$("vPau").onclick=()=>{PAUSA=!PAUSA;ritmo();};
+$("vVel").onclick=()=>{VEL=VELS[(VELS.indexOf(VEL)+1)%VELS.length];localStorage.setItem("juegos:temVel",VEL);ritmo();};
 function cierraVisor(){$("visor").hidden=true;$("vImg").innerHTML="";document.body.style.overflow="";}
 $("vAnt").onclick=()=>abreVisor(VI-1);$("vSig").onclick=()=>abreVisor(VI+1);$("vRep").onclick=()=>abreVisor(VI);$("vCie").onclick=cierraVisor;
 $("visor").onclick=e=>{if(e.target===$("visor"))cierraVisor();};
-document.addEventListener("keydown",e=>{if($("visor").hidden)return;if(e.key==="Escape")cierraVisor();else if(e.key==="ArrowLeft"&&VI>0)abreVisor(VI-1);else if(e.key==="ArrowRight"&&VI<VL.length-1)abreVisor(VI+1);});
+document.addEventListener("keydown",e=>{if($("visor").hidden)return;if(e.key==="Escape")cierraVisor();else if(e.key===" "){e.preventDefault();$("vPau").click();}else if(e.key==="ArrowLeft"&&VI>0)abreVisor(VI-1);else if(e.key==="ArrowRight"&&VI<VL.length-1)abreVisor(VI+1);});
 function guarda(){J.guarda(c);pinta();}
 $("txt").value=c.propias;$("txt").oninput=()=>{c.propias=$("txt").value;guarda();};
 const paso=(k,d,min,max)=>()=>{c[k]=Math.max(min,Math.min(max,c[k]+d));guarda();};
@@ -478,7 +487,9 @@ $("dirTab").textContent=(location.host==="rumboalsaber.app"||!/^https?:$/.test(l
 function pintaSon(){$("son").innerHTML=J.sonido()?J.ICO.sonido:J.ICO.mudo;}pintaSon();
 document.querySelectorAll(".idioma button[data-l]").forEach(b=>b.onclick=()=>{J.idioma(b.dataset.l);pinta();pintaClase();$("dirTab").textContent=$("dirTab").textContent.replace(/\?ca$/,"")+(J.idioma()==="ca"?"?ca":"");});
 // --- clase del espacio del docente: al acabar cada juego, la partida se guarda en ella (sin nombres) ---
-function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
+function pintaPie(){const cl=J.API_DOCENTES&&J.token()&&J.clase();
+ // la clase en la que se guardan las partidas, debajo del nombre (Andrés, 13-12: «no sale tu clase»)
+ const yc=$("yoCl");if(yc){yc.hidden=!cl;yc.textContent=cl?L("Tu clase: ","La teva classe: ")+cl.nombre:"";}document.querySelector(".pie[data-i=pie]").textContent=cl?L(`Los resultados se guardan en «${cl.nombre}» por equipos y números de lista, nunca con nombres.`,`Els resultats es desen a «${cl.nombre}» per equips i números de llista, mai amb noms.`):T("pie");}
 // quién ha entrado: el nombre que eligió en su espacio o, si no, la parte del correo antes de la @
 function pintaYo(correo,nombre){const y=$("yo");if(!correo){y.hidden=true;return;}
  const nom=(nombre||correo.split("@")[0]).trim();
@@ -491,14 +502,19 @@ function pintaClase(){const s=$("claseC");setTimeout(pintaPie,0);if(!J.API_DOCEN
  if(!J.token()){pintaYo(null);s.innerHTML=h2+`<span class="aviso">${L("Entra en tu espacio de docente para guardar los resultados de cada partida.","Entra al teu espai de docent per desar els resultats de cada partida.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);return;}
  // con la sesión iniciada no hace falta la barra (Andrés, 12-12): las partidas se guardan en la clase abierta en su espacio
  // (o la última usada, o la primera); los equipos se cogen de esa clase
- J.api("/yo").then(yo=>{pintaYo(yo.correo,yo.nombre);s.hidden=true;
+ // el nombre se guarda en este aparato: si el servidor no responde (p. ej. bloqueos de Cloudflare en España), se sigue viendo quién ha entrado (Andrés, 13-12)
+ s.innerHTML=h2+`<span class="aviso">${L("Conectando con tu espacio de docente…","Connectant amb el teu espai de docent…")}</span>`;
+ try{const g=JSON.parse(localStorage.getItem("docentes:yo")||"null");if(g){pintaYo(g.correo,g.nombre);s.hidden=true;pintaPie();}}catch(e){}
+ J.api("/yo").then(yo=>{pintaYo(yo.correo,yo.nombre);try{localStorage.setItem("docentes:yo",JSON.stringify({correo:yo.correo,nombre:yo.nombre||""}));}catch(e){}s.hidden=true;
   const act=J.clase(),ids=yo.clases.map(x=>x.id),pan=localStorage.getItem("docentes:clase");
   const id=act&&ids.includes(act.id)?act.id:ids.includes(pan)?pan:ids[0];
-  if(!id){J.clase(null);pintaPie();return;}
+  if(!id){J.clase(null);pintaPie();s.hidden=false;s.innerHTML=h2+`<span class="aviso">${L("Todavía no tienes ninguna clase. Créala en tu espacio de docente y aquí se guardarán sus partidas.","Encara no tens cap classe. Crea-la al teu espai de docent i aquí es desaran les seves partides.")}</span><a href="docente/">${L("Crear mi clase","Crear la meva classe")}</a>`;boton(true);return;}
   J.api("/clases/"+id).then(cl=>{const eqs=((cl.config&&cl.config.equipos)||[]).map(e=>e.alumnos||[]),cambia=!act||act.id!==cl.id||JSON.stringify(eqs)!==JSON.stringify(act.equipos||[]);
    J.clase({id:cl.id,nombre:cl.nombre,equipos:eqs});pintaPie();
    if(cambia){if(!act||act.id!==cl.id){c.alumnos=cl.alumnos;const eq=(cl.config&&cl.config.equipos)||[];if(eq.length>=2)c.equipos=eq.length;else if(c.equipos>c.alumnos)c.equipos=c.alumnos;guarda();}mascotas();}}).catch(()=>{});})
- .catch(e=>{pintaYo(null);s.innerHTML=h2+`<span class="aviso">${e.estado===401?L("La sesión ha caducado.","La sessió ha caducat."):L("No se puede conectar con el espacio del docente.","No es pot connectar amb l'espai del docent.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);});}
+ .catch(e=>{s.hidden=false;if(e.estado===401){try{localStorage.removeItem("docentes:yo");}catch(x){}pintaYo(null);s.innerHTML=h2+`<span class="aviso">${L("La sesión ha caducado.","La sessió ha caducat.")}</span><a href="docente/">${L("Entrar","Entrar")}</a>`;boton(true);return;}
+  // sin conexión con el servidor: se mantiene el nombre guardado y se avisa de que ahora no se guardan las partidas
+  s.innerHTML=h2+`<span class="aviso">${L("Ahora no se puede conectar con el espacio del docente: los juegos funcionan, pero las partidas no se guardarán.","Ara no es pot connectar amb l'espai del docent: els jocs funcionen, però les partides no es desaran.")}</span><a href="docente/">${L("Reintentar","Torna-ho a provar")}</a>`;});}
 pintaClase();
 pinta();document.querySelectorAll(".jg").forEach((e,i)=>J.entra(e,120+i*60));
 </script>
