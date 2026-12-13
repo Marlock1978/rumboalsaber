@@ -45,6 +45,7 @@
       <input id="nuevo-nombre" maxlength="30" autocomplete="nickname" placeholder="Por ejemplo: Profe Marta">
       <div class="f-nombre-bts"><button class="bt peq">Guardar</button><button type="button" class="bt sec peq" id="cancela-nombre">Cancelar</button></div>
     </form>
+    <button class="novedades-bt" id="novedades-bt"><img src="../img/juegos/cta-novedades.webp" alt="" width="160" height="160"><span>Novedades</span><b class="nuevas" id="n-nuevas" hidden></b></button>
     <h3 class="tit-lado">Mis clases</h3>
     <nav id="lista-clases"></nav>
     <button class="nueva" id="nueva-clase">+ Nueva clase</button>
@@ -63,6 +64,10 @@
       <h1>Crea tu primera clase</h1>
       <p>Una clase por grupo: 4.º A, 4.º B, 5.º A Inglés…</p>
       <button class="bt" id="nueva-clase-2">+ Nueva clase</button>
+    </div>
+    <div id="vista-novedades" class="novedades" hidden>
+      <header class="cab"><div><h1>Novedades</h1><p class="sub">Lo último que hemos añadido a los juegos de clase.</p></div></header>
+      <div id="lista-novedades"></div>
     </div>
     <div id="vista-clase" hidden>
       <header class="cab">
@@ -90,7 +95,7 @@
 <dialog id="dlg-clase">
   <form method="dialog" id="f-clase">
     <h2 id="dlg-titulo">Nueva clase</h2>
-    <label>Nombre <input id="f-nombre" maxlength="40" required placeholder="4.º A"></label>
+    <label>Nombre <input id="f-clase-nombre" maxlength="40" required placeholder="4.º A"></label>
     <label>Curso
       <select id="f-curso"><option value="1">1.º</option><option value="2">2.º</option><option value="3">3.º</option><option value="4" selected>4.º</option><option value="5">5.º</option><option value="6">6.º</option></select>
     </label>
@@ -100,6 +105,7 @@
 </dialog>
 
 <div id="aviso" class="aviso" role="status" hidden></div>
+<script src="novedades.js"></script>
 <script src="docente.js"></script>
 </body>
 </html>

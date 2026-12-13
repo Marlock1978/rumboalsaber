@@ -87,7 +87,7 @@ async function arranca() {
   $("#entrada").hidden = true; $("#panel").hidden = false;
   const [u, d] = estado.correo.split("@");
   $("#correo-oculto").textContent = u.slice(0, 1) + "•••••@" + d;
-  pintaNombre();
+  pintaNombre(); pintaSobre();
   let deJuegos = null; try { deJuegos = (JSON.parse(localStorage.getItem("juegos:clase") || "null") || {}).id; } catch {}
   const guardada = deJuegos || localStorage.getItem("docentes:clase");
   await eligeClase(estado.clases.find(c => c.id === guardada) ? guardada : estado.clases[0]?.id);
@@ -97,8 +97,26 @@ function pintaLista() {
   $("#lista-clases").innerHTML = estado.clases.map((c, i) =>
     `<button class="clase-bt${c.id === estado.actual ? " on" : ""}" data-id="${c.id}"><i style="background:${COLOR_CLASE[i % 6]}"></i><span>${esc(c.nombre)}</span><small>${c.alumnos} alumnos</small></button>`).join("");
   $("#lista-clases").querySelectorAll("button").forEach(b => b.onclick = () => eligeClase(b.dataset.id));
+  const on = $("#lista-clases .on"); if (on) on.scrollIntoView({ block: "nearest" });
   $("#sin-clases").hidden = estado.clases.length > 0; $("#vista-clase").hidden = !estado.actual;
+  $("#vista-novedades").hidden = true; $("#novedades-bt").classList.remove("on");
 }
+
+// ---------- novedades (sobre del lado; la última leída se guarda en este navegador) ----------
+const NOV = window.NOVEDADES || [];
+function pintaSobre() { let leida = localStorage.getItem("docentes:novedades:leida"); const i = NOV.findIndex(n => n.id === leida);
+  const nuevas = i < 0 ? NOV.length : i; const b = $("#n-nuevas"); b.hidden = !nuevas; b.textContent = nuevas;
+  $("#novedades-bt").setAttribute("aria-label", "Novedades" + (nuevas ? ` (${nuevas} sin leer)` : "")); }
+function abreNovedades() {
+  const leida = localStorage.getItem("docentes:novedades:leida"), hasta = NOV.findIndex(n => n.id === leida);
+  $("#lista-novedades").innerHTML = NOV.map((n, i) => `<article class="nov${hasta < 0 || i < hasta ? " nueva" : ""}">
+    <div class="nov-cab"><small>${esc(n.fecha)}</small>${hasta < 0 || i < hasta ? `<span class="etq">Nueva</span>` : ""}</div>
+    <h2>${esc(n.titulo)}</h2><p>${esc(n.texto)}</p>${n.enlace ? `<a class="bt" href="${n.enlace}">${esc(n.boton || "Ver")}</a>` : ""}</article>`).join("")
+    || `<p class="sub">Todavía no hay novedades.</p>`;
+  $("#sin-clases").hidden = true; $("#vista-clase").hidden = true; $("#vista-novedades").hidden = false;
+  document.querySelectorAll(".clase-bt.on").forEach(b => b.classList.remove("on")); $("#novedades-bt").classList.add("on");
+  if (NOV.length) localStorage.setItem("docentes:novedades:leida", NOV[0].id); pintaSobre(); }
+$("#novedades-bt").onclick = abreNovedades;
 
 async function eligeClase(id) {
   estado.actual = id || null; estado.detalle = null;
@@ -294,11 +312,11 @@ function pAjustes(c) {
 }
 
 // ---------- nueva clase ----------
-function abreNueva() { $("#f-nombre").value = ""; $("#f-curso").value = "4"; $("#f-alumnos").value = 24; $("#dlg-clase").showModal(); }
+function abreNueva() { $("#f-clase-nombre").value = ""; $("#f-curso").value = "4"; $("#f-alumnos").value = 24; $("#dlg-clase").showModal(); }
 $("#nueva-clase").onclick = abreNueva; $("#nueva-clase-2").onclick = abreNueva;
 $("#dlg-clase").addEventListener("close", async () => {
   if ($("#dlg-clase").returnValue !== "si") return;
-  try { const c = await api("/clases", "POST", { nombre: $("#f-nombre").value, curso: +$("#f-curso").value, alumnos: +$("#f-alumnos").value });
+  try { const c = await api("/clases", "POST", { nombre: $("#f-clase-nombre").value, curso: +$("#f-curso").value, alumnos: +$("#f-alumnos").value });
     estado.clases.push(c); estado.pestana = "alumnos"; await eligeClase(c.id); aviso("Clase creada"); } catch (err) { aviso(err.message); }
 });
 
