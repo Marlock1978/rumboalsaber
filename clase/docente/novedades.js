@@ -2,6 +2,8 @@
 // en el apartado del docente, ahí irán las actualizaciones que hagamos»).
 // La primera de la lista es la más nueva. Cada una necesita un id distinto: con él se sabe cuáles no ha leído el docente.
 window.NOVEDADES = [
+  { id: "2026-12-13-escucha", fecha: "13 de diciembre de 2026", titulo: "Las preguntas de «Escucha» de inglés ya suenan",
+    texto: "Las preguntas de Inglés que empiezan por «Escucha» leen la frase en voz alta al aparecer, y el botón «Escúchalo» la repite las veces que haga falta. En los Quesitos del Saber, las casillas de quesito llevan ahora un quesito dorado para verlas de un vistazo." },
   { id: "2026-12-13-temario", fecha: "13 de diciembre de 2026", titulo: "Temario renovado",
     texto: "Las infografías animadas de Matemáticas de 4.º tienen un acabado nuevo: título centrado, más espacio entre los elementos y la misma letra que el resto de la página. Se abren en grande para proyectarlas en la pizarra.",
     enlace: "../index.html", boton: "Ver el temario" },
