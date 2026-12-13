@@ -179,7 +179,8 @@ function recibe(m){
   if(m.bien){tit="¡Correcto!";cara="super";sub=m.puesto<=3?`¡Estás en el podio! Vas el ${m.puesto}.º`:abajo?J.animo("acierto"):(subio?"¡Has subido puestos! Vas el "+m.puesto+".º":`Vas el ${m.puesto}.º de la clase`);}
   else{tit=yaResp?"¡Casi!":"¡Se acabó el tiempo!";cara=abajo?"feliz":"pensando";sub=abajo?J.animo("fallo"):`Vas el ${m.puesto}.º de la clase. ¡A por la siguiente!`;}
   if(!m.bien&&m.parte){tit=L("¡Casi!","Gairebé!");sub=L("Tienes bien ","Tens bé ")+m.parte+". "+sub;}
-  if(m.eq)sub+=" "+(m.avanza?L("¡Los "+m.eq+" avanzan una casilla!","Els "+m.eq+" avancen una casella!"):L("Los "+m.eq+" no avanzan esta vez.","Els "+m.eq+" no avancen aquesta vegada."));
+  if(m.txt)sub=m.txt; // Quesitos del Saber: frase del equipo en lugar del puesto
+  else if(m.eq)sub+=" "+(m.avanza?L("¡Los "+m.eq+" avanzan una casilla!","Els "+m.eq+" avancen una casella!"):L("Los "+m.eq+" no avanzan esta vez.","Els "+m.eq+" no avancen aquesta vegada."));
   const el=espera(tit,sub,cara);
   if(!m.bien&&m.sol&&m.res!==undefined)a.insertAdjacentHTML("beforeend",`<div class="solA">${L("La respuesta era: ","La resposta era: ")}${esc(m.sol)}</div>`);
   setTimeout(()=>J.reac(el,m.bien?"felicita":"espera",{cara}),80);}
