@@ -71,13 +71,18 @@ J.cuenta=function(c,tipo){c=c||J.config();if(tipo==="test")return J.preguntas(c)
 J.preguntas=function(c){c=c||J.config();
  if(c.set==="propias"||!J.curso(c)){const base=c.set==="propias"?J.leePropias(c.propias):J.SETS.mates.preguntas;
   return J.barajar(base.map(q=>{const ops=J.barajar(q.slice(1));return {p:q[0],ops,ok:ops.indexOf(q[1])};}));}
- let l=J.items(c,"test").filter(q=>q.o.length<=4).map(q=>{const ops=J.barajar(q.o);return {p:q.q,ops,ok:ops.indexOf(q.o[q.a]),x:q.x};});
+ let l=J.items(c,"test").filter(q=>q.o.length<=4).map(q=>{const ops=J.barajar(q.o);return {p:q.q,ops,ok:ops.indexOf(q.o[q.a]),x:q.x,say:q.say||"",voz:q.voz||""};});
  if(l.length<10)l=l.concat(J.items(c,"vf").map(v=>({p:v.q,ops:J.idioma()==="ca"?["Vertader","Fals"]:["Verdadero","Falso"],ok:v.v?0:1,x:v.x})));
  return l;};
 J.nombreSet=function(c){c=c||J.config();const ca=J.idioma()==="ca";if(c.set==="propias")return ca?"Preguntes pròpies":"Preguntas propias";const a=J.area(c);if(!a)return "Preguntas";
  const t=c.tema==="todos"?(ca?"Tots els temes":"Todos los temas"):(a.temas.find(t=>t.id===c.tema)||{n:""}).n;return a.n+" · "+t;};
 // --- piezas de pantalla ---
 J.respuestas=function(cont,q,alTocar){
+ // preguntas de «Escucha…»: botón grande para oírla (y volver a oírla); suena sola al salir (Andrés, 13-12)
+ const prev=cont.parentNode&&cont.parentNode.querySelector(":scope > .oir.oirJ");if(prev)prev.remove();
+ if(q.say&&cont.parentNode){const b=document.createElement("button");b.className="oir oirJ";b.type="button";
+  b.innerHTML=`${J.ICO.sonido}<span>${J.idioma()==="ca"?"Escolta-ho":"Escúchalo"}</span>`;b.onclick=()=>J.decir(q.say,q.voz||"en-GB");
+  cont.parentNode.insertBefore(b,cont);if(!q.noAuto)setTimeout(()=>{if(b.isConnected)J.decir(q.say,q.voz||"en-GB");},600);}
  cont.innerHTML=q.ops.map((o,i)=>`<button class="resp r${i}" data-i="${i}"><b class="le">${"ABCD"[i]}</b><span>${o}</span><span class="ok">${J.ICO.ok}</span></button>`).join("");
  if(alTocar) cont.querySelectorAll(".resp").forEach(b=>b.onclick=()=>alTocar(+b.dataset.i,b));
 };
@@ -205,7 +210,12 @@ J.portada=function(cont,titulo,texto,EQ,boton,alEmpezar){
   <button class="bt" id="go">${boton}</button></div>`;
  J.pinta(cont);J.ponAlumnos&&J.ponAlumnos(cont);cont.querySelector("#go").onclick=alEmpezar;};
 J.sinNada=function(cont,que){cont.innerHTML=`<div class="inicio"><h1>No hay ${que} en este tema</h1><p>Vuelve a la entrada y elige otro tema o «Todos los temas».</p><a href="index.html"><button class="bt">Volver</button></a></div>`;};
-J.decir=function(txt,lang){try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang||"en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
+// voz del navegador; busca una voz del idioma (en Chromebook y Windows «en-GB» a veces no está: vale cualquier inglés)
+J.decir=function(txt,lang){try{if(!txt||!window.speechSynthesis)return;lang=lang||"en-GB";const S=speechSynthesis,u=new SpeechSynthesisUtterance(txt);
+ u.lang=lang;u.rate=.85;const vs=S.getVoices(),pre=lang.slice(0,2).toLowerCase();
+ const v=vs.find(v=>v.lang.replace("_","-").toLowerCase()===lang.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(pre));if(v)u.voice=v;
+ J._habla=u;S.cancel();S.resume();setTimeout(()=>S.speak(u),60);}catch(e){}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}catch(e){}
 
 // palabras sueltas del tema con su pista (para Palabra secreta y Dibuja y adivina)
 J.DIBUJO_MATES={es:["cuadrado","triángulo","círculo","rectángulo","cubo","cilindro","esfera","pirámide","reloj","regla","balanza","moneda","billete","dado","termómetro","calendario","compás","rombo"],

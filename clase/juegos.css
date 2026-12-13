@@ -313,3 +313,8 @@ html.piel .cabj b{font-size:min(clamp(28px,2.6vw,50px),5.2vh)}
 .alus-eq .al.solo{padding-right:3px}
 .inicio.con-alus .equipos{align-items:flex-start}
 .inicio.con-alus{gap:clamp(14px,2vh,26px)}
+
+/* botón «Escúchalo» de las preguntas con voz (13-12) */
+.oirJ{align-self:center;margin:0 auto clamp(10px,1.6vh,22px);min-height:72px;padding:0 34px;border-radius:38px;border:0;background:var(--c2,#2f7fd8);color:#fff;font-size:clamp(20px,1.7vw,30px);font-weight:900;box-shadow:0 6px 0 #1f5aa3;cursor:pointer}
+.oirJ .ico{width:1.3em;height:1.3em}
+.oirJ:active{transform:translateY(4px);box-shadow:0 2px 0 #1f5aa3}

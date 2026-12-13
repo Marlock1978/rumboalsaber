@@ -183,13 +183,17 @@ function svgTablero(){let s=`<svg class="rueda" viewBox="-.15 -.15 ${G} ${G}" ar
  <linearGradient id="mad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e6cb"/><stop offset="1" stop-color="#e6cca5"/></linearGradient></defs>
  <rect x="-.15" y="-.15" width="${G}" height="${G}" rx=".35" fill="#7a4a26"/><rect x="-.05" y="-.05" width="10.1" height="10.1" rx=".28" fill="#5a3418"/>
  <rect x="1.5" y="1.5" width="7" height="7" fill="url(#mad)"/>`;
- TAB.forEach((t,i)=>{const [x,y,w,h]=caja(i),m=.05,f=t.a?(t.t==="queso"?"#fff":COL[t.a]):t.t==="centro"?"#fff3d6":t.t==="otra"?"#d79608":"#fffaf1";
-  s+=`<g class="cas" data-c="${i}"><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="${f}" stroke="${t.t==="queso"?COL[t.a]:t.t==="centro"?"#e8a20f":"#5a3418"}" stroke-width="${t.t==="queso"||t.t==="centro"?.1:.035}"/><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="url(#bri)"/>`;
+ TAB.forEach((t,i)=>{const [x,y,w,h]=caja(i),m=.05,f=t.a?COL[t.a]:t.t==="centro"?"#fff3d6":t.t==="otra"?"#d79608":"#fffaf1";
+  s+=`<g class="cas" data-c="${i}"><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="${f}" stroke="${t.t==="queso"?"#ffd23f":t.t==="centro"?"#e8a20f":"#5a3418"}" stroke-width="${t.t==="queso"?.13:t.t==="centro"?.1:.035}"/><rect x="${x+m}" y="${y+m}" width="${w-2*m}" height="${h-2*m}" rx="${t.t==="centro"?.3:.14}" fill="url(#bri)"/>`;
   const [cx,cy]=centroCas(i),mn=Math.min(w,h);
   if(t.t==="area"){const r=mn*.36;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".9"/><image href="${ICO(t.a)}" x="${cx-r*.92}" y="${cy-r*.92}" width="${r*1.84}" height="${r*1.84}"/>`;}
-  if(t.t==="queso"){s+=`<circle cx="${cx}" cy="${cy}" r=".4" fill="${COL[t.a]}" opacity=".14"/>`+quesito(cx,cy+.3,.34,COL[t.a],-Math.PI/2)+`<image href="${ICO(t.a)}" x="${cx-.36}" y="${cy-.56}" width=".72" height=".72"/>`;}
+  // casilla de quesito (Andrés, 13-12: «icono propio que las diferencie claramente»): color de la materia, borde dorado, quesito de vinilo grande y la materia en una chapita
+  if(t.t==="queso"){const r=mn*.42;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff6c8"/><image href="img/juegos/quesito.webp" x="${cx-r*.95}" y="${cy-r*1.02}" width="${r*1.9}" height="${r*1.9}"/>`+
+   `<circle cx="${x+w-m-.2}" cy="${y+h-m-.2}" r=".17" fill="#fff" stroke="${COL[t.a]}" stroke-width=".04"/><image href="${ICO(t.a)}" x="${x+w-m-.34}" y="${y+h-m-.34}" width=".28" height=".28"/>`;}
   else if(t.t==="otra")s+=`<clipPath id="cl${i}"><rect x="${x+m+.04}" y="${y+m+.04}" width="${w-2*m-.08}" height="${h-2*m-.08}" rx=".12"/></clipPath><image href="img/juegos/tira-otra.webp" x="${x+m+.04}" y="${y+m+.04}" width="${w-2*m-.08}" height="${h-2*m-.08}" clip-path="url(#cl${i})"/>`;
-  else if(t.t==="centro")s+=`<path transform="translate(${cx} ${cy-.2}) scale(.36)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#e8a20f" stroke="#a86d0a" stroke-width=".08"/><text x="${cx}" y="${cy+.42}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size=".2" fill="#7a4a26">${L("SALIDA · META","SORTIDA · META")}</text>`;
+  else if(t.t==="centro")s+=`<path transform="translate(${cx} ${cy-.24}) scale(.3)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#a86d0a" stroke="#a86d0a" stroke-width=".5" stroke-linejoin="round"/><path transform="translate(${cx} ${cy-.24}) scale(.3)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#e8a20f" stroke="#e8a20f" stroke-width=".26" stroke-linejoin="round"/>`+
+   /* Andrés, 13-12: estrella con las puntas redondeadas y el texto en dos líneas, más pequeño y lejos de los bordes */
+   `<text text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size=".15" fill="#7a4a26"><tspan x="${cx}" y="${cy+.3}">${L("SALIDA","SORTIDA")}</tspan><tspan x="${cx}" y="${cy+.47}">${L("Y META","I META")}</tspan></text>`;
   else if(t.t==="salida")s+=`<path transform="translate(${cx} ${cy-.18}) scale(.42)" d="M0-1L.29-.4L.95-.31L.47.15L.59.81L0 .5L-.59.81L-.47.15L-.95-.31L-.29-.4Z" fill="#e8a20f" stroke="#a86d0a" stroke-width=".08"/><text x="${cx}" y="${cy+.5}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size=".27" fill="#7a4a26">${L("SALIDA","SORTIDA")}</text>`;
   s+=`</g>`;});
  return s+`</svg>`;}
@@ -281,7 +285,7 @@ function continua(){const g=GUARD;MAT=g.MAT;META=g.META;TAB=g.TAB;N=TAB.length;t
  if(F.f==="pregunta"&&TAB[F.d]&&TAB[F.d].a){turnoNuevo(tiradas>0);ocupado=true;pregunta(TAB[F.d].a,!!F.q,F.d);}else turnoNuevo(tiradas>0);}
 function pantalla(){
  j.innerHTML=`<div class="tablero" id="tab">${svgTablero()}${EQ.map((e,i)=>`<i class="ficha" id="f${i}" data-m="${e.masc} feliz 120"></i>`).join("")}</div>
-  <div class="lado"><div class="centro" id="cen"></div><div class="leyenda">${MAT.map(a=>`<span><i style="background:${COL[a]}">${icoH(a)}</i>${nomA(a)}</span>`).join("")}<span><i style="background:#d79608;overflow:hidden"><img src="img/juegos/tira-otra.webp" alt="" style="width:100%;height:100%"></i>${L("Tira otra vez","Torna a tirar")}</span><span><i style="background:#fff3d6;border:2px solid #e8a20f"></i>${L("Centro: salida y meta","Centre: sortida i meta")}</span></div>
+  <div class="lado"><div class="centro" id="cen"></div><div class="leyenda">${MAT.map(a=>`<span><i style="background:${COL[a]}">${icoH(a)}</i>${nomA(a)}</span>`).join("")}<span><i style="background:#fff6c8;border:3px solid #ffd23f;overflow:hidden"><img src="img/juegos/quesito.webp" alt="" style="width:100%;height:100%"></i>${L("Casilla de quesito","Casella de formatget")}</span><span><i style="background:#d79608;overflow:hidden"><img src="img/juegos/tira-otra.webp" alt="" style="width:100%;height:100%"></i>${L("Tira otra vez","Torna a tirar")}</span><span><i style="background:#fff3d6;border:2px solid #e8a20f"></i>${L("Centro: salida y meta","Centre: sortida i meta")}</span></div>
    <div id="teams"></div>
    <div class="pie"><button class="bt sec" id="acaba">${L("Terminar la partida","Acabar la partida")}</button></div></div>`;
  J.pinta(j);$("acaba").onclick=()=>{if(!ocupado)fin();};
@@ -318,8 +322,8 @@ function cae(d){const t=TAB[d],e=EQ[turno];
 /* ---------- pregunta ---------- */
 // pregunta al azar de la materia que aún no haya salido; si ya salieron todas, se empieza la vuelta otra vez
 function saca(a){let todas=J.preguntas(Object.assign({},c,{set:"banco",area:a,tema:"todos"}));
- // fuera las de «Escucha…»: aquí no suena ninguna voz
- todas=todas.filter(q=>!/^(escucha|escolta|listen)/i.test(String(q.p).trim()));if(!todas.length)return null;
+ // las de «Escucha…» solo si traen la frase que lee la voz (13-12)
+ todas=todas.filter(q=>q.say||!/^(escucha|escolta|listen)/i.test(String(q.p).trim()));if(!todas.length)return null;
  const u=new Set(USADAS[a]||[]);let quedan=todas.filter(q=>!u.has(q.p));
  if(!quedan.length){USADAS[a]=[];quedan=todas;}
  const q=quedan[Math.floor(Math.random()*quedan.length)];(USADAS[a]=USADAS[a]||[]).push(q.p);guardaUsadas();

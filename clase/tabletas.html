@@ -137,7 +137,7 @@ let SALA=String(1000+Math.floor(Math.random()*9000));
 // --- las preguntas de cada modo ---
 const VF=ca?["Vertader","Fals"]:["Verdadero","Falso"];
 const VOZ=c.area==="angles"?"en-GB":c.area==="catala"?"ca-ES":"es-ES";
-const deTest=q=>({k:"test",p:q.p,ops:q.ops,ok:q.ok,x:q.x,seg:20});
+const deTest=q=>({k:"test",p:q.p,ops:q.ops,ok:q.ok,x:q.x,seg:20,say:q.say,voz:q.voz});
 function construye(){
  if(MODO==="reto")return J.preguntas(c).slice(0,10).map(deTest);
  if(MODO==="carrera")return J.preguntas(c).slice(0,30).map(deTest);
@@ -248,7 +248,7 @@ function respSimulada(q,p){const ok=Math.random()<p;
  if(q.k==="reloj")return ok?{h:J.h12(q.h),m:q.m}:{h:J.h12(q.h+1),m:q.m};
  if(q.k==="mapa")return ok?q.id:J.barajar(J.mapaZonas(q.nivel).filter(x=>x!==q.id))[0];}
 // --- lo que recibe cada aparato ---
-function carga(q){if(q.k==="test")return {ops:q.ops};if(q.k==="clas")return {bins:q.bins,pal:q.pal};if(q.k==="ord")return {dir:q.dir||"",fichas:q.fichas};if(q.k==="reloj")return {dig:q.dig};if(q.k==="mapa")return {nivel:q.nivel};if(q.say)return {say:q.say,voz:VOZ};return {};}
+function carga(q){if(q.k==="test")return q.say?{ops:q.ops,say:q.say,voz:q.voz||VOZ}:{ops:q.ops};if(q.k==="clas")return {bins:q.bins,pal:q.pal};if(q.k==="ord")return {dir:q.dir||"",fichas:q.fichas};if(q.k==="reloj")return {dig:q.dig};if(q.k==="mapa")return {nivel:q.nivel};if(q.say)return {say:q.say,voz:VOZ};return {};}
 function mandaPregunta(num){const q=PR[n];canal.envia(Object.assign({t:"preg",n,total:MODO==="carrera"?0:PR.length,k:q.k,p:q.p,seg:q.seg,a:num||null},carga(q)));}
 // --- corrección: f = parte acertada, de 0 a 1 ---
 const normTxt=s=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?¡¿]+$/,"");

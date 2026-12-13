@@ -132,7 +132,7 @@ function cab(m){return `<div class="cabe"><span>Nº ${numTxt()} · ${L("Pregunta
 const esc=t=>String(t).replace(/[<>&]/g,"");
 function pregunta(m){const k=m.k||"test";document.onkeydown=null;
  if(k==="test"){a.innerHTML=cab(m)+`<p class="sub" style="margin-top:40px">${L("Mira la pregunta en la pizarra","Mira la pregunta a la pissarra")}</p><div class="resps" id="rs"></div>`;
-  J.respuestas(document.getElementById("rs"),{ops:m.ops},i=>contesta(i));return;}
+  J.respuestas(document.getElementById("rs"),{ops:m.ops,say:m.say,voz:m.voz,noAuto:1},i=>contesta(i));return;}
  if(k==="num"){let v="";a.innerHTML=cab(m)+`<p class="preg">${m.p}</p><input class="campo" id="cv" readonly><div class="teclas num">${[1,2,3,4,5,6,7,8,9,",",0,"⌫"].map(x=>`<button data-k="${x}">${x==="⌫"?J.ICO.borrar:x}</button>`).join("")}</div><button class="bt" id="env">${L("Enviar","Enviar")}</button>`;
   const cv=document.getElementById("cv");
   const toca=x=>{if(x==="⌫")v=v.slice(0,-1);else if(v.length<12&&!(x===","&&v.includes(",")))v+=x;cv.value=v;};
