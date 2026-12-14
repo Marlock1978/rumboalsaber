@@ -187,3 +187,20 @@ dialog .botones{display:flex;gap:12px;justify-content:flex-end;margin-top:22px}
 .panel ::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:hover{background:radial-gradient(120% 60% at 35% 25%,#ffc196 0%,#f5904f 38%,#ec6d32 70%,var(--naranja2) 100%)}
 .panel ::-webkit-scrollbar-button{display:none}
 @supports not selector(::-webkit-scrollbar){html,.lado{scrollbar-color:var(--naranja) var(--crema2)}}
+
+/* Ventana de bienvenida Beta (14-12-2026) */
+.dlg-beta{width:min(92vw,560px);max-height:92vh;overflow:visible;padding:70px clamp(22px,5vw,40px) 30px;border:3px solid var(--borde);border-radius:32px;background:#fff;text-align:center;box-shadow:0 14px 0 var(--crema2),0 24px 70px rgba(40,20,0,.3)}
+.dlg-beta[open]{animation:betaEntra .45s var(--sal)}
+@keyframes betaEntra{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.beta-icono{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:116px;height:116px;border-radius:50%;background:var(--crema);border:3px solid var(--borde);display:grid;place-items:center;box-shadow:0 6px 0 var(--crema2)}
+.beta-icono img{width:92px;height:92px;animation:betaSobre 2.4s ease-in-out .5s infinite}
+@keyframes betaSobre{0%,100%{transform:rotate(0)}8%{transform:rotate(-9deg)}16%{transform:rotate(8deg)}24%{transform:rotate(0)}}
+.beta-chip{display:inline-block;background:var(--naranja);color:#fff;border-radius:999px;padding:6px 16px;font-weight:900;font-size:15px;box-shadow:0 3px 0 var(--naranja2)}
+.dlg-beta h2{font-size:clamp(26px,4vw,32px);margin:14px 0 10px;line-height:1.15}
+.dlg-beta p{margin:10px 0;line-height:1.5;color:var(--tinta);font-size:17px}
+.beta-correo{display:inline-block;margin:8px 0 2px;font-size:20px;font-weight:900;color:var(--naranja2);text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+.dlg-beta .botones{justify-content:center;flex-wrap:wrap;margin-top:22px}
+.dlg-beta .botones .bt{text-decoration:none;min-width:190px;padding:16px 26px;font-size:18px}
+@media (max-height:700px){.dlg-beta p{font-size:16px;margin:7px 0}}
+.dlg-beta .nw{white-space:nowrap}
+.dlg-beta::backdrop{background:rgba(43,33,24,.5);backdrop-filter:blur(3px)}

@@ -87,7 +87,7 @@ async function arranca() {
   $("#entrada").hidden = true; $("#panel").hidden = false;
   const [u, d] = estado.correo.split("@");
   $("#correo-oculto").textContent = u.slice(0, 1) + "•••••@" + d;
-  pintaNombre(); pintaSobre();
+  pintaNombre(); pintaSobre(); muestraBeta();
   let deJuegos = null; try { deJuegos = (JSON.parse(localStorage.getItem("juegos:clase") || "null") || {}).id; } catch {}
   const guardada = deJuegos || localStorage.getItem("docentes:clase");
   await eligeClase(estado.clases.find(c => c.id === guardada) ? guardada : estado.clases[0]?.id);
@@ -333,4 +333,12 @@ $("#borrar-cuenta").onclick = async () => {
 };
 
 arranca();
+
+// Ventana de bienvenida de la versión Beta: sale la primera vez que se entra en este aparato.
+function muestraBeta(forzar) {
+  const d = $("#dlg-beta"); if (!d || (!forzar && localStorage.getItem("docentes:beta:vista"))) return;
+  $("#beta-ok").onclick = () => d.close();
+  if (!d.open) d.showModal();
+  try { localStorage.setItem("docentes:beta:vista", "1"); } catch {}
+}
 })();
