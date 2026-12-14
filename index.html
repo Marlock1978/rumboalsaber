@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="rumbo-web-R25">
+<meta name="version" content="rumbo-web-R26">
 <title>Rumbo al Saber</title>
 <meta name="description" content="Rumbo al Saber: el ciclo de 4.º a 6.º de Primaria, explicado y practicado en casa. Currículo oficial LOMLOE con láminas, práctica y repaso, seguimiento para la familia y sin anuncios.">
 <link rel="icon" href="img/libro.webp">
@@ -148,7 +148,13 @@ section{padding:84px 0}
 .fin p{color:#d9cdbf;margin:12px auto 24px;max-width:30em}
 footer{padding:34px 0 46px;font-size:15px;color:var(--ink2)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-footer .v{margin-left:auto}
+footer .v{margin-left:0}
+footer .w{justify-content:center}
+.fc{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 48px;padding:0 20px 26px}
+.fc a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-size:21px}
+.fc a:hover b{text-decoration:underline}
+.fc img{width:56px;height:56px;object-fit:contain}
+@media(max-width:480px){.fc a{font-size:18px;gap:12px}.fc img{width:48px;height:48px}}
 @media(max-width:860px){
   .cuad-g{grid-template-columns:1fr}
   .lib{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 22px}
@@ -354,9 +360,12 @@ header .btn{white-space:nowrap}
   </div>
 </div>
 
-<footer><div class="w">
-  <a href="mailto:hola@rumboalsaber.app">hola@rumboalsaber.app</a><a href="https://www.instagram.com/cole.rumboalsaber/" target="_blank" rel="noopener">Instagram @cole.rumboalsaber</a><a href="ayuda/">Ayuda para familias</a><a href="privacidad.html">Privacidad</a>
-  <span class="v">Web R25</span>
+<footer><div class="fc">
+  <a href="mailto:hola@rumboalsaber.app"><img src="img/r25/ic_correo.webp" alt="Correo" loading="lazy"><b>hola@rumboalsaber.app</b></a>
+  <a href="https://www.instagram.com/cole.rumboalsaber/" target="_blank" rel="noopener"><img src="img/r25/ic_instagram.webp" alt="Instagram" loading="lazy"><b>@cole.rumboalsaber</b></a>
+</div><div class="w">
+  <a href="ayuda/">Ayuda para familias</a><a href="privacidad.html">Privacidad</a>
+  <span class="v">Web R26</span>
 </div></footer>
 <script>
 (function(){var c=document.querySelector('.crece'),et=c.querySelector('.et'),n={4:'4.º · 9 años',5:'5.º · 10-11 años',6:'6.º · 11-12 años'};
