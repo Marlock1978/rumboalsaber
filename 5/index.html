@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="rumbo-web-R25-5">
+<title>5.º de Primaria · Rumbo al Saber</title>
+<link rel="icon" href="../img/libro.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+:root{--n0:#0d0a2c;--n1:#17104a;--n2:#241a6e;--az:#2a8bff;--ci:#2de2e6;--am:#ffd400;--na:#ff8a00;--ro:#ff3d8b;--tx:#eef0ff;--tx2:#b9bce6;
+  --f:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;--d:"Luckiest Guy","Arial Black",var(--f)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+section{scroll-margin-top:60px}
+body{margin:0;background:var(--n0);color:var(--tx);font:700 18px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0}
+h2{font-size:clamp(36px,5.4vw,68px);rotate:-2deg;-webkit-text-stroke:.06em #0a0730;paint-order:stroke fill;text-shadow:.05em .07em 0 #0a0730}
+h2 em{font-style:normal;color:var(--am)}
+h3{font-size:24px;letter-spacing:.02em}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--tx2);max-width:34em;margin:18px 0 0}
+.cen{text-align:center}.cen .lead{margin-left:auto;margin-right:auto}
+section{padding:96px 0;position:relative}
+/* botones inclinados */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 30px;background:var(--am);color:#1a1200;font:400 22px/1 var(--d);text-transform:uppercase;text-decoration:none;border:0;transform:skewX(-8deg);box-shadow:0 6px 0 #a86a00,0 14px 26px -10px rgba(255,212,0,.6);transition:translate .15s,box-shadow .15s}
+.btn>span{display:inline-block;transform:skewX(8deg);padding-top:.12em}
+.btn:hover{translate:0 -3px}.btn:active{translate:0 4px;box-shadow:0 2px 0 #a86a00}
+.btn.sec{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45) inset}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(13,10,44,.86);backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,255,255,.08)}
+header .w{display:flex;align-items:center;gap:18px;height:70px}
+header .logo{height:44px;width:auto}
+header .volver{font-weight:900;font-size:16px;text-decoration:none;color:var(--tx2);margin-left:auto}
+header .volver:hover{color:#fff}
+.lng{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}.lng button{border:0;background:none;color:var(--tx2);font:900 15px/1 var(--f);padding:9px 13px;border-radius:99px;cursor:pointer}.lng button.on{background:var(--am);color:#1a1200}
+header .btn{min-height:42px;font-size:17px;padding:0 18px;box-shadow:0 4px 0 #a86a00}
+/* portada */
+.hero{padding:54px 0 90px;background:radial-gradient(120% 90% at 80% 10%,#3a22b8 0%,var(--n1) 45%,var(--n0) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20%;background:repeating-conic-gradient(from 0deg at 72% 46%,rgba(255,255,255,.05) 0 6deg,transparent 6deg 14deg);animation:gira 80s linear infinite;pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--az);color:#fff;font-weight:900;font-size:14px;letter-spacing:.07em;text-transform:uppercase;padding:7px 16px;transform:skewX(-8deg)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--am);animation:late 1.4s ease-in-out infinite}
+h1{font-size:clamp(92px,10.5vw,150px);line-height:.86;margin:22px 0 0;rotate:-4deg;color:#fff;-webkit-text-stroke:.05em #17094f;paint-order:stroke fill;text-shadow:.045em .06em 0 var(--na),.09em .12em 0 #17094f}
+h1 small{display:block;font-size:.4em;line-height:1;color:var(--am);margin-top:.3em;text-shadow:.06em .08em 0 #17094f}
+.hero .lead{color:#dfe2ff;margin-top:34px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:30px}
+.hero .arte{position:relative;rotate:3deg}
+.hero .arte img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:26px;border:5px solid #fff;box-shadow:14px 16px 0 var(--az),0 30px 60px -20px #000}
+.hero .arte::after{content:"";position:absolute;inset:auto -18px -26px auto;width:120px;height:120px;background:radial-gradient(circle,var(--am) 0 34%,transparent 36%),repeating-conic-gradient(var(--am) 0 12deg,transparent 12deg 30deg);border-radius:50%;animation:gira 14s linear infinite;z-index:-1}
+/* cinta que corre */
+.cinta{background:var(--am);color:#1a1200;font:400 24px/1 var(--d);text-transform:uppercase;overflow:hidden;rotate:-1.5deg;margin:-26px -20px 0;position:relative;z-index:3;box-shadow:0 10px 30px -10px #000}
+.cinta div{display:flex;width:max-content;animation:corre 32s linear infinite;padding:15px 0 11px}
+.cinta span{padding:0 22px;white-space:nowrap}.cinta span::after{content:"★";margin-left:44px;color:var(--ro)}
+/* vestidor */
+.vest{background:linear-gradient(180deg,var(--n0),var(--n1))}
+.vg{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:34px;margin-top:54px;align-items:start}
+.esc{position:relative;border-radius:30px;overflow:hidden;background:radial-gradient(90% 60% at 50% 38%,#4b34e0 0%,#221672 55%,#120c40 100%);border:3px solid rgba(255,255,255,.16);aspect-ratio:430/600}
+.esc::before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.07) 0 7deg,transparent 7deg 16deg);animation:gira 60s linear infinite}
+.esc .suelo{position:absolute;left:16%;right:16%;bottom:5.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(45,226,230,.75),rgba(45,226,230,.18) 70%,transparent);box-shadow:0 0 0 3px rgba(45,226,230,.55) inset;animation:late 2.6s ease-in-out infinite}
+.fig{position:absolute;left:50%;bottom:8%;height:86%;aspect-ratio:640/1561;translate:-50% 0}
+.fig img{position:absolute;inset:0;width:100%;height:100%;opacity:0;max-width:none}
+.fig img.on{opacity:1}
+.fig.salta{animation:salta .5s cubic-bezier(.3,1.5,.5,1)}
+.esc .mas{position:absolute;left:5%;bottom:13%;width:25%;animation:flota 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.esc .mas.salta{animation:salta .5s cubic-bezier(.3,1.5,.5,1)}
+.esc .gen{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:3}
+.esc .gen button,.esc .azar{border:0;background:rgba(10,7,48,.72);color:#fff;font-weight:900;font-size:15px;padding:9px 14px;border-radius:12px;min-height:44px}
+.esc .gen button.on{background:var(--am);color:#1a1200}
+.esc .azar{position:absolute;right:14px;top:14px;z-index:3;background:var(--ro)}
+.esc .destello{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.75),transparent 55%);opacity:0;pointer-events:none}
+.esc .destello.on{animation:destello .5s ease-out}
+.pan{min-width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:0;background:rgba(255,255,255,.1);color:var(--tx2);font:400 19px/1 var(--d);text-transform:uppercase;padding:14px 18px 10px;transform:skewX(-8deg);min-height:46px;transition:background .2s,translate .2s}
+.tabs button.on{background:var(--am);color:#1a1200;translate:0 -3px}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:18px}
+.it{position:relative;border:3px solid var(--qc);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 34%,#120c40),#120c40);padding:0 0 8px;overflow:hidden;text-align:center;transition:translate .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;animation:entra .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*35ms)}
+.it:hover{translate:0 -5px}
+.it.on{box-shadow:0 0 0 3px #fff,0 0 26px var(--qc)}
+.it.normal{--qc:#8f9bb5}.it.raro{--qc:#4da3ff}.it.especial{--qc:#c06bff}.it.unico{--qc:#ffb300}
+.it .th{position:relative;aspect-ratio:1;overflow:hidden}
+.it .th img{position:absolute;left:50%;translate:-50% 0;max-width:none;width:auto}
+.th.pelo img{height:339%;top:-4%}.th.arriba img{height:300%;top:-73%}.th.abajo img{height:260%;top:-133%}.th.pies img{height:312%;top:-212%}
+.th.masc img{position:static;translate:none;width:84%;margin:8% auto 0}
+.it b{display:block;font-size:13px;line-height:1.15;font-weight:900;padding:2px 6px 0;min-height:30px}
+.it .q{position:absolute;left:0;top:0;background:var(--qc);color:#0a0730;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px 1px;border-radius:0 0 10px 0}
+.nota{color:var(--tx2);font-size:15.5px;margin:18px 0 0}
+/* premios */
+.prem{background:var(--n1)}
+.prem::before,.masc::before{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;background:inherit;clip-path:polygon(0 0,100% 0,100% 0,0 100%)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.paso{position:relative;background:linear-gradient(160deg,#2b1f86,#1a1260);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:30px 24px 26px;transition:translate .3s cubic-bezier(.3,1.6,.5,1),rotate .3s}
+.paso:hover{translate:0 -8px;rotate:-1deg}
+.paso .n{position:absolute;left:-10px;top:-18px;width:58px;height:58px;display:grid;place-items:center;background:var(--am);color:#1a1200;font:400 32px/1 var(--d);padding-top:5px;transform:skewX(-8deg);box-shadow:5px 5px 0 #0a0730}
+.paso h3{margin-top:22px;color:#fff}
+.paso p{margin:10px 0 0;color:var(--tx2);font-size:17px}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.cal div{--qc:#8f9bb5;border:3px solid var(--qc);border-radius:18px;padding:18px 12px 14px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 30%,#120c40),#120c40);font:400 22px/1 var(--d);text-transform:uppercase;color:#fff;position:relative;overflow:hidden}
+.cal .r{--qc:#4da3ff}.cal .e{--qc:#c06bff}.cal .u{--qc:#ffb300}
+.cal div small{display:block;font:800 14px/1.25 var(--f);text-transform:none;color:var(--tx2);margin-top:8px}
+.cal .u::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);translate:-100% 0;animation:brillo 3s ease-in-out infinite}
+/* mascotas */
+.masc{background:linear-gradient(180deg,#1b1464,#2a1a8a)}
+.pets{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:54px}
+.pet{border:0;background:rgba(255,255,255,.07);border-radius:24px;padding:14px;transition:background .2s,scale .25s cubic-bezier(.3,1.7,.5,1)}
+.pet img{width:100%;animation:flota 3.6s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+.pet:nth-child(2n) img{animation-duration:4.3s;animation-delay:-1s}.pet:nth-child(3n) img{animation-duration:3.1s;animation-delay:-2s}
+.pet:hover{background:rgba(255,255,255,.16);scale:1.08}.pet:active img{animation:salta .4s}
+/* asignaturas */
+.asig{background:var(--n0)}
+.ag{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:54px}
+.as{border-radius:22px;padding:26px 16px 20px;text-align:center;background:var(--c);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.35);transform:skewX(-4deg);transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+.as:hover{translate:0 -8px}
+.as>*{transform:skewX(4deg)}
+.as .e{font-size:44px;line-height:1}
+.as h3{font-size:22px;margin-top:12px}
+.as p{margin:8px 0 0;font-size:15px;font-weight:900;opacity:.92}
+.trio{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.trio span{background:rgba(255,255,255,.09);border-radius:99px;padding:10px 20px;font-weight:900;font-size:16px}
+.trio b{color:var(--am)}
+/* familias */
+.fam{background:#fbf7f0;color:#2b211b}
+.fam h2{color:#17104a;-webkit-text-stroke:0;text-shadow:none;rotate:-1.5deg}.fam h2 em{color:#2b7fc4}
+.fam .lead{color:#6a5a4e}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.tile{background:#fff;border-radius:20px;padding:20px 18px;font-weight:900;font-size:17px;line-height:1.3;box-shadow:0 10px 26px -18px rgba(40,20,90,.6);border-bottom:5px solid #2b7fc4}
+/* final */
+.fin{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#3a22b8,var(--n0))}
+.fin .ctas{display:flex;flex-wrap:wrap;gap:18px 24px;justify-content:center;margin-top:34px}
+footer{padding:30px 0 44px;font-size:15px;color:var(--tx2);background:var(--n0)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer .v{margin-left:auto}
+
+/* ---- B: cómo funciona, temario, minijuegos, modos, tutores, progreso ---- */
+.como{background:var(--n0)}
+.cg{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;margin-top:54px}
+.lam{border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:-12px 14px 0 var(--ci),0 30px 60px -20px #000;rotate:-2deg;background:#fff}
+.lam img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lam figcaption{background:#fff;color:#17104a;font-weight:900;font-size:15px;padding:8px 14px}
+figure{margin:0}
+.pasos4{display:grid;gap:14px;counter-reset:p}
+.p4{position:relative;background:linear-gradient(160deg,#2b1f86,#1a1260);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px 16px 74px;transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+.p4:hover{translate:8px 0}
+.p4::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;background:var(--am);color:#1a1200;font:400 26px/1 var(--d);padding-top:4px;transform:skewX(-8deg)}
+.p4 h3{font-size:21px;color:#fff}.p4 p{margin:4px 0 0;color:var(--tx2);font-size:16px}
+.tem{background:linear-gradient(180deg,var(--n1),#1b1464)}
+.cifras{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;margin-top:36px}
+.cifras div{text-align:center;font-weight:900;color:var(--tx2);font-size:16px}
+.cifras b{display:block;font:400 clamp(44px,6vw,72px)/1 var(--d);color:var(--am);text-shadow:.05em .07em 0 #0a0730}
+.tt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.tt button{border:0;background:var(--c);color:#fff;font:400 19px/1 var(--d);text-transform:uppercase;padding:15px 20px 11px;transform:skewX(-8deg);min-height:48px;opacity:.5;transition:opacity .2s,translate .2s}
+.tt button.on{opacity:1;translate:0 -4px;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+.tp{display:none;margin-top:26px}.tp.on{display:block}
+.tp .est{display:inline-block;background:var(--c);color:#fff;font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;transform:skewX(-8deg);margin-bottom:16px}
+.tp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:u}
+.tp li{counter-increment:u;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;font-weight:800;animation:entra .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*30ms)}
+.tp li img{width:46px;height:46px;flex:none;object-fit:contain}
+.tp li span::before{content:counter(u) ". ";color:var(--am);font-weight:900}
+.jue{background:var(--n0)}
+.mj{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:50px}
+.mj span{background:linear-gradient(160deg,#2b1f86,#1a1260);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 20px;font-weight:900;font-size:17px;transition:translate .25s cubic-bezier(.3,1.6,.5,1),rotate .25s,border-color .2s}
+.mj span:nth-child(odd){rotate:-1.5deg}.mj span:nth-child(even){rotate:1.2deg}
+.mj span:hover{translate:0 -6px;rotate:0deg;border-color:var(--am)}
+.modos{background:var(--n1)}
+.tut{background:linear-gradient(180deg,var(--n0),var(--n1))}
+.tg{display:grid;gap:18px;margin-top:20px}.t5{grid-template-columns:repeat(5,1fr)}.t2{grid-template-columns:repeat(2,minmax(0,240px));justify-content:center}
+.tsub{text-align:center;margin-top:48px;font-size:26px;color:var(--am);letter-spacing:.04em}
+.tu{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#4b34e0,#1a1260 70%);border:2px solid rgba(255,255,255,.16);text-align:center;padding:14px 10px 16px;transition:translate .3s cubic-bezier(.3,1.6,.5,1)}
+.tu:hover{translate:0 -8px}
+.tu img{height:230px;width:auto;margin:0 auto;filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))}
+.tu h3{margin-top:10px;font-size:23px;color:#fff}
+.tu p{margin:4px 0 0;font-size:14.5px;color:var(--tx2);font-weight:800}
+.aviso{display:inline-block;margin-top:26px;background:rgba(255,212,0,.14);border:2px dashed var(--am);color:#ffe98a;border-radius:14px;padding:10px 18px;font-size:15.5px;font-weight:800}
+.prog{background:var(--n0)}
+
+.tile img{flex:none;width:72px;height:60px;object-fit:contain}
+.tile{display:flex;align-items:center;gap:12px}
+.tt button{display:inline-flex;align-items:center;gap:8px}.tt button img{width:34px;height:34px;object-fit:contain;transform:skewX(8deg)}
+.mj span{display:inline-flex;align-items:center;gap:10px}.mj span img{width:44px;height:44px;object-fit:contain}
+.pin{background:linear-gradient(180deg,#fbf7f0,#f1e9dc);color:#2b211b}
+.pg{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.lg{width:min(380px,34vw);background:#fff;border-radius:30px;padding:26px 26px 28px;box-shadow:0 22px 44px -20px rgba(60,40,20,.55),0 0 0 3px #e6dccb inset;rotate:-2deg;display:grid;gap:20px}
+.lgh{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;color:#17104a}.lgh img{height:46px;width:auto}
+.lgp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lgp i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#17104a;color:#ffd21e;font-size:clamp(26px,3.2vw,40px);font-weight:900;line-height:1;box-shadow:0 5px 0 #0b0730}
+.lgb{display:block;text-align:center;background:#2b7fc4;color:#fff;font-weight:900;font-size:20px;border-radius:16px;padding:13px;box-shadow:0 5px 0 #1c5a90}
+.pin h2{color:#17104a;-webkit-text-stroke:0;text-shadow:none}.pin h2 em{color:#2b7fc4}.pin .lead{color:#6a5a4e;margin-left:0}
+.pl{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.pl li{background:#fff;border-left:6px solid #2b7fc4;border-radius:14px;padding:14px 18px;font-weight:800;font-size:17px;box-shadow:0 4px 0 rgba(60,40,20,.08)}
+/* movimiento */
+@keyframes gira{to{rotate:360deg}}
+@keyframes corre{to{translate:-50% 0}}
+@keyframes late{0%,100%{opacity:.6;scale:1}50%{opacity:1;scale:1.06}}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes salta{0%{scale:1}35%{scale:1.07 .93}65%{scale:.96 1.05}100%{scale:1}}
+@keyframes destello{0%{opacity:.9}100%{opacity:0}}
+@keyframes entra{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes brillo{0%,55%{translate:-100% 0}100%{translate:100% 0}}
+@keyframes wordup{0%{transform:translateY(118%) rotate(4deg)}58%{transform:translateY(-9%) rotate(-1deg)}76%{transform:translateY(3%)}100%{transform:none}}
+.mask .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .1em .22em;margin:-.16em -.1em -.22em}
+.mov .mask .wd>span{display:inline-block;transform:translateY(118%) rotate(4deg);transform-origin:0 100%}
+.mov .mask.in .wd>span{animation:wordup .95s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i)*70ms)}
+.mon{background:var(--n0)}.ic6{row-gap:64px;margin-top:76px}
+.paso .ic{position:absolute;left:14px;top:-44px;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}.ic6 .paso h3{margin-top:38px}
+.nota{text-align:center;margin:44px auto 0;max-width:34em;color:var(--am);font-weight:900;font-size:19px}
+.res{background:linear-gradient(180deg,#1b1464,#120c40)}
+.clv{display:flex;align-items:center;gap:26px;max-width:760px;margin:44px auto 0;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:26px;padding:20px 28px}
+.clv img{width:150px;height:auto;flex:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}.clv p{margin:0;font-size:18px;color:var(--tx2)}.clv b{color:#fff;display:block;font-size:21px;margin-bottom:4px}
+.sub{font:400 clamp(26px,3vw,36px)/1 var(--d);text-transform:uppercase;color:var(--ci);margin:64px 0 0;text-align:center}
+.mide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.mide>div{background:linear-gradient(160deg,#2b1f86,#1a1260);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:18px 20px 20px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center}
+.mide img{width:64px;height:64px;object-fit:contain;grid-row:1/3;align-self:start}.mide b{color:#fff;font-size:19px;line-height:1.2;align-self:end}.mide span{color:var(--tx2);font-size:16px;line-height:1.35;align-self:start}
+.rex{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.rex article{--k:var(--ci);background:#120c40;border:3px solid var(--k);border-radius:24px;padding:22px 22px 20px}
+.rex .warn{--k:var(--am)}.rex .alert{--k:var(--ro)}
+.rtag{display:inline-block;background:var(--k);color:#0d0a2c;font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:99px}
+.rex h4{margin:14px 0 0;font-size:22px;color:#fff;line-height:1.15}
+.rdata{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:12px 0 6px}.rdata b{font:400 46px/1 var(--d);color:#fff}.rdata i{font-style:normal;color:var(--tx2);font-size:28px}.rdata .up{color:var(--ci)}.rdata .bad{color:var(--k)}.rdata small{color:var(--tx2);font-size:15px;font-weight:800;flex-basis:100%}
+.rex p{margin:10px 0 0;color:var(--tx2);font-size:16px;line-height:1.4}.rex strong{color:#fff}
+.tds{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}.td{display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:10px 24px 10px 16px;border-radius:20px;background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(255,255,255,.22) inset;color:#fff}.td svg{width:32px;height:32px;flex:none}.td small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}.td b{display:block;font-size:21px;font-weight:900;line-height:1.1}
+.mov .rv{opacity:0;translate:0 44px;transition:opacity .7s ease,translate 1s cubic-bezier(.34,1.42,.52,1);transition-delay:calc(var(--r,0)*.12s)}
+.mov .rv.in{opacity:1;translate:none}
+.mov .pp{opacity:0;scale:.4;transition:opacity .4s,scale .8s cubic-bezier(.34,1.8,.5,1);transition-delay:calc(var(--r,0)*.07s)}
+.mov .pp.in{opacity:1;scale:1}
+.mov .hero .arte{opacity:0;translate:80px 0;rotate:12deg;transition:opacity .6s .3s,translate 1s cubic-bezier(.34,1.5,.5,1) .3s,rotate 1s cubic-bezier(.34,1.5,.5,1) .3s}
+.mov .hero .arte.in{opacity:1;translate:none;rotate:3deg}
+@media(max-width:860px){
+  section{padding:70px 0}
+  .hero{padding-top:34px}.hero .w{grid-template-columns:1fr;gap:34px}
+  .vg{grid-template-columns:1fr}.esc{max-width:400px;margin:0 auto;width:100%}
+  .g3{grid-template-columns:1fr;gap:34px}.cg{grid-template-columns:1fr}.tp ol{grid-template-columns:1fr}.t5,.t2{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr;gap:20px;justify-items:center}.lg{width:min(320px,86vw)}.tu img{height:170px}.tt button{font-size:16px;padding:13px 13px 9px}.cal{grid-template-columns:1fr 1fr}
+  .pets{grid-template-columns:repeat(3,1fr);gap:12px}
+  .ag{grid-template-columns:1fr 1fr}.as:last-child{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr 1fr}.mide,.rex{grid-template-columns:1fr}.clv{flex-direction:column;text-align:center;gap:12px;padding:22px 20px}.ic6{row-gap:70px}
+  header .btn{display:none}
+  header .w{gap:10px}header .volver{font-size:14px;white-space:nowrap}header .logo{height:38px}.lng button{padding:8px 10px;font-size:14px}
+  .its{grid-template-columns:repeat(3,1fr);gap:9px}
+  .tabs button{font-size:16px;padding:13px 13px 9px}
+  .cinta{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("mov")</script>
+<style>footer a{color:inherit;text-decoration:none}footer a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<header><div class="w">
+  <a href="../index.html" aria-label="Inicio de Rumbo al Saber"><img class="logo" src="../img/logo_rumbo.webp" alt="Rumbo al Saber"></a>
+  <a class="volver" href="../index.html">← Todos los cursos</a>
+  <div class="lng" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="ca">CA</button></div>
+  <a class="btn" href="#vestidor"><span>Crea tu personaje</span></a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <span class="chip rv"><i></i>5.º de Primaria · En preparación</span>
+    <h1 class="tit">5.º<small>Sube de nivel</small></h1>
+    <p class="lead rv" style="--r:3">Todo 5.º de Primaria con un estilo más mayor: crea tu personaje, gana ropa y mascotas estudiando y demuestra lo que sabes.</p>
+    <div class="ctas rv" style="--r:4"><a class="btn" href="#vestidor"><span>Crea tu personaje</span></a><a class="btn sec" href="#asignaturas"><span>Ver asignaturas</span></a></div>
+  </div>
+  <div class="arte io"><img src="../img/r25/mini5.webp" alt="Una chica y un chico de 5.º, con ropa de colores eléctricos, listos para la misión"></div>
+</div></section>
+
+<div class="cinta" aria-hidden="true"><div><span>Matemáticas</span><span>Lengua</span><span>Inglés</span><span>Ciencias</span><span>Personajes</span><span>Mascotas</span><span>Premios</span><span>Retos</span><span>Matemáticas</span><span>Lengua</span><span>Inglés</span><span>Ciencias</span><span>Personajes</span><span>Mascotas</span><span>Premios</span><span>Retos</span></div></div>
+
+<section class="como"><div class="w">
+  <div class="cen"><h2 class="tit">Primero entender, <em>después demostrar</em></h2>
+  <p class="lead rv">Cada unidad sigue los mismos cuatro pasos, igual que en clase.</p></div>
+  <div class="cg">
+    <figure class="lam rv"><img src="img/lamina.svg" data-ca="img/lamina_ca.svg" alt="Lámina animada de la lección «Las fracciones»"><figcaption>Lámina animada · Matemáticas · Las fracciones</figcaption></figure>
+    <div class="pasos4">
+      <div class="p4 rv"><h3>Lección con lámina animada</h3><p>La explicación, paso a paso, con un dibujo que se mueve y lectura en voz alta.</p></div>
+      <div class="p4 rv" style="--r:1"><h3>Entrenamiento</h3><p>10 preguntas con pistas. Si falla, la app le explica por qué.</p></div>
+      <div class="p4 rv" style="--r:2"><h3>Reto</h3><p>14 preguntas sin ayuda. El reto pone la nota de la unidad.</p></div>
+      <div class="p4 rv" style="--r:3"><h3>Minijuego</h3><p>Para practicar lo aprendido de otra manera.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="asignaturas" class="tem"><div class="w">
+  <div class="cen"><h2 class="tit">Todo 5.º, <em>unidad por unidad</em></h2>
+  <p class="lead rv">Los contenidos siguen el currículo oficial (LOMLOE, Real Decreto 157/2022).</p></div>
+  <div class="cifras"><div class="pp"><b>5</b>asignaturas</div><div class="pp" style="--r:1"><b>60</b>unidades</div><div class="pp" style="--r:2"><b>+400</b>lecciones</div></div>
+  <div class="tt rv"><button data-a="mat" style="--c:#2a6fdb" class=on><img src="img/i/mat.webp" alt="">Matemáticas</button><button data-a="len" style="--c:#d9366a"><img src="img/i/len.webp" alt="">Lengua</button><button data-a="med" style="--c:#1e9b6b"><img src="img/i/med.webp" alt="">Conocimiento del Medio</button><button data-a="ing" style="--c:#7a3fe0"><img src="img/i/ing.webp" alt="">Inglés</button><button data-a="cat" style="--c:#d97a12"><img src="img/i/cat.webp" alt="">Catalán (opcional)</button></div>
+  <div class="tp on" data-a="mat" style="--c:#2a6fdb"><span class="est">14 unidades · 94 lecciones</span><ol><li style="--i:0"><img src="img/i/num_grandes.webp" alt=""><span>Los números grandes: hasta los millones</span></li><li style="--i:1"><img src="img/i/operar.webp" alt=""><span>Operar con números naturales</span></li><li style="--i:2"><img src="img/i/potencias.webp" alt=""><span>Las potencias</span></li><li style="--i:3"><img src="img/i/divisores.webp" alt=""><span>Múltiplos y divisores</span></li><li style="--i:4"><img src="img/i/fracciones.webp" alt=""><span>Las fracciones</span></li><li style="--i:5"><img src="img/i/decimales.webp" alt=""><span>Los números decimales</span></li><li style="--i:6"><img src="img/i/opdecimales.webp" alt=""><span>Operar con decimales</span></li><li style="--i:7"><img src="img/i/porcentajes.webp" alt=""><span>Porcentajes y proporciones</span></li><li style="--i:8"><img src="img/i/dinero.webp" alt=""><span>Dinero y consumo responsable</span></li><li style="--i:9"><img src="img/i/medida.webp" alt=""><span>Medir con el sistema métrico decimal</span></li><li style="--i:10"><img src="img/i/angulos.webp" alt=""><span>Ángulos y figuras planas</span></li><li style="--i:11"><img src="img/i/cuerpos.webp" alt=""><span>Planos, movimientos y cuerpos</span></li><li style="--i:12"><img src="img/i/estadistica.webp" alt=""><span>Estadística y azar</span></li><li style="--i:13"><img src="img/i/patrones.webp" alt=""><span>Patrones, incógnitas y algoritmos</span></li></ol></div><div class="tp" data-a="len" style="--c:#d9366a"><span class="est">10 unidades · 75 lecciones</span><ol><li style="--i:0"><img src="img/i/lenguas.webp" alt=""><span>Las lenguas y quienes las hablan</span></li><li style="--i:1"><img src="img/i/comunicar.webp" alt=""><span>Comunicarse: el contexto y la conversación</span></li><li style="--i:2"><img src="img/i/hablar.webp" alt=""><span>Hablar en público</span></li><li style="--i:3"><img src="img/i/leer.webp" alt=""><span>Leer y comprender</span></li><li style="--i:4"><img src="img/i/textos.webp" alt=""><span>Las clases de textos</span></li><li style="--i:5"><img src="img/i/escribir.webp" alt=""><span>Escribir paso a paso</span></li><li style="--i:6"><img src="img/i/informacion.webp" alt=""><span>Buscar y contrastar información</span></li><li style="--i:7"><img src="img/i/literatura.webp" alt=""><span>Leer literatura</span></li><li style="--i:8"><img src="img/i/gramatica.webp" alt=""><span>La gramática: palabras y oraciones</span></li><li style="--i:9"><img src="img/i/ortografia.webp" alt=""><span>Palabras, acentos y ortografía</span></li></ol></div><div class="tp" data-a="med" style="--c:#1e9b6b"><span class="est">15 unidades · en preparación</span><ol><li style="--i:0"><img src="img/i/laboratorio.webp" alt=""><span>Investigar como en un laboratorio</span></li><li style="--i:1"><img src="img/i/nutricion.webp" alt=""><span>La nutrición: comer, respirar, transportar y eliminar</span></li><li style="--i:2"><img src="img/i/comer_bien.webp" alt=""><span>Comer bien y vivir bien</span></li><li style="--i:3"><img src="img/i/auxilios.webp" alt=""><span>Prevenir y ayudar: primeros auxilios</span></li><li style="--i:4"><img src="img/i/rocas.webp" alt=""><span>Rocas, minerales y relieve</span></li><li style="--i:5"><img src="img/i/materia.webp" alt=""><span>La materia: masa, volumen y densidad</span></li><li style="--i:6"><img src="img/i/energia.webp" alt=""><span>La energía y la electricidad</span></li><li style="--i:7"><img src="img/i/digital.webp" alt=""><span>Un mundo digital seguro</span></li><li style="--i:8"><img src="img/i/robot.webp" alt=""><span>Diseñar y programar</span></li><li style="--i:9"><img src="img/i/universo.webp" alt=""><span>El universo y nuestro planeta</span></li><li style="--i:10"><img src="img/i/clima.webp" alt=""><span>El clima y los paisajes</span></li><li style="--i:11"><img src="img/i/mapa.webp" alt=""><span>El territorio de España con mapas</span></li><li style="--i:12"><img src="img/i/poblacion.webp" alt=""><span>La población de España</span></li><li style="--i:13"><img src="img/i/edad_media.webp" alt=""><span>La Edad Media</span></li><li style="--i:14"><img src="img/i/edad_moderna.webp" alt=""><span>La Edad Moderna</span></li></ol></div><div class="tp" data-a="ing" style="--c:#7a3fe0"><span class="est">12 unidades · 74 lecciones</span><ol><li style="--i:0"><img src="img/i/en_me.webp" alt=""><span>All about me: todo sobre mí</span></li><li style="--i:1"><img src="img/i/en_people.webp" alt=""><span>People and pets: personas y mascotas</span></li><li style="--i:2"><img src="img/i/en_day.webp" alt=""><span>My day: el día a día</span></li><li style="--i:3"><img src="img/i/en_town.webp" alt=""><span>Around town: por la ciudad</span></li><li style="--i:4"><img src="img/i/en_food.webp" alt=""><span>Food and shopping: la comida y las compras</span></li><li style="--i:5"><img src="img/i/en_jobs.webp" alt=""><span>Jobs and places of work: las profesiones y los lugares de trabajo</span></li><li style="--i:6"><img src="img/i/en_sports.webp" alt=""><span>Sports and hobbies: los deportes y las aficiones</span></li><li style="--i:7"><img src="img/i/en_wild.webp" alt=""><span>Wild world: el mundo salvaje</span></li><li style="--i:8"><img src="img/i/en_holidays.webp" alt=""><span>Holidays: las vacaciones</span></li><li style="--i:9"><img src="img/i/en_weekend.webp" alt=""><span>Last weekend: el fin de semana pasado</span></li><li style="--i:10"><img src="img/i/en_festivals.webp" alt=""><span>Festivals and cultures: fiestas y culturas</span></li><li style="--i:11"><img src="img/i/en_stories.webp" alt=""><span>Stories and messages: cuentos y mensajes</span></li></ol></div><div class="tp" data-a="cat" style="--c:#d97a12"><span class="est">9 unidades · en preparación</span><ol><li style="--i:0"><img src="img/i/cat_llengues.webp" alt=""><span>El català i les altres llengües</span></li><li style="--i:1"><img src="img/i/cat_parlar.webp" alt=""><span>Parlar i escoltar</span></li><li style="--i:2"><img src="img/i/cat_llegir.webp" alt=""><span>Llegir i comprendre</span></li><li style="--i:3"><img src="img/i/cat_textos.webp" alt=""><span>Tipus de textos</span></li><li style="--i:4"><img src="img/i/cat_escriure.webp" alt=""><span>Escriure i buscar informació</span></li><li style="--i:5"><img src="img/i/cat_literatura.webp" alt=""><span>Literatura catalana</span></li><li style="--i:6"><img src="img/i/cat_gramatica.webp" alt=""><span>Gramàtica: el verb i la frase</span></li><li style="--i:7"><img src="img/i/cat_ortografia.webp" alt=""><span>Accents i ortografia</span></li><li style="--i:8"><img src="img/i/cat_lexic.webp" alt=""><span>Lèxic i diccionari</span></li></ol></div>
+</div></section>
+
+<section class="jue"><div class="w">
+  <div class="cen"><h2 class="tit">Minijuegos <em>para practicar</em></h2>
+  <p class="lead rv">Cada unidad termina con un minijuego. Estos son algunos de los que estamos preparando.</p></div>
+  <div class="mj rv"><span><img src="img/i/pizza.webp" alt="">Pizzería de fracciones</span><span><img src="img/i/cesta.webp" alt="">El mercado</span><span><img src="img/i/bandera.webp" alt="">Clava la banderita</span><span><img src="img/i/fabrica.webp" alt="">La fábrica de números</span><span><img src="img/i/brujula.webp" alt="">El cartógrafo</span><span><img src="img/i/huerto.webp" alt="">El robot del huerto</span><span><img src="img/i/encuesta.webp" alt="">La encuesta del cole</span><span><img src="img/i/imprenta.webp" alt="">La imprenta</span><span><img src="img/i/cazabulos.webp" alt="">Cazabulos</span><span><img src="img/i/cuerpo.webp" alt="">El cuerpo por dentro</span><span><img src="img/i/mapa_espana.webp" alt="">El mapa de España</span><span><img src="img/i/arena.webp" alt="">La cuerda del tiempo</span><span><img src="img/i/bombilla.webp" alt="">Enciende la bombilla</span><span><img src="img/i/flota.webp" alt="">¿Flota o se hunde?</span><span><img src="img/i/cafe.webp" alt="">The English café</span></div>
+</div></section>
+
+<section class="modos prem"><div class="w">
+  <div class="cen"><h2 class="tit">Tres maneras <em>de jugar</em></h2></div>
+  <div class="g3">
+    <div class="paso rv"><span class="n">A</span><h3>Clásico</h3><p>Paso a paso, como en clase: eliges la asignatura y la unidad que toca.</p></div>
+    <div class="paso rv" style="--r:1"><span class="n">B</span><h3>Exploración</h3><p>Un camino que va cambiando de materia, para repasar un poco de todo.</p></div>
+    <div class="paso rv" style="--r:2"><span class="n">C</span><h3>Aventura</h3><p>Misiones con tu personaje y tu mascota, a lo largo de todo el curso.</p></div>
+  </div>
+</div></section>
+
+<section class="tut"><div class="w">
+  <div class="cen"><h2 class="tit">Tus <em>tutores</em></h2>
+  <p class="lead rv">Explican cada lección, dan pistas y celebran contigo cada reto superado.</p></div>
+  <h3 class="tsub rv">Profesores</h3><div class="tg t5"><div class="tu pp" style="--r:0"><img src="img/t/bram.webp" alt="Bram"><h3>Bram</h3><p>Conocimiento del Medio</p></div><div class="tu pp" style="--r:1"><img src="img/t/serena_v3.webp" alt="Serena"><h3>Serena</h3><p>Matemáticas</p></div><div class="tu pp" style="--r:2"><img src="img/t/eva.webp" alt="Eva"><h3>Eva</h3><p>Lengua Catalana</p></div><div class="tu pp" style="--r:3"><img src="img/t/marta.webp" alt="Marta"><h3>Marta</h3><p>Inglés</p></div><div class="tu pp" style="--r:4"><img src="img/t/nuevo_bardo.webp" alt="Noel"><h3>Noel</h3><p>Lengua Castellana</p></div></div><h3 class="tsub rv">Personajes de aventura</h3><div class="tg t2"><div class="tu pp" style="--r:0"><img src="img/t/nueva_rival.webp" alt="Catia"><h3>Catia</h3></div><div class="tu pp" style="--r:1"><img src="img/t/rufus.webp" alt="Rufus"><h3>Rufus</h3></div></div>
+</div></section>
+
+<section id="vestidor" class="vest"><div class="w">
+  <div class="cen"><h2 class="tit">Crea <em>tu personaje</em></h2>
+  <p class="lead rv">Pruébalo aquí: cambia el peinado, la ropa y la mascota. En la app habrá muchas más piezas.</p></div>
+  <div class="vg">
+    <div class="esc rv">
+      <div class="gen"><button data-g="a" class="on">Chica</button><button data-g="o">Chico</button></div>
+      <button class="azar">🎲 Al azar</button>
+      <div class="suelo"></div>
+      <div class="fig"><img data-k="base" src="img/v/base.webp" alt=""><img data-k="base_chico" src="img/v/base_chico.webp" alt=""><img data-k="cabeza" src="img/v/cabeza.webp" alt=""><img data-k="cabeza_chico" src="img/v/cabeza_chico.webp" alt=""><img data-k="mano" src="img/v/mano.webp" alt=""><img data-k="mano_chico" src="img/v/mano_chico.webp" alt=""><img data-k="pelo_bobverde" src="img/v/pelo_bobverde.webp" alt=""><img data-k="pelo_coletacastana" src="img/v/pelo_coletacastana.webp" alt=""><img data-k="pelo_trenza" src="img/v/pelo_trenza.webp" alt=""><img data-k="pelo_monosrizos" src="img/v/pelo_monosrizos.webp" alt=""><img data-k="pelo_melena" src="img/v/pelo_melena.webp" alt=""><img data-k="pelo_pinchorojo" src="img/v/pelo_pinchorojo.webp" alt=""><img data-k="pelo_gorraflequillo" src="img/v/pelo_gorraflequillo.webp" alt=""><img data-k="pelo_corto" src="img/v/pelo_corto.webp" alt=""><img data-k="pelo_gorra" src="img/v/pelo_gorra.webp" alt=""><img data-k="top_plumonteal" src="img/v/top_plumonteal.webp" alt=""><img data-k="top_geometrico" src="img/v/top_geometrico.webp" alt=""><img data-k="top_cohete" src="img/v/top_cohete.webp" alt=""><img data-k="top_chaleco" src="img/v/top_chaleco.webp" alt=""><img data-k="top_calavera" src="img/v/top_calavera.webp" alt=""><img data-k="top_rayo" src="img/v/top_rayo.webp" alt=""><img data-k="top_sudadera" src="img/v/top_sudadera.webp" alt=""><img data-k="top_vaquera" src="img/v/top_vaquera.webp" alt=""><img data-k="top_deporte" src="img/v/top_deporte.webp" alt=""><img data-k="top_dragon" src="img/v/top_dragon.webp" alt=""><img data-k="pant_cargonavy" src="img/v/pant_cargonavy.webp" alt=""><img data-k="pant_cargooliva" src="img/v/pant_cargooliva.webp" alt=""><img data-k="pant_cargonegro" src="img/v/pant_cargonegro.webp" alt=""><img data-k="pant_joggernaranja" src="img/v/pant_joggernaranja.webp" alt=""><img data-k="pant_vaquero" src="img/v/pant_vaquero.webp" alt=""><img data-k="pant_chandal" src="img/v/pant_chandal.webp" alt=""><img data-k="pant_shortvaq" src="img/v/pant_shortvaq.webp" alt=""><img data-k="pant_bermuda" src="img/v/pant_bermuda.webp" alt=""><img data-k="zap_botanaranja" src="img/v/zap_botanaranja.webp" alt=""><img data-k="zap_gruesas" src="img/v/zap_gruesas.webp" alt=""><img data-k="zap_altasnaranja" src="img/v/zap_altasnaranja.webp" alt=""><img data-k="zap_negranaranja" src="img/v/zap_negranaranja.webp" alt=""><img data-k="zap_celeste" src="img/v/zap_celeste.webp" alt=""><img data-k="zap_lona" src="img/v/zap_lona.webp" alt=""><img data-k="zap_crema" src="img/v/zap_crema.webp" alt=""><img data-k="zap_botas" src="img/v/zap_botas.webp" alt=""><img data-k="top_cohete_piel" src="img/v/top_cohete_piel.webp" alt=""><img data-k="top_dragon_piel" src="img/v/top_dragon_piel.webp" alt=""></div>
+      <img class="mas" src="img/m/m1.webp" alt="">
+      <div class="destello"></div>
+    </div>
+    <div class="pan rv" style="--r:1">
+      <div class="tabs"><button data-t="pelo" class="on">Peinado</button><button data-t="arriba">Arriba</button><button data-t="abajo">Abajo</button><button data-t="pies">Pies</button><button data-t="masc">Mascota</button></div>
+      <div class="its"></div>
+      <p class="nota">Las piezas tienen cuatro calidades: normal, rara, especial y única.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="prem"><div class="w">
+  <div class="cen"><h2 class="tit">Estudias, ganas, <em>estrenas</em></h2>
+  <p class="lead rv">Los premios cambian el aspecto de tu personaje. Las notas se ganan estudiando.</p></div>
+  <div class="g3">
+    <div class="paso rv"><span class="n">1</span><h3>Supera lecciones y retos</h3><p>Cada lección se explica, se practica y termina con un reto que pone la nota.</p></div>
+    <div class="paso rv" style="--r:1"><span class="n">2</span><h3>Consigue premios</h3><p>Ropa, peinados, zapatillas, gafas y mascotas nuevas para tu colección.</p></div>
+    <div class="paso rv" style="--r:2"><span class="n">3</span><h3>Estrena tu estilo</h3><p>Viste a tu personaje como quieras. Te acompaña durante todo el curso.</p></div>
+  </div>
+  <div class="cal">
+    <div class="pp">Normal<small>Para empezar con buen pie</small></div>
+    <div class="r pp" style="--r:1">Raro<small>Más detalles y colores</small></div>
+    <div class="e pp" style="--r:2">Especial<small>Con luces y efectos</small></div>
+    <div class="u pp" style="--r:3">Único<small>Los más difíciles de conseguir</small></div>
+  </div>
+</div></section>
+
+<section class="masc"><div class="w">
+  <div class="cen"><h2 class="tit">Elige <em>tu mascota</em></h2>
+  <p class="lead rv">Mascotas para capturar y coleccionar: se consiguen superando retos. Toca una y se va contigo al vestidor.</p></div>
+  <div class="pets rv"><button class="pet" data-m="1" aria-label="Mascota 1"><img src="img/m/m1.webp" alt=""></button><button class="pet" data-m="2" aria-label="Mascota 2"><img src="img/m/m2.webp" alt=""></button><button class="pet" data-m="3" aria-label="Mascota 3"><img src="img/m/m3.webp" alt=""></button><button class="pet" data-m="4" aria-label="Mascota 4"><img src="img/m/m4.webp" alt=""></button><button class="pet" data-m="5" aria-label="Mascota 5"><img src="img/m/m5.webp" alt=""></button><button class="pet" data-m="6" aria-label="Mascota 6"><img src="img/m/m6.webp" alt=""></button><button class="pet" data-m="7" aria-label="Mascota 7"><img src="img/m/m7.webp" alt=""></button><button class="pet" data-m="8" aria-label="Mascota 8"><img src="img/m/m8.webp" alt=""></button><button class="pet" data-m="9" aria-label="Mascota 9"><img src="img/m/m9.webp" alt=""></button><button class="pet" data-m="10" aria-label="Mascota 10"><img src="img/m/m10.webp" alt=""></button><button class="pet" data-m="11" aria-label="Mascota 11"><img src="img/m/m11.webp" alt=""></button><button class="pet" data-m="12" aria-label="Mascota 12"><img src="img/m/m12.webp" alt=""></button></div>
+</div></section>
+
+<section class="mon"><div class="w">
+  <div class="cen"><h2 class="tit">Monedas, tesoros <em>y colección</em></h2>
+  <p class="lead rv">Las monedas se ganan estudiando y también en casa, y se canjean por recompensas que se pactan en familia.</p></div>
+  <div class="g3 ic6">
+    <div class="paso rv"><img class="ic" src="img/i/decimales.webp" alt=""><h3>El monedero</h3><p>Cada lección y cada reto superado suman monedas. Se guardan en el monedero.</p></div>
+    <div class="paso rv" style="--r:1"><img class="ic" src="img/i/dinero.webp" alt=""><h3>También en casa</h3><p>La familia puede dar monedas por las tareas y las rutinas: hacer la cama, poner la mesa o leer.</p></div>
+    <div class="paso rv" style="--r:2"><img class="ic" src="img/i/cofre.webp" alt=""><h3>Cada premio, un cofre</h3><p>Los premios se pactan en casa. Al canjear uno con las monedas, se abre un cofre.</p></div>
+    <div class="paso rv"><img class="ic" src="img/i/en_me.webp" alt=""><h3>Tesoros con ropa nueva</h3><p>En los tesoros del curso aparecen prendas para tu personaje. Las más raras son las más difíciles de conseguir.</p></div>
+    <div class="paso rv" style="--r:1"><img class="ic" src="img/m/m1.webp" alt=""><h3>Mascotas para capturar</h3><p>Las mascotas se consiguen superando retos y se guardan en tu colección. A ver si las reúnes todas.</p></div>
+    <div class="paso rv" style="--r:2"><img class="ic" src="img/i/estrella.webp" alt=""><h3>La constancia cuenta</h3><p>Estudiar varios días seguidos da vales de racha, que sirven para volver a activar un premio ya canjeado.</p></div>
+  </div>
+  <p class="nota rv">Las monedas y el historial de 4.º pasan a 5.º: nada se pierde al cambiar de curso.</p>
+</div></section>
+
+<section id="resultados" class="res"><div class="w">
+  <div class="cen"><h2 class="tit">El progreso, <em>a la vista</em></h2>
+  <p class="lead rv">Los resultados muestran, con datos claros, dónde va bien y dónde necesita ayuda. Sirven a la familia y también al docente.</p></div>
+  <div class="clv rv"><img src="img/i/clave.webp" alt=""><p><b>Solo para la persona adulta.</b> Los resultados, los premios de casa y los ajustes se abren con la clave del tutor, que se crea al empezar.</p></div>
+  <h3 class="sub rv">Qué mide</h3>
+  <div class="mide">
+    <div class="rv"><img src="img/i/med_nota.webp" alt=""><b>Nota del 1 al 10</b><span>Solo cuentan los retos y la primera respuesta: la repesca sirve para aprender.</span></div>
+    <div class="rv" style="--r:1"><img src="img/i/med_asignatura.webp" alt=""><b>Por asignatura y unidad</b><span>Errores a la primera, corregidos y dejados a medias, unidad a unidad.</span></div>
+    <div class="rv" style="--r:2"><img src="img/i/med_evolucion.webp" alt=""><b>Evolución</b><span>La nota de los últimos retos en una gráfica, también de un curso a otro.</span></div>
+    <div class="rv"><img src="img/i/med_actividad.webp" alt=""><b>Actividad diaria</b><span>Qué ha hecho cada día y qué ha dejado a medias.</span></div>
+    <div class="rv" style="--r:1"><img src="img/i/med_dificiles.webp" alt=""><b>Unidades y preguntas difíciles</b><span>Con el porcentaje de errores y las veces que ha fallado cada pregunta.</span></div>
+    <div class="rv" style="--r:2"><img src="img/i/med_palabras.webp" alt=""><b>Diario del curso</b><span>Las lecciones terminadas, guardadas para volver a leerlas.</span></div>
+  </div>
+  <h3 class="sub rv">Cómo leerlos: tres ejemplos</h3>
+  <div class="rex">
+    <article class="rv ok"><span class="rtag">Va bien</span><h4>Una nota que sube</h4><div class="rdata"><b>5,4</b><i>→</i><b class="up">7,6</b><small>en dos semanas</small></div>
+      <p><strong>Qué significa:</strong> la práctica diaria funciona y gana confianza.</p><p><strong>Qué hacer:</strong> reconocer el esfuerzo, mantener la rutina y pactar un premio del monedero.</p></article>
+    <article class="rv warn" style="--r:1"><span class="rtag">Hay que reforzar</span><h4>Una unidad que se resiste</h4><div class="rdata"><b class="bad">56 %</b><small>de errores en «Las fracciones»</small></div>
+      <p><strong>Qué significa:</strong> la dificultad está en esa unidad; el resto va bien.</p><p><strong>Qué hacer:</strong> repasar juntos la lección en el diario, con su lámina, y repetir el entrenamiento.</p></article>
+    <article class="rv alert" style="--r:2"><span class="rtag">Atención</span><h4>Abandonos seguidos</h4><div class="rdata"><b class="bad">2×</b><small>la misma unidad dejada a medias</small></div>
+      <p><strong>Qué significa:</strong> puede ser una señal de frustración. La app lo avisa en rojo.</p><p><strong>Qué hacer:</strong> hacer la lección juntos y quitar presión. Si se repite, comentarlo en el colegio.</p></article>
+  </div>
+</div></section>
+
+<section class="fam"><div class="w">
+  <h2 class="tit">Les gusta a ellos, <em>os tranquiliza a vosotros</em></h2>
+  <p class="lead rv">El aspecto cambia con la edad. Lo que hay debajo es lo mismo: explicar, practicar y repasar lo que toca en 5.º.</p>
+  <div class="tiles">
+    <div class="tile rv"><img src="img/i/sin_anuncios.webp" alt="">Sin anuncios.</div>
+    <div class="tile rv" style="--r:1"><img src="img/i/clave.webp" alt="">Zona de adultos con la clave del tutor.</div>
+    <div class="tile rv" style="--r:2"><img src="img/i/privacidad.webp" alt="">No envía nada por su cuenta.</div>
+    <div class="tile rv" style="--r:3"><img src="img/i/idiomas.webp" alt="">En castellano y en catalán.</div>
+  </div>
+</div></section>
+
+<section class="fin"><div class="w">
+  <h2 class="tit">5.º está <em>en preparación</em></h2>
+  <p class="lead rv" style="margin-left:auto;margin-right:auto">Mientras llega, ya se puede probar gratis la demo de 4.º en el navegador.</p>
+  <div class="ctas rv" style="--r:1"><a class="btn" href="../app/rumbo-al-saber-DEMO-N6.html"><span>▶ Probar la demo de 4.º</span></a><a class="btn sec" href="../index.html"><span>← Todos los cursos</span></a></div>
+  <div class="tds rv" style="--r:2"><div class="td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Próximamente en</small><b>Google Play</b></span></div><div class="td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Próximamente en</small><b>App Store</b></span></div></div>
+</div></section>
+
+<footer><div class="w">
+  <a href="mailto:hola@rumboalsaber.app">hola@rumboalsaber.app</a><a href="https://www.instagram.com/cole.rumboalsaber/" target="_blank" rel="noopener">Instagram @cole.rumboalsaber</a><a href="../privacidad.html">Privacidad</a>
+  <span class="v">Web R25</span>
+</div></footer>
+
+<script>
+(function(){
+var CA={"← Todos los cursos": "← Tots els cursos", "Crea tu personaje": "Crea el teu personatge", "5.º de Primaria · En preparación": "5è de Primària · En preparació", "Sube de nivel": "Puja de nivell", "Sube": "Puja", "de nivel": "de nivell", "Todo 5.º de Primaria con un estilo más mayor: crea tu personaje, gana ropa y mascotas estudiando y demuestra lo que sabes.": "Tot 5è de Primària amb un estil més gran: crea el teu personatge, guanya roba i mascotes estudiant i demostra el que saps.", "Ver asignaturas": "Mira les assignatures", "Matemáticas": "Matemàtiques", "Lengua": "Llengua", "Inglés": "Anglès", "Ciencias": "Ciències", "Personajes": "Personatges", "Mascotas": "Mascotes", "Premios": "Premis", "Retos": "Reptes", "Primero entender,": "Primer entendre,", "después demostrar": "després demostrar", "Cada unidad sigue los mismos cuatro pasos, igual que en clase.": "Cada unitat segueix els mateixos quatre passos, igual que a classe.", "Lámina animada · Matemáticas · Las fracciones": "Làmina animada · Matemàtiques · Les fraccions", "Lección con lámina animada": "Lliçó amb làmina animada", "La explicación, paso a paso, con un dibujo que se mueve y lectura en voz alta.": "L'explicació, pas a pas, amb un dibuix que es mou i lectura en veu alta.", "Entrenamiento": "Entrenament", "10 preguntas con pistas. Si falla, la app le explica por qué.": "10 preguntes amb pistes. Si falla, l'app li explica per què.", "Reto": "Repte", "14 preguntas sin ayuda. El reto pone la nota de la unidad.": "14 preguntes sense ajuda. El repte posa la nota de la unitat.", "Minijuego": "Minijoc", "Para practicar lo aprendido de otra manera.": "Per practicar el que ha après d'una altra manera.", "Todo 5.º,": "Tot 5è,", "unidad por unidad": "unitat per unitat", "Los contenidos siguen el currículo oficial (LOMLOE, Real Decreto 157/2022).": "Els continguts segueixen el currículum oficial (LOMLOE, Reial decret 157/2022).", "asignaturas": "assignatures", "unidades": "unitats", "lecciones": "lliçons", "Conocimiento del Medio": "Coneixement del Medi", "Catalán (opcional)": "Català (opcional)", "14 unidades · 94 lecciones": "14 unitats · 94 lliçons", "10 unidades · 75 lecciones": "10 unitats · 75 lliçons", "15 unidades · en preparación": "15 unitats · en preparació", "12 unidades · 74 lecciones": "12 unitats · 74 lliçons", "9 unidades · en preparación": "9 unitats · en preparació", "Investigar como en un laboratorio": "Investigar com en un laboratori", "La nutrición: comer, respirar, transportar y eliminar": "La nutrició: menjar, respirar, transportar i eliminar", "Comer bien y vivir bien": "Menjar bé i viure bé", "Prevenir y ayudar: primeros auxilios": "Prevenir i ajudar: primers auxilis", "Rocas, minerales y relieve": "Roques, minerals i relleu", "La materia: masa, volumen y densidad": "La matèria: massa, volum i densitat", "La energía y la electricidad": "L'energia i l'electricitat", "Un mundo digital seguro": "Un món digital segur", "Diseñar y programar": "Dissenyar i programar", "El universo y nuestro planeta": "L'univers i el nostre planeta", "El clima y los paisajes": "El clima i els paisatges", "El territorio de España con mapas": "El territori d'Espanya amb mapes", "La población de España": "La població d'Espanya", "La Edad Media": "L'edat mitjana", "La Edad Moderna": "L'edat moderna", "Minijuegos": "Minijocs", "para practicar": "per practicar", "Cada unidad termina con un minijuego. Estos son algunos de los que estamos preparando.": "Cada unitat acaba amb un minijoc. Aquests són alguns dels que estem preparant.", "Pizzería de fracciones": "Pizzeria de fraccions", "El mercado": "El mercat", "Clava la banderita": "Clava la bandereta", "La fábrica de números": "La fàbrica de números", "El cartógrafo": "El cartògraf", "El robot del huerto": "El robot de l'hort", "La encuesta del cole": "L'enquesta de l'escola", "La imprenta": "La impremta", "Cazabulos": "Caçamentides", "El cuerpo por dentro": "El cos per dins", "El mapa de España": "El mapa d'Espanya", "La cuerda del tiempo": "La corda del temps", "Enciende la bombilla": "Encén la bombeta", "¿Flota o se hunde?": "Sura o s'enfonsa?", "Tres maneras": "Tres maneres", "de jugar": "de jugar", "Clásico": "Clàssic", "Paso a paso, como en clase: eliges la asignatura y la unidad que toca.": "Pas a pas, com a classe: tries l'assignatura i la unitat que toca.", "Exploración": "Exploració", "Un camino que va cambiando de materia, para repasar un poco de todo.": "Un camí que va canviant de matèria, per repassar una mica de tot.", "Aventura": "Aventura", "Misiones con tu personaje y tu mascota, a lo largo de todo el curso.": "Missions amb el teu personatge i la teva mascota, al llarg de tot el curs.", "Tus": "Els teus", "tutores": "tutors", "Tus tutores": "Els teus tutors", "Explican cada lección, dan pistas y celebran contigo cada reto superado.": "Expliquen cada lliçó, donen pistes i celebren amb tu cada repte superat.", "Profesores": "Professors", "Lengua Catalana": "Llengua Catalana", "Lengua Castellana": "Llengua Castellana", "Personajes de aventura": "Personatges d'aventura", "Crea": "Crea", "tu personaje": "el teu personatge", "Pruébalo aquí: cambia el peinado, la ropa y la mascota. En la app habrá muchas más piezas.": "Prova-ho aquí: canvia el pentinat, la roba i la mascota. A l'app hi haurà moltes més peces.", "Chica": "Noia", "Chico": "Noi", "🎲 Al azar": "🎲 A l'atzar", "Peinado": "Pentinat", "Arriba": "A dalt", "Abajo": "A baix", "Pies": "Peus", "Mascota": "Mascota", "Normal": "Normal", "Raro": "Rar", "Especial": "Especial", "Único": "Únic", "Las piezas tienen cuatro calidades: normal, rara, especial y única.": "Les peces tenen quatre qualitats: normal, rara, especial i única.", "Estudias, ganas,": "Estudies, guanyes,", "estrenas": "estrenes", "Los premios cambian el aspecto de tu personaje. Las notas se ganan estudiando.": "Els premis canvien l'aspecte del teu personatge. Les notes es guanyen estudiant.", "Supera lecciones y retos": "Supera lliçons i reptes", "Cada lección se explica, se practica y termina con un reto que pone la nota.": "Cada lliçó s'explica, es practica i acaba amb un repte que posa la nota.", "Consigue premios": "Aconsegueix premis", "Ropa, peinados, zapatillas, gafas y mascotas nuevas para tu colección.": "Roba, pentinats, sabatilles, ulleres i mascotes noves per a la teva col·lecció.", "Estrena tu estilo": "Estrena el teu estil", "Viste a tu personaje como quieras. Te acompaña durante todo el curso.": "Vesteix el teu personatge com vulguis. T'acompanya durant tot el curs.", "Para empezar con buen pie": "Per començar amb bon peu", "Más detalles y colores": "Més detalls i colors", "Con luces y efectos": "Amb llums i efectes", "Los más difíciles de conseguir": "Els més difícils d'aconseguir", "Elige": "Tria", "tu mascota": "la teva mascota", "Mascotas para capturar y coleccionar: se consiguen superando retos. Toca una y se va contigo al vestidor.": "Mascotes per capturar i col·leccionar: s'aconsegueixen superant reptes. Toca'n una i se'n va amb tu al vestidor.", "Monedas, tesoros": "Monedes, tresors", "y colección": "i col·lecció", "Las monedas se ganan estudiando y también en casa, y se canjean por recompensas que se pactan en familia.": "Les monedes es guanyen estudiant i també a casa, i es bescanvien per recompenses que es pacten en família.", "El monedero": "El moneder", "Cada lección y cada reto superado suman monedas. Se guardan en el monedero.": "Cada lliçó i cada repte superat sumen monedes. Es guarden al moneder.", "También en casa": "També a casa", "La familia puede dar monedas por las tareas y las rutinas: hacer la cama, poner la mesa o leer.": "La família pot donar monedes per les tasques i les rutines: fer el llit, parar taula o llegir.", "Cada premio, un cofre": "Cada premi, un cofre", "Los premios se pactan en casa. Al canjear uno con las monedas, se abre un cofre.": "Els premis es pacten a casa. En bescanviar-ne un amb les monedes, s'obre un cofre.", "Tesoros con ropa nueva": "Tresors amb roba nova", "En los tesoros del curso aparecen prendas para tu personaje. Las más raras son las más difíciles de conseguir.": "Als tresors del curs hi apareixen peces de roba per al teu personatge. Les més rares són les més difícils d'aconseguir.", "Mascotas para capturar": "Mascotes per capturar", "Las mascotas se consiguen superando retos y se guardan en tu colección. A ver si las reúnes todas.": "Les mascotes s'aconsegueixen superant reptes i es guarden a la teva col·lecció. A veure si les reuneixes totes.", "La constancia cuenta": "La constància compta", "Estudiar varios días seguidos da vales de racha, que sirven para volver a activar un premio ya canjeado.": "Estudiar uns quants dies seguits dona vals de ratxa, que serveixen per tornar a activar un premi ja bescanviat.", "Las monedas y el historial de 4.º pasan a 5.º: nada se pierde al cambiar de curso.": "Les monedes i l'historial de 4t passen a 5è: no es perd res en canviar de curs.", "El progreso,": "El progrés,", "a la vista": "a la vista", "Los resultados muestran, con datos claros, dónde va bien y dónde necesita ayuda. Sirven a la familia y también al docente.": "Els resultats mostren, amb dades clares, on va bé i on necessita ajuda. Serveixen a la família i també al docent.", "Solo para la persona adulta.": "Només per a la persona adulta.", "Los resultados, los premios de casa y los ajustes se abren con la clave del tutor, que se crea al empezar.": "Els resultats, els premis de casa i els ajustos s'obren amb la clau del tutor, que es crea en començar.", "Qué mide": "Què mesura", "Nota del 1 al 10": "Nota de l'1 al 10", "Solo cuentan los retos y la primera respuesta: la repesca sirve para aprender.": "Només compten els reptes i la primera resposta: la repesca serveix per aprendre.", "Por asignatura y unidad": "Per assignatura i unitat", "Errores a la primera, corregidos y dejados a medias, unidad a unidad.": "Errors a la primera, corregits i deixats a mitges, unitat a unitat.", "Evolución": "Evolució", "La nota de los últimos retos en una gráfica, también de un curso a otro.": "La nota dels últims reptes en una gràfica, també d'un curs a l'altre.", "Actividad diaria": "Activitat diària", "Qué ha hecho cada día y qué ha dejado a medias.": "Què ha fet cada dia i què ha deixat a mitges.", "Unidades y preguntas difíciles": "Unitats i preguntes difícils", "Con el porcentaje de errores y las veces que ha fallado cada pregunta.": "Amb el percentatge d'errors i les vegades que ha fallat cada pregunta.", "Diario del curso": "Diari del curs", "Las lecciones terminadas, guardadas para volver a leerlas.": "Les lliçons acabades, guardades per tornar-les a llegir.", "Cómo leerlos: tres ejemplos": "Com llegir-los: tres exemples", "Va bien": "Va bé", "Una nota que sube": "Una nota que puja", "en dos semanas": "en dues setmanes", "Qué significa:": "Què vol dir:", "Qué hacer:": "Què cal fer:", "la práctica diaria funciona y gana confianza.": "la pràctica diària funciona i guanya confiança.", "reconocer el esfuerzo, mantener la rutina y pactar un premio del monedero.": "reconèixer l'esforç, mantenir la rutina i pactar un premi del moneder.", "Hay que reforzar": "Cal reforçar", "Una unidad que se resiste": "Una unitat que es resisteix", "de errores en «Las fracciones»": "d'errors a «Les fraccions»", "la dificultad está en esa unidad; el resto va bien.": "la dificultat és en aquesta unitat; la resta va bé.", "repasar juntos la lección en el diario, con su lámina, y repetir el entrenamiento.": "repassar junts la lliçó al diari, amb la seva làmina, i repetir l'entrenament.", "Atención": "Atenció", "Abandonos seguidos": "Abandonaments seguits", "la misma unidad dejada a medias": "la mateixa unitat deixada a mitges", "puede ser una señal de frustración. La app lo avisa en rojo.": "pot ser un senyal de frustració. L'app ho avisa en vermell.", "hacer la lección juntos y quitar presión. Si se repite, comentarlo en el colegio.": "fer la lliçó junts i treure pressió. Si es repeteix, comentar-ho a l'escola.", "Les gusta a ellos,": "Els agrada a ells,", "os tranquiliza a vosotros": "us tranquil·litza a vosaltres", "El aspecto cambia con la edad. Lo que hay debajo es lo mismo: explicar, practicar y repasar lo que toca en 5.º.": "L'aspecte canvia amb l'edat. El que hi ha a sota és el mateix: explicar, practicar i repassar el que toca a 5è.", "Sin anuncios.": "Sense anuncis.", "Zona de adultos con la clave del tutor.": "Zona d'adults amb la clau del tutor.", "No envía nada por su cuenta.": "No envia res pel seu compte.", "En castellano y en catalán.": "En castellà i en català.", "5.º está": "5è està", "en preparación": "en preparació", "Mientras llega, ya se puede probar gratis la demo de 4.º en el navegador.": "Mentre arriba, ja es pot provar gratis la demo de 4t al navegador.", "▶ Probar la demo de 4.º": "▶ Prova la demo de 4t", "Privacidad": "Privadesa", "Próximamente en": "Pròximament a", "5.º": "5è", "Media melena turquesa": "Mitja melena turquesa", "Coleta alta": "Cua alta", "Trenza": "Trena", "Moños rizados": "Monyos arrissats", "Melena": "Melena", "Pinchos rojos": "Punxes vermelles", "Gorra hacia atrás": "Gorra cap enrere", "Corto con mecha": "Curt amb ble", "Gorra amarilla": "Gorra groga", "Plumífero abierto": "Anorac obert", "Sudadera con chaleco": "Dessuadora amb armilla", "Plumífero cohete": "Anorac coet", "Chaleco de antena": "Armilla d'antena", "Sudadera calavera": "Dessuadora calavera", "Camiseta rayo": "Samarreta llamp", "Sudadera": "Dessuadora", "Vaquera": "Texana", "Deportiva": "Esportiva", "Tirantes dragón": "Tirants drac", "Jogger cargo azul": "Jogger cargo blau", "Cargo con rodilleras": "Cargo amb genolleres", "Cargo negro": "Cargo negre", "Jogger rayas naranjas": "Jogger ratlles taronges", "Vaquero": "Texans", "Chándal": "Xandall", "Short vaquero": "Short texà", "Bermuda cargo": "Bermuda cargo", "Botas naranja y turquesa": "Botes taronja i turquesa", "Zapatillas gruesas": "Sabatilles gruixudes", "Altas de colores": "Altes de colors", "Negras y naranjas": "Negres i taronges", "Celestes": "Celestes", "Lona": "Lona", "Botas crema": "Botes crema", "Botas": "Botes", "Los números grandes: hasta los millones": "Els números grans: fins als milions", "Operar con números naturales": "Operar amb nombres naturals", "Las potencias": "Les potències", "Múltiplos y divisores": "Múltiples i divisors", "Las fracciones": "Les fraccions", "Los números decimales": "Els nombres decimals", "Operar con decimales": "Operar amb decimals", "Porcentajes y proporciones": "Percentatges i proporcions", "Dinero y consumo responsable": "Diners i consum responsable", "Medir con el sistema métrico decimal": "Mesurar amb el sistema mètric decimal", "Ángulos y figuras planas": "Angles i figures planes", "Planos, movimientos y cuerpos": "Plànols, moviments i cossos", "Estadística y azar": "Estadística i atzar", "Patrones, incógnitas y algoritmos": "Patrons, incògnites i algorismes", "All about me: todo sobre mí": "All about me: tot sobre mi", "People and pets: personas y mascotas": "People and pets: persones i mascotes", "My day: el día a día": "My day: el dia a dia", "Around town: por la ciudad": "Around town: per la ciutat", "Food and shopping: la comida y las compras": "Food and shopping: el menjar i les compres", "Jobs and places of work: las profesiones y los lugares de trabajo": "Jobs and places of work: les professions i els llocs de treball", "Sports and hobbies: los deportes y las aficiones": "Sports and hobbies: els esports i les aficions", "Wild world: el mundo salvaje": "Wild world: el món salvatge", "Holidays: las vacaciones": "Holidays: les vacances", "Last weekend: el fin de semana pasado": "Last weekend: el cap de setmana passat", "Festivals and cultures: fiestas y culturas": "Festivals and cultures: festes i cultures", "Stories and messages: cuentos y mensajes": "Stories and messages: contes i missatges"},l='es';try{l=localStorage.getItem('ras-lang')||'es'}catch(e){}
+if(location.hash=='#ca')l='ca';if(location.hash=='#es')l='es';
+[].forEach.call(document.querySelectorAll('.lng button'),function(b){b.classList.toggle('on',b.dataset.l==l);b.onclick=function(){try{localStorage.setItem('ras-lang',b.dataset.l)}catch(e){}location.hash=b.dataset.l;location.reload()}});
+if(l!='ca')return;document.documentElement.lang='ca';
+window.TR=function(s){return CA[s]||s};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+L.forEach(function(n){var t=n.nodeValue.trim();if(t&&CA[t]&&!n.parentElement.closest('script,style'))n.nodeValue=n.nodeValue.replace(t,CA[t])});
+[].forEach.call(document.querySelectorAll('img[data-ca]'),function(i){i.src=i.dataset.ca});
+})();
+</script>
+<script>
+(function(){
+var D={"pelo": [["pelo_bobverde", "Media melena turquesa", "raro", "a"], ["pelo_coletacastana", "Coleta alta", "normal", "a"], ["pelo_trenza", "Trenza", "normal", "a"], ["pelo_monosrizos", "Moños rizados", "normal", "a"], ["pelo_melena", "Melena", "normal", "a"], ["pelo_pinchorojo", "Pinchos rojos", "raro", "o"], ["pelo_gorraflequillo", "Gorra hacia atrás", "normal", "o"], ["pelo_corto", "Corto con mecha", "normal", "o"], ["pelo_gorra", "Gorra amarilla", "normal", "o"]], "arriba": [["top_plumonteal", "Plumífero abierto", "normal"], ["top_geometrico", "Sudadera con chaleco", "raro"], ["top_cohete", "Plumífero cohete", "raro"], ["top_chaleco", "Chaleco de antena", "raro"], ["top_calavera", "Sudadera calavera", "normal"], ["top_rayo", "Camiseta rayo", "normal"], ["top_sudadera", "Sudadera", "normal"], ["top_vaquera", "Vaquera", "normal"], ["top_deporte", "Deportiva", "normal"], ["top_dragon", "Tirantes dragón", "normal"]], "abajo": [["pant_cargonavy", "Jogger cargo azul", "normal"], ["pant_cargooliva", "Cargo con rodilleras", "raro"], ["pant_cargonegro", "Cargo negro", "normal"], ["pant_joggernaranja", "Jogger rayas naranjas", "normal"], ["pant_vaquero", "Vaquero", "normal"], ["pant_chandal", "Chándal", "normal"], ["pant_shortvaq", "Short vaquero", "normal"], ["pant_bermuda", "Bermuda cargo", "normal"]], "pies": [["zap_botanaranja", "Botas naranja y turquesa", "normal"], ["zap_gruesas", "Zapatillas gruesas", "normal"], ["zap_altasnaranja", "Altas de colores", "normal"], ["zap_negranaranja", "Negras y naranjas", "normal"], ["zap_celeste", "Celestes", "normal"], ["zap_lona", "Lona", "normal"], ["zap_crema", "Botas crema", "raro"], ["zap_botas", "Botas", "normal"]], "piel": ["top_cohete", "top_dragon"]},Q={normal:'Normal',raro:'Raro',especial:'Especial',unico:'Único'};
+if(window.TR){['pelo','arriba','abajo','pies'].forEach(function(k){D[k].forEach(function(p){p[1]=TR(p[1])})});for(var q in Q)Q[q]=TR(Q[q])}
+var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var fig=$('.fig'),L={};$$('img',fig).forEach(function(i){L[i.dataset.k]=i});
+var st={g:'a',pelo:'pelo_bobverde',arriba:'top_plumonteal',abajo:'pant_cargonavy',pies:'zap_botanaranja',m:1},tab='pelo';
+function capas(){var o=st.g=='o',s=[o?'base_chico':'base'];
+  ['abajo','pies','arriba'].forEach(function(c){var k=st[c];if(D.piel.indexOf(k)>=0)s.push(k+'_piel');s.push(k)});
+  s.push(o?'cabeza_chico':'cabeza',o?'mano_chico':'mano',st.pelo);return s}
+function salta(e){e.classList.remove('salta');void e.offsetWidth;e.classList.add('salta')}
+function pinta(anima){var s=capas();for(var k in L){var i=s.indexOf(k);L[k].classList.toggle('on',i>=0);if(i>=0)L[k].style.zIndex=i+1}
+  $('.mas').src=$('.pet[data-m="'+st.m+'"] img').src;
+  if(anima){salta(fig);var d=$('.destello');d.classList.remove('on');void d.offsetWidth;d.classList.add('on')}}
+function lista(){var box=$('.its');box.innerHTML='';var n=0;
+  if(tab=='masc'){for(var m=1;m<=12;m++)(function(m){var b=document.createElement('button');b.className='it normal'+(st.m==m?' on':'');b.style.setProperty('--i',n++);
+      b.innerHTML='<div class="th masc"></div><b>Mascota '+m+'</b>';var im=new Image();im.src=$('.pet[data-m="'+m+'"] img').src;im.alt='';b.firstChild.appendChild(im);
+      b.onclick=function(){st.m=m;pinta(0);salta($('.mas'));lista()};box.appendChild(b)})(m);return}
+  D[tab].forEach(function(p){if(tab=='pelo'&&p[3]!=st.g)return;var b=document.createElement('button');b.className='it '+p[2]+(st[tab]==p[0]?' on':'');b.style.setProperty('--i',n++);
+    b.innerHTML='<span class="q">'+Q[p[2]]+'</span><div class="th '+tab+'"></div><b>'+p[1]+'</b>';var im=new Image();im.src=L[p[0]].src;im.alt='';$('.th',b).appendChild(im);
+    b.onclick=function(){st[tab]=p[0];pinta(1);$$('.it',box).forEach(function(x){x.classList.toggle('on',x==b)})};box.appendChild(b)})}
+function genero(g){st.g=g;var ok=D.pelo.filter(function(p){return p[3]==g});if(!ok.some(function(p){return p[0]==st.pelo}))st.pelo=ok[0][0];
+  $$('.gen button').forEach(function(b){b.classList.toggle('on',b.dataset.g==g)});pinta(1);lista()}
+$$('.gen button').forEach(function(b){b.onclick=function(){genero(b.dataset.g)}});
+$$('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;$$('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});lista()}});
+function azar(a){return a[Math.floor(Math.random()*a.length)]}
+$('.azar').onclick=function(){st.g=azar(['a','o']);st.pelo=azar(D.pelo.filter(function(p){return p[3]==st.g}))[0];['arriba','abajo','pies'].forEach(function(c){st[c]=azar(D[c])[0]});st.m=1+Math.floor(Math.random()*12);
+  $$('.gen button').forEach(function(b){b.classList.toggle('on',b.dataset.g==st.g)});pinta(1);salta($('.mas'));lista()};
+$$('.tt button').forEach(function(b){b.onclick=function(){$$('.tt button').forEach(function(x){x.classList.toggle('on',x==b)});$$('.tp').forEach(function(p){p.classList.toggle('on',p.dataset.a==b.dataset.a)})}});
+$$('.pet').forEach(function(b){b.onclick=function(){st.m=+b.dataset.m;pinta(0);if(tab=='masc')lista();$('#vestidor').scrollIntoView({behavior:'smooth'});setTimeout(function(){salta($('.mas'))},600)}});
+pinta(0);lista();
+/* títulos palabra a palabra y apariciones */
+if(!document.documentElement.classList.contains('mov'))return;
+$$('.tit').forEach(function(h){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.nodeValue.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var w=document.createElement('span'),sp=document.createElement('span');w.className='wd';sp.style.setProperty('--i',i++);sp.textContent=t;w.appendChild(sp);f.appendChild(w)});n.replaceChild(f,c)}else if(c.nodeType==1)walk(c)})})(h);h.classList.add('mask')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in')}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.tit,.rv,.pp,.io').forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>(function(t){if(location.hostname!=="rumboalsaber.app"||t.indexOf("PON-")===0)return;var e=document.createElement("script");e.defer=true;e.src="https://static.cloudflareinsights.com/beacon.min.js";e.setAttribute("data-cf-beacon",JSON.stringify({token:t}));document.head.appendChild(e)})("4c77adae5a2a41a4a933237ddebae721");</script>
+</body>
+</html>

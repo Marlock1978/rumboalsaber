@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.º de Primaria · Rumbo al Saber</title>
+<meta name="version" content="rumbo-web-R24 demo-V.1.19">
+<meta name="description" content="Rumbo al Saber: la app que acompaña a tu hijo en 4.º de Primaria. Currículo oficial LOMLOE explicado con infografías y voz, seguimiento para la familia, ajustes para la dislexia y el TDAH, sin anuncios. Una plataforma que suma un curso nuevo cada año.">
+<link rel="icon" href="../img/libro.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6efe4; --paper:#fbf7f0; --sand:#ecdfca; --sand2:#e2d0b4;
+  --clay:#e8622a; --clay-d:#b8471a; --clay-l:#f59a66; --clay-hi:#ff8a4f;
+  --olive:#6f6b3a; --olive-l:#a9a36a;
+  --ink:#33241b; --ink2:#6d5747; --line:#dccbb2;
+  --gold:#d9a43e; --gold-l:#f3d680; --gold-d:#9b6b1c;
+  --sea:#3f8c8a;
+  --medi:#1f77a8; --mates:#2b7fb8; --llengua:#21a06a;
+  --r:28px;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --clayshadow:inset 0 -7px 0 rgba(60,30,10,.09), inset 0 5px 12px rgba(255,255,255,.55), 0 18px 34px -16px rgba(80,40,15,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.8' diffuseConstant='1.05'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.5' intercept='.5'/%3E%3CfeFuncG type='linear' slope='.5' intercept='.5'/%3E%3CfeFuncB type='linear' slope='.5' intercept='.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:520px 520px,220px 220px;background-blend-mode:multiply,normal;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0}
+h1 em,h2 em{font-style:italic;color:var(--clay);font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-d)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:36em}
+section{position:relative}
+
+.btn{--base:var(--clay-d);--face:linear-gradient(180deg,var(--clay-hi),var(--clay) 62%);display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:800 17px var(--body);text-decoration:none;
+  padding:15px 26px;border-radius:999px;background:var(--face);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.1),0 6px 0 var(--base),0 12px 12px -8px rgba(50,20,5,.45);
+  transition:transform .12s ease,box-shadow .12s ease,opacity .2s;margin-bottom:6px}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.1),0 8px 0 var(--base),0 14px 14px -8px rgba(50,20,5,.45)}
+.btn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.1),0 1px 0 var(--base),0 3px 5px -3px rgba(50,20,5,.4)}
+.btn.ghost{--base:#c8b08c;--face:linear-gradient(180deg,#fffdf8,#f1e7d6 62%);color:var(--ink);text-shadow:none}
+.btn.gold{--base:#a8741c;--face:linear-gradient(180deg,#ffe79a,var(--gold) 70%);color:#4a300c;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+/* botones pequeños con el mismo plástico */
+.worlds button,.poses button,.pfilter button,.wbtns button,.prize button,.cf-nav .arr,.lang button.on{
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08),0 4px 0 var(--pb,#cdb795),0 8px 8px -6px rgba(50,20,5,.35)!important;
+  transition:transform .12s,box-shadow .12s,background .2s!important}
+.worlds button:active,.poses button:active,.pfilter button:active,.wbtns button:active,.prize button:active,.cf-nav .arr:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--pb,#cdb795)!important}
+.poses button.on,.pfilter button.on,.cf-nav .arr{--pb:#1a110b}
+.wbtns button{--pb:#2a1c13}.wbtns button.home{--pb:#3a3918}
+.prize button{--pb:#9a6a18}.prize button.rv{--pb:#3a3918}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.tiendas{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 -6px -12px}
+.tiendas[hidden],.tienda[hidden]{display:none}
+.pronto{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:2px 0 4px;font:800 16px var(--body);color:var(--ink)}
+.pronto[hidden]{display:none}
+.pronto .et{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--clay);padding:6px 13px;border-radius:99px;white-space:nowrap}
+.pronto .gr{display:inline-flex;gap:8px;flex-wrap:nowrap}
+.pronto .ti{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;white-space:nowrap}
+.pronto .ti svg{width:18px;height:18px;flex:none}
+@media(max-width:380px){.pronto .ti{font-size:15px;padding:7px 10px}}
+.tienda{display:inline-block;line-height:0;border-radius:14px;transition:transform .12s ease}
+.tienda:hover{transform:translateY(-2px)}
+.tienda img{height:84px;width:auto;display:block}
+@media(max-width:600px){.tienda img{height:72px}}
+/* ---------- NAV ---------- */
+nav{position:fixed;top:14px;left:12px;right:12px;margin:0 auto;max-width:1160px;z-index:50;
+  display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:999px;
+  background:rgba(251,247,240,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(80,40,15,.5);border:1px solid rgba(220,203,178,.6);transition:transform .35s}
+nav.hide{transform:translateY(-130%)}
+nav .brand img{height:38px;width:auto}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 auto;padding:0}
+nav ul a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink2);padding:8px 10px;border-radius:999px;transition:background .2s,color .2s}
+nav ul a:hover{background:var(--sand);color:var(--ink)}
+.lang{display:flex;background:var(--sand);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:800 13px var(--body);padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.lang button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 6px rgba(80,40,15,.15)}
+nav .btn{padding:11px 18px;font-size:15px;white-space:nowrap;flex:none}
+.btn.btn-off{cursor:not-allowed;opacity:.55;filter:grayscale(.6);pointer-events:none;box-shadow:none!important;transform:none!important}
+nav .lang{flex:none}
+nav .burger{display:none;border:0;background:var(--sand);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none;color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #cdb795}
+nav{max-width:1440px}
+nav .brand{flex:none}
+nav ul.main{flex:1 1 auto;min-width:0;justify-content:center;overflow:hidden}
+nav ul.main li.ovf{display:none}
+@media(max-width:1400px){nav ul a{font-size:13.5px;padding:8px 8px}}
+nav.has-more .burger{display:block}
+nav ul.more{display:none;position:absolute;top:calc(100% + 10px);right:0;margin:0;flex-direction:column;gap:2px;min-width:230px;
+  background:var(--paper);border-radius:22px;padding:10px;box-shadow:0 20px 40px -18px rgba(80,40,15,.55);border:1px solid rgba(220,203,178,.7)}
+nav.open ul.more{display:flex;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+nav ul.more a{display:block;font-size:16px;padding:10px 14px}
+.navdemo .sm{display:none}
+@media(max-width:520px){nav .btn{display:inline-flex;padding:8px 12px;font-size:13px;white-space:nowrap}.navdemo .lg{display:none}.navdemo .sm{display:inline}}
+@media(max-width:520px){nav{gap:8px;padding-left:12px;padding-right:10px}nav ul.main:not(:has(li:not(.ovf))){display:none}}
+@media(max-width:360px){nav .btn{padding:7px 9px;font-size:12px}nav .lang button{padding:6px 7px}nav .brand img{max-width:72px;height:auto}nav .burger{width:38px;height:38px}}
+
+/* ---------- MONEDA 3D (grande y pequeñas) ---------- */
+.c3d{--s:320px;--t:26px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d}
+.c3d .face,.c3d .edge{position:absolute;inset:0;border-radius:50%}
+.c3d .face{backface-visibility:hidden}
+.c3d .face svg{width:100%;height:100%;display:block}
+.c3d .front{transform:translateZ(calc(var(--t)/2))}
+.c3d .back{transform:rotateY(180deg) translateZ(calc(var(--t)/2))}
+.c3d .edge{background:linear-gradient(90deg,#8a5a14,#e8bd5a 45%,#fff0b0 50%,#e8bd5a 55%,#8a5a14)}
+.spin{animation:coinspin var(--d,9s) linear infinite}
+.floatc{position:absolute;z-index:6;perspective:600px;animation:bob var(--b,5s) ease-in-out infinite;filter:drop-shadow(0 14px 12px rgba(120,70,10,.28))}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:130px 0 50px;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8vw;top:8vh;width:56vw;height:80vh;background:var(--sand);
+  border-radius:58% 42% 55% 45%/50% 60% 40% 50%;animation:morph 16s ease-in-out infinite;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero .logo{width:min(400px,86%);margin:0 0 26px -8px;filter:drop-shadow(0 16px 20px rgba(80,40,15,.18));animation:wob 6s ease-in-out infinite}
+.hero h1{font-size:clamp(42px,5.4vw,76px);margin:14px 0 20px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:8px 14px 8px 10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink2)}
+.chip b{font:800 17px var(--display);color:var(--ink)}
+.stage{position:relative;height:680px}
+.stage .phone{position:absolute;left:50%;top:10px;transform:translateX(-30%) rotate(3deg);z-index:3}
+.stage .andreu{position:absolute;left:0;bottom:0;width:190px;z-index:4;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+[data-depth]{will-change:translate}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:640px;max-width:520px;margin:0 auto;width:100%}
+  .hero::before{width:100%;height:60vh;top:auto;bottom:0;right:0}
+}
+@media(max-width:560px){
+  .hero{padding-top:110px}
+  .stage{height:560px}
+  .stage .phone{width:240px;transform:translateX(-34%) rotate(3deg)}
+  .stage .andreu{width:150px}
+}
+
+/* ---------- teléfono con pantallazo real ---------- */
+.phone{width:290px;border-radius:46px;background:#2d211a;padding:10px;box-shadow:0 40px 70px -30px rgba(60,30,10,.55),inset 0 0 0 2px #4a382c}
+.phone .scr{border-radius:37px;overflow:hidden;position:relative;background:#eef0f6}
+.phone .sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font:800 12px var(--body);color:#2b2440;background:#e8ecf5;position:relative}
+.phone .sb::before{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:78px;height:20px;border-radius:20px;background:#2d211a}
+.phone .sb i{font-style:normal;letter-spacing:1px;font-size:10px}
+.phone .shot{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;display:block}
+.phone.sm{width:250px;border-radius:40px;padding:9px}
+.phone.sm .scr{border-radius:32px}
+
+/* ---------- MARQUEE ---------- */
+.mq-clip{overflow:hidden;padding:30px 0}
+.marquee{background:var(--ink);color:var(--cream);padding:20px 0;overflow:hidden;transform:rotate(-1.6deg) scaleX(1.06);box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.marquee .track{display:flex;gap:34px;width:max-content;animation:marq 40s linear infinite;align-items:center}
+.marquee span{font:600 italic 30px var(--display);font-variation-settings:"SOFT" 100,"WONK" 1;white-space:nowrap}
+.marquee svg{width:30px;height:30px;flex:none}
+
+/* ---------- genéricos ---------- */
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head h2{font-size:clamp(38px,4.8vw,64px);margin-top:14px}
+@media(max-width:820px){.sec-head{grid-template-columns:1fr}.sec{padding:90px 0}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.split>*{min-width:0}
+.split{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}.split>.phone,.split>.phwrap{margin:0 auto}}
+
+/* ---------- CÓMO FUNCIONA ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{position:relative;background:var(--paper);border-radius:var(--r);padding:0 26px 30px;box-shadow:var(--clayshadow);border:1px solid rgba(220,203,178,.7);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.step:hover{transform:translateY(-8px) rotate(-.6deg)}
+.step .fig{height:250px;display:flex;align-items:flex-end;justify-content:center;margin-top:-4px;position:relative}
+.step .fig::before{content:"";position:absolute;bottom:6px;width:190px;height:170px;background:var(--bg);border-radius:52% 48% 44% 56%/58% 50% 50% 42%;animation:morph 12s ease-in-out infinite}
+.step .fig img{position:relative;height:236px;width:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.step:hover .fig img{transform:scale(1.06) translateY(-6px)}
+.step .num{position:absolute;top:22px;left:22px;font:800 italic 22px var(--display);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--cream);z-index:2}
+.step h3{font-size:32px;margin:18px 0 8px}
+.step p{margin:0;color:var(--ink2)}
+.repesca{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#43a34a,#2c8540);color:#f7f1e3;border-radius:var(--r);padding:26px 34px;box-shadow:var(--clayshadow)}
+.repesca img{width:130px;margin:-60px 0 -30px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.repesca h3{font-size:28px;margin-bottom:6px;color:#fff6e0}
+.repesca p{margin:0;opacity:.92}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:70px}.repesca{grid-template-columns:1fr}.repesca img{margin:-70px auto 0}}
+
+.subjects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:-16px 0 70px}
+.subjects .s{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:22px;padding:14px 16px;box-shadow:var(--clayshadow);min-width:0}
+.subjects .s img,.subjects .s .lt{width:46px;height:46px;flex:none;object-fit:contain}
+.subjects .s.later img{object-fit:cover;object-position:50% 4%;border-radius:50%;background:var(--sand)}
+.subjects .s .lt{border-radius:14px;display:grid;place-items:center;font:800 17px var(--display);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.18)}
+.subjects .s b{display:block;font-size:15px;line-height:1.25}
+.subjects .s small{font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3a9a5b}
+.subjects .s.later{background:transparent;box-shadow:none;border:2px dashed #d8c3a4}
+.subjects .s.later small{color:var(--clay-d)}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.tstats div{background:var(--ink);color:var(--cream);border-radius:24px;padding:18px 20px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.tstats b{display:block;font:700 clamp(38px,4vw,54px)/1 var(--display);color:var(--gold-l)}
+.tstats span{display:block;margin-top:6px;font-size:14.5px;line-height:1.35;opacity:.9}
+.tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.tcol{background:var(--paper);border-radius:28px;padding:20px 20px 12px;box-shadow:var(--clayshadow)}
+.tcol header{display:flex;gap:12px;align-items:center;padding-bottom:12px;margin-bottom:6px;border-bottom:2px dashed #e0cfb4}
+.tcol header img{width:56px;height:56px;object-fit:contain;flex:none}
+.tcol h3{font-size:22px;line-height:1.1;margin:0}
+.tnum{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}.tnum b{color:var(--clay-d)}
+.tblk{padding:10px 0 8px;border-bottom:1px solid #eadcc6}.tblk:last-child{border-bottom:0}
+.tblk h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:800 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.tblk h4 i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--clay);color:#fff;font-size:12px;flex:none}
+.tblk h4 em{margin-left:auto;font-style:normal;font-size:12px;color:var(--clay-d);background:var(--sand);border-radius:99px;padding:2px 8px}
+.tblk ul{list-style:none;margin:0;padding:0 0 0 32px;display:grid;gap:3px}
+.tblk li{font-size:15px;line-height:1.35}
+.tblk.tnote p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.4}.tblk.tnote h4 i{background:#b9a58a}
+.tunit{margin-top:24px;background:var(--paper);border-radius:28px;padding:22px 24px;box-shadow:var(--clayshadow)}
+.tunit h3{font-size:22px;margin:0 0 12px}
+.tunit ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:tu}
+.tunit li{counter-increment:tu;position:relative;padding-left:44px}
+.tunit li::before{content:counter(tu);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:12px;background:var(--gold);color:#4a300c;display:grid;place-items:center;font:800 16px var(--body);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.tunit b{display:block;font-size:16px}.tunit span{display:block;font-size:14px;color:var(--ink2);line-height:1.4}
+.tnorm{margin-top:18px;border:2px dashed #d8c3a4;border-radius:24px;padding:18px 22px}
+.tnorm ul{margin:10px 0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
+.tnorm p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:1000px){.tcols{grid-template-columns:1fr}.tstats,.tunit ol{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tstats b{font-size:34px}.tunit ol{grid-template-columns:1fr}}
+@media(max-width:1000px){.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.subjects{grid-template-columns:1fr 1fr;gap:10px}.subjects .s{padding:14px 8px 12px;gap:7px;flex-direction:column;text-align:center}.subjects .s>div{min-width:0;max-width:100%}.subjects .s b{font-size:14px;overflow-wrap:break-word}.subjects .s small{letter-spacing:.02em;font-size:10px}.subjects .s img,.subjects .s .lt{width:38px;height:38px}}
+/* línea hecha a mano entre secciones */
+.handline{position:relative;z-index:3;max-width:1100px;margin:-40px auto -30px;padding:0 24px}
+.handline svg{width:100%;height:60px;display:block;overflow:visible}
+.handline path{fill:none;stroke:var(--clay);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,.1,.3,1)}
+.handline.in path{stroke-dashoffset:0}
+.handline.in path.p2{transition-delay:.25s}
+.coinsec+.handline{margin-top:30px}
+.handline:has(+ .coinsec){margin-bottom:24px}
+.modes3{margin-top:70px;text-align:center}
+.modes3 h3{font-size:clamp(28px,3vw,38px);margin-bottom:22px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+.m3 article{background:var(--paper);border-radius:24px;padding:20px;box-shadow:var(--clayshadow);display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto 1fr;column-gap:14px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.m3 article:hover{transform:translateY(-6px)}
+.m3 article img,.m3 article svg{grid-row:1/3;width:64px;height:64px;object-fit:contain}
+.m3 article.new svg{animation:wob 3.4s ease-in-out infinite}
+.m3 b{font:700 22px/1.1 var(--display);align-self:end}
+.m3 span{font-size:15px;color:var(--ink2);line-height:1.45}
+.m3 article.new{box-shadow:inset 0 0 0 3px var(--clay),var(--clayshadow)}
+.m3note{color:var(--ink2);font-weight:700;margin-top:16px}
+@media(max-width:820px){.m3{grid-template-columns:1fr}}
+/* ---------- INFOGRAFÍAS ---------- */
+.info{background:linear-gradient(180deg,transparent,rgba(210,185,145,.16) 30%,rgba(210,185,145,.16) 70%,transparent)}
+.info .count{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.info .count div{background:var(--paper);border-radius:20px;padding:12px 18px;box-shadow:var(--clayshadow)}
+.info .count b{display:block;font:800 36px/1 var(--display);color:var(--clay)}
+.info .count span{font-weight:700;font-size:14px;color:var(--ink2)}
+.gal{margin-top:64px;display:flex;flex-direction:column;gap:22px;overflow:hidden;padding:10px 0 20px}
+.gal .row{display:flex;gap:22px;width:max-content;animation:marq 70s linear infinite}
+.gal .row.rev{animation-direction:reverse;animation-duration:80s}
+.gal:hover .row{animation-play-state:paused}
+.gal button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:20px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(60,30,10,.55);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.gal button:hover{transform:translateY(-6px) rotate(-1deg) scale(1.03)}
+.gal img{height:210px;width:auto}
+@media(max-width:560px){.gal img{height:150px}}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(40,26,18,.86);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:min(1000px,100%);max-height:88vh;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+
+/* ---------- MONEDERO ---------- */
+.coinsec{background:#3a281d;color:#f6ead6;overflow:hidden}
+.coinsec::before{content:"";position:absolute;left:24%;top:30%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(217,164,62,.25),transparent 60%);pointer-events:none}
+.coinsec .eyebrow{color:var(--gold-l)}
+.coinsec h2 em{color:var(--gold-l)}
+.coinsec .lead{color:#dccbb2}
+.coin-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.coin-stage{position:relative;height:420px;display:grid;place-items:center;perspective:1200px}
+#bigcoin{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#bigcoin:focus-visible{outline:3px dashed var(--gold-l);outline-offset:14px;border-radius:50%}
+#bigcoin.flip{animation:coinflip .9s cubic-bezier(.3,1.3,.5,1)}
+.coin-shadow{position:absolute;bottom:30px;width:230px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(12px);animation:shadowpulse 9s linear infinite}
+.coin-hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);opacity:.8}
+.burst{position:absolute;pointer-events:none;z-index:5}
+.burst svg{width:100%;height:100%}
+.plus{position:absolute;font:800 italic 40px var(--display);color:var(--gold-l);pointer-events:none;animation:plus 1s ease-out forwards;text-shadow:0 4px 12px rgba(0,0,0,.4);z-index:6}
+.rules{display:grid;gap:12px;margin-top:10px}
+.rule{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#4a3527;border-radius:20px;padding:16px 18px}
+.rule i{font-style:normal;width:48px;height:48px;border-radius:14px;background:#5a4130;display:grid;place-items:center;font-size:24px}
+.rule b{display:block;color:#fff3dc;font-size:17px}
+.rule span{color:#d6c3a6;font-size:15px;line-height:1.5}
+.wallet{background:#4a3527;border-radius:var(--r);padding:26px;margin-top:30px;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.wstats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.wstat{background:#3a281d;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.wstat svg{width:40px;height:40px;flex:none}
+.wstat .em{font-size:28px;line-height:1}
+.wstat b{font:800 32px/1 var(--display);color:var(--gold-l);font-variant-numeric:tabular-nums}
+.wstat small{display:block;color:#cdb99c;font-weight:700;font-size:12px;line-height:1.2}
+.wlabel{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cdb99c;margin:16px 0 8px}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px}
+.wbtns button{border:0;cursor:pointer;background:#5a4130;color:#f6ead6;font:800 14px var(--body);padding:9px 13px;border-radius:99px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.wbtns button:hover{background:#6b4e3a;transform:translateY(-2px)}
+.wbtns button b{color:var(--gold-l)}
+.wbtns button.home{background:#5c5a2e}
+.wbtns button.home:hover{background:#6e6b3a}
+.wbtns button.dim{background:transparent;border:1px solid #6e5645;color:#cdb99c}
+.prize{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:12px 0;border-top:1px dashed #6e5645;align-items:center}
+.prize .n{font-weight:700;color:#f3e6d0}
+.prize .c{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:var(--gold-l);font-size:14px}
+.prize .c svg{width:18px;height:18px}
+.prize button{border:0;cursor:pointer;font:900 13px var(--body);padding:8px 14px;border-radius:99px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#4a300c;white-space:nowrap}
+.prize button.rv{background:#5c5a2e;color:#f1ecc8}
+.prize button:disabled{opacity:.35;cursor:not-allowed}
+.prize.used .n{opacity:.5;text-decoration:line-through}
+.prize .tag{margin-left:8px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:#2e2018;color:#cdb99c;padding:3px 8px;border-radius:99px;text-decoration:none;display:inline-block}
+.log{margin-top:14px;display:grid;gap:4px;font-size:13px;color:#cdb99c;min-height:20px}
+.log div{display:flex;justify-content:space-between;animation:pop .35s ease-out}
+.log b{color:var(--gold-l)}.log b.neg{color:#e7a08a}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--gold-l);color:#4a300c;font-weight:900;padding:8px 16px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:10;animation:toast 2.4s ease forwards;white-space:nowrap}
+@media(max-width:960px){.coin-grid{grid-template-columns:1fr}.coin-stage{height:340px}.wstats{grid-template-columns:1fr 1fr}.wstats .wstat:first-child{grid-column:1/-1}}
+
+/* ---------- MUNDOS / PERSONAJES ---------- */
+.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.worlds .wban{display:grid;grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:3px solid transparent;border-radius:22px;padding:12px 16px 12px 12px;
+  box-shadow:var(--clayshadow)!important;transition:transform .3s cubic-bezier(.3,1.5,.5,1),border-color .2s!important}
+.worlds .wban:hover{transform:translateY(-4px) rotate(-.5deg)}
+.worlds .wban:active{transform:translateY(2px)!important;box-shadow:var(--clayshadow)!important}
+.worlds .wic{grid-row:1/3;width:78px;height:78px;border-radius:20px;display:grid;place-items:center;background:var(--wt);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.14)}
+.worlds .wic img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.28));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.worlds .wban:hover .wic img{transform:scale(1.08) rotate(-4deg)}
+.worlds .wname{font:700 32px/1 'Fredoka',var(--body);color:var(--wc);align-self:end;letter-spacing:.01em}
+.worlds .wsub{font-size:14px;color:var(--ink2);line-height:1.35;align-self:start;margin-top:5px}
+.worlds .w-fan{--wt:linear-gradient(160deg,#ffd978,#f0962b);--wc:#b4560f}
+.worlds .w-dep{--wt:linear-gradient(160deg,#c8f0cf,#5fbf7c);--wc:#2c7a47}
+.worlds .w-sci{--wt:linear-gradient(160deg,#9fe7f2,#2b8fb3);--wc:#1f6485}
+.worlds .wban.wsoon .wname{font-size:23px}
+.worlds .wban.wsoon .wsub{justify-self:start;font:800 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--sand);color:var(--clay-d);padding:5px 10px;border-radius:99px}
+.worlds .wban.on{border-color:var(--wc)}
+.soon .soonimg{height:190px;width:auto;margin-bottom:6px;animation:bob 4s ease-in-out infinite}
+@media(max-width:900px){.worlds{grid-template-columns:1fr}.worlds .wname{font-size:28px}}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px;align-items:center;background:var(--paper);border-radius:36px;padding:28px;box-shadow:var(--clayshadow)}
+.pick .big{height:400px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.pick .big::before{content:"";position:absolute;bottom:0;width:78%;height:70%;background:var(--sand);border-radius:52% 48% 44% 56%/58% 50% 50% 42%;animation:morph 12s ease-in-out infinite}
+.pick .big img{position:relative;max-height:390px;max-width:100%;width:auto;object-fit:contain;animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.pick .big img.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.pick>*{min-width:0}
+.grid-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px}
+.grid-ch button{position:relative;border:2px solid transparent;cursor:pointer;background:#f3ece0;border-radius:18px;padding:0;aspect-ratio:1;overflow:hidden;display:block;min-width:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.grid-ch button:hover{transform:translateY(-4px)}
+.grid-ch .chmore{aspect-ratio:1;border-radius:18px;background:var(--clay);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 var(--clay-d)}
+.grid-ch .chmore b{font:800 26px/1 var(--display)}.grid-ch .chmore span{font-size:11px;font-weight:800;line-height:1.15;margin-top:3px}
+.grid-ch button.on{border-color:var(--clay);background:#fff}
+.grid-ch img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.soon{display:grid;place-items:center;text-align:center;min-height:400px;gap:10px}
+.soon .sil{display:flex;gap:14px;justify-content:center}
+.soon .sil span{width:74px;height:110px;border-radius:40px 40px 18px 18px;background:#e4d7c3;position:relative;animation:bob 4s ease-in-out infinite}
+.soon .sil span::before{content:"";position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:#e4d7c3}
+.soon .sil span:nth-child(2){animation-delay:-1.3s}.soon .sil span:nth-child(3){animation-delay:-2.6s}
+.soon h3{font-size:30px;margin-top:20px}
+.soon p{color:var(--ink2);max-width:28em;margin:0}
+@media(max-width:900px){.pick{grid-template-columns:1fr}.pick .big{height:300px}.pick .big img{max-height:290px}}
+
+/* tutores con bocadillo de cómic */
+.tutors{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:90px}
+.tutor{position:relative;border-radius:36px;padding:30px 30px 26px;box-shadow:var(--clayshadow);display:flex;flex-direction:column}
+.tutor.t-a{background:#ead9c2}
+.tutor.t-b{background:#dfdcc0}
+.tutor .who{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.tutor h3{font-size:42px}
+.tutor .role{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-d)}
+.bubble-row{min-height:120px;display:flex;align-items:flex-start;margin:18px 0 26px}
+.t-b .bubble-row{justify-content:flex-end}
+.bubble{position:relative;max-width:78%;background:#fffdf8;border:3px solid var(--ink);border-radius:26px;padding:14px 20px;font:700 italic 21px/1.3 var(--display);font-variation-settings:"SOFT" 100;box-shadow:5px 6px 0 rgba(51,36,27,.18);transform-origin:40% 120%}
+.bubble.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+/* cola del bocadillo: triángulo con contorno que apunta al personaje */
+.bubble::before,.bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.t-a .bubble{margin-left:22%}
+.t-a .bubble::before{left:44px;bottom:-34px;border-width:34px 0 0 30px;border-color:var(--ink) transparent transparent transparent}
+.t-a .bubble::after{left:47px;bottom:-26px;border-width:26px 0 0 23px;border-color:#fffdf8 transparent transparent transparent}
+.t-b .bubble{margin-right:22%;transform-origin:60% 120%}
+.t-b .bubble::before{right:44px;bottom:-34px;border-width:34px 30px 0 0;border-color:var(--ink) transparent transparent transparent}
+.t-b .bubble::after{right:47px;bottom:-26px;border-width:26px 23px 0 0;border-color:#fffdf8 transparent transparent transparent}
+.tutor .fig{position:relative;height:400px}
+.tutor .fig::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:74%;height:54px;border-radius:50%;background:rgba(90,55,25,.16);box-shadow:inset 0 4px 0 rgba(255,255,255,.35),0 6px 0 rgba(90,55,25,.12)}
+.tutor .fig img{position:absolute;left:50%;bottom:26px;height:370px;width:auto;opacity:0;transform:translateX(-50%) translateY(20px) scale(.94);transition:opacity .45s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.tutor .fig img.on{opacity:1;transform:translateX(-50%)}
+.poses{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.poses button{border:0;cursor:pointer;background:rgba(251,247,240,.75);font:800 14px var(--body);color:var(--ink2);padding:9px 14px;border-radius:99px;transition:all .2s}
+.poses button:hover{background:var(--paper);color:var(--ink)}
+.poses button.on{background:var(--ink);color:var(--cream)}
+.friends{margin-top:70px;display:flex;flex-direction:column;align-items:center;gap:34px}
+.friends h3{font-size:34px;text-align:center;display:flex;align-items:center;gap:22px;width:100%;max-width:none}
+.friends h3::before,.friends h3::after{content:"";flex:1;height:2px;background:currentColor;opacity:.22;border-radius:2px}
+.friends .row{display:flex;gap:26px 40px;justify-content:center;align-items:flex-end;flex-wrap:wrap;width:100%}
+.friend{text-align:center;flex:0 1 auto;min-width:120px}
+.friend img{height:160px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 12px 12px rgba(60,30,10,.18))}
+.friend.big1 img{height:212px}
+.friend.big2 img{height:190px}
+.friend.eva img{height:213px} /* su mano alzada a la altura de la de Marta */
+.friend:hover img{transform:translateY(-12px) rotate(-3deg) scale(1.05)}
+.friend b{display:block;font:700 19px var(--display);margin-top:8px}
+.friend span{font-size:13px;color:var(--ink2);font-weight:700}
+@media(max-width:900px){.tutors{grid-template-columns:1fr}.tutor .fig{height:340px}.tutor .fig img{height:310px}.bubble{max-width:92%;font-size:19px}.t-a .bubble{margin-left:6%}.t-b .bubble{margin-right:6%}.friends h3{font-size:28px}}
+
+/* ---------- MASCOTAS ---------- */
+.petsec{background:linear-gradient(180deg,transparent,rgba(170,180,120,.12) 40%,transparent)}
+.demo{background:var(--paper);border-radius:32px;padding:26px;box-shadow:var(--clayshadow);max-width:560px}
+.demo .area{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--medi);padding:5px 10px;border-radius:99px}
+.demo .q{font:700 25px/1.25 var(--display);margin:12px 0 16px}
+.demo .opts{display:grid;gap:8px}
+.demo .opts button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 16px;text-align:left;font:800 16px var(--body);color:var(--ink);cursor:pointer;transition:all .2s}
+.demo .opts button:hover{border-color:var(--clay-l)}
+.demo .opts button.ok{background:#e4f3e6;border-color:#3a9a5b;color:#1f6b3a}
+.demo .opts button.no{background:#fbe6e1;border-color:#d0664e;color:#8e3320;animation:shake .35s}
+.demo .helpers{display:flex;gap:16px;justify-content:center;margin:22px 0 6px}
+.helper{border:0;background:none;cursor:pointer;position:relative;padding:0;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.helper:hover{transform:translateY(-6px)}
+.helper img{width:96px;height:96px;object-fit:contain;transition:filter .4s}
+.helper .ico{position:absolute;left:-4px;top:-4px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.helper.tired img{filter:grayscale(1) opacity(.55)}
+.helper.tired::after{content:"Zzz";position:absolute;right:-8px;top:-10px;font:800 italic 18px var(--display);color:var(--ink2);animation:bob 2s ease-in-out infinite}
+.hint{min-height:58px;margin-top:10px;background:#f3ece0;border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;color:var(--ink2);display:flex;align-items:center;gap:10px}
+.hint.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.pet-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.pet-rules div{background:var(--paper);border-radius:24px;padding:20px 22px;box-shadow:var(--clayshadow)}
+.pet-rules b{display:block;font:700 21px var(--display);margin-bottom:4px}
+.pet-rules p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.5}
+.petgrid{margin-top:50px}
+.pfilter{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.pfilter button{border:0;cursor:pointer;font:800 14px var(--body);padding:9px 15px;border-radius:99px;background:var(--paper);color:var(--ink2);box-shadow:0 2px 8px rgba(80,40,15,.1)}
+.pfilter button.on{background:var(--ink);color:var(--cream)}
+.pets{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.pets .p{position:relative;background:var(--paper);border-radius:20px;padding:10px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(60,30,10,.45);transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .3s,filter .3s}
+.pets .p:hover{transform:translateY(-6px) rotate(-3deg)}
+.pets .p{overflow:hidden}
+.pets .p img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.pets .p .ico{z-index:2}
+.pets .p .ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;color:#fff}
+#flagEN{display:none!important}
+.pfilter button{white-space:nowrap}
+.pfilter .fl{display:inline-block;width:17px;height:17px;vertical-align:-3px;object-fit:contain}
+.pets .p .ico .fl{position:static;inset:auto;width:22px;height:22px;object-fit:cover;border-radius:50%}
+.pets .p .ico.en{background:transparent!important}
+.pets .p .icos{position:absolute;left:6px;top:6px;display:flex;gap:3px;z-index:2}
+.pets .p{border:3px solid var(--rc,transparent)}
+.pets .p.r-n{border-color:transparent}
+.pets .p .rar{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);z-index:2;font:800 10px/1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--rc);padding:3px 7px;border-radius:99px;white-space:nowrap}
+.pets .p.more{background:var(--clay);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 var(--clay-d)}
+.pets .p.more b{font:800 30px/1 var(--display)}
+.pets .p.more span{font-size:12px;font-weight:800;line-height:1.2;margin-top:4px}
+.pets .p.off{opacity:.25;filter:grayscale(1);transform:scale(.92)}
+@media(max-width:1000px){.pets{grid-template-columns:repeat(6,minmax(0,1fr))}.pet-rules{grid-template-columns:1fr}}
+@media(max-width:560px){.pets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- v47 ---------- */
+.vent .feat .ic .emo{font-size:34px;line-height:1}
+.ruta .tr{position:relative}
+.ruta .pic .emo{font-size:104px;line-height:1;filter:drop-shadow(0 10px 10px rgba(80,40,15,.18))}
+.ruta .st{position:absolute;top:14px;right:14px;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--sand);color:var(--clay-d);padding:4px 10px;border-radius:999px}
+.ruta .st.on{background:var(--olive);color:#fff}
+.ruta .tr:first-child{border:2px solid var(--olive-l)}
+#cursos .road .n{font-size:52px}
+/* ---------- EIVISSA ---------- */
+.eiv{overflow:hidden}
+.treasures{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tr{background:var(--paper);border-radius:var(--r);padding:20px 22px 24px;box-shadow:var(--clayshadow);border:1px solid rgba(220,203,178,.7);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.tr:hover{transform:translateY(-8px)}
+.tr .pic{height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.tr .pic img{max-height:190px;width:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.tr:hover .pic img{transform:rotate(-4deg) scale(1.07)}
+.tr small{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+.tr h3{font-size:25px;margin:4px 0 6px}
+.tr p{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
+.vedra-solo{display:block;width:min(760px,100%);margin:50px auto 0;animation:bob 8s ease-in-out infinite}
+.adv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.adv article{display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:center;background:var(--paper);border-radius:22px;padding:12px 16px 12px 12px;box-shadow:var(--clayshadow);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.adv article:hover{transform:translateY(-5px) rotate(-.6deg)}
+.adv article img,.adv .tico{grid-row:1/3;width:78px;height:78px;object-fit:contain}
+.adv b{font:700 19px/1.2 var(--display);align-self:end}
+.adv span{font-size:14.5px;color:var(--ink2);line-height:1.4;align-self:start}
+.adv .tico{position:relative}
+.adv article.dragon img{transform:scale(1.25)}
+.adv .tico svg{position:absolute;left:0;top:6px;width:44px;height:44px;animation:bob 3s ease-in-out infinite}
+.adv .tico i{position:absolute;right:4px;top:0;font-style:normal;font-size:28px;animation:bob 3.4s ease-in-out infinite reverse}
+.adv .tico img{position:absolute;left:18px;bottom:-4px;width:56px;height:56px}
+@media(max-width:620px){.adv{grid-template-columns:1fr}}
+.vedra{margin-top:60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.vedra img{animation:bob 8s ease-in-out infinite}
+.vedra h3{font-size:clamp(32px,3.6vw,46px);margin-bottom:12px}
+@media(max-width:1000px){.treasures{grid-template-columns:1fr 1fr}.vedra{grid-template-columns:1fr}}
+@media(max-width:560px){.treasures{grid-template-columns:1fr}}
+
+/* ---------- CARRUSEL DE PANTALLAS ---------- */
+.cf{position:relative;height:640px;perspective:1600px;margin-top:10px}
+.cf .phone{position:absolute;left:50%;top:0;width:270px;margin-left:-135px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;cursor:pointer}
+.cf-cap{text-align:center;max-width:560px;margin:0 auto;min-height:110px}
+.cf-cap h3{font-size:30px;margin-bottom:6px}
+.cf-cap p{margin:0;color:var(--ink2)}
+.cf-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.cf-nav .arr{border:0;cursor:pointer;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--cream);font:800 20px var(--body);box-shadow:var(--clayshadow)}
+.cf-dots{display:flex;gap:8px}
+.cf-dots button{border:0;cursor:pointer;width:10px;height:10px;border-radius:99px;background:var(--line);padding:0;transition:width .3s,background .3s}
+.cf-dots button.on{width:28px;background:var(--clay)}
+@media(max-width:560px){.cf{height:560px}.cf .phone{width:236px;margin-left:-118px}}
+
+/* ---------- DISPOSITIVOS ---------- */
+.devs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px;align-items:stretch}
+.devs button{border:0;cursor:pointer;display:grid;grid-template-columns:44px auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;align-items:center;background:var(--paper);color:var(--ink);padding:12px 18px 12px 12px;border-radius:20px;font-family:var(--body);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #cdb795,0 10px 10px -8px rgba(50,20,5,.35);transition:transform .12s,box-shadow .12s,background .2s}
+.devs button:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 0 #cdb795}
+.devs button svg{grid-row:1/3;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.devs button b{font:700 18px/1.1 var(--display)}
+.devs button span{font-size:13px;font-weight:700;color:var(--ink2)}
+.devs button.on{background:var(--clay);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 0 var(--clay-d),0 10px 10px -8px rgba(50,20,5,.4)}
+.devs button.on span{color:#ffe3d3}
+.devnote{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px}
+.devnote svg{width:36px;height:36px;fill:none;stroke:var(--olive);stroke-width:2.6;stroke-linejoin:round}
+.showcase{position:relative;height:clamp(300px,46vw,600px);margin:0 auto;max-width:1100px}
+.showcase>*{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.laptop{position:absolute;left:0;top:0;width:74%}
+.lscr{background:#2d211a;border-radius:18px 18px 6px 6px;padding:12px 12px 16px;box-shadow:0 30px 60px -30px rgba(60,30,10,.6)}
+.lscr img,.tscr img{display:block;width:100%;border-radius:6px;aspect-ratio:1366/860;object-fit:cover;object-position:top}
+.lbase{height:16px;margin:0 -5%;background:linear-gradient(180deg,#bfae98,#8f7b64);border-radius:0 0 18px 18px;position:relative}
+.lbase::before{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#7a6752;border-radius:0 0 8px 8px}
+.tablet{position:absolute;right:6%;bottom:2%;width:40%;background:#2d211a;border-radius:24px;padding:12px;box-shadow:0 30px 60px -30px rgba(60,30,10,.6)}
+.tscr img{aspect-ratio:1180/820;border-radius:12px}
+.showcase .mini{position:absolute;right:0;top:4%;width:150px;border-radius:28px;padding:6px}
+.showcase .mini .scr{border-radius:23px}
+.showcase .mini .sb{height:18px;font-size:8px;padding:0 12px}
+.showcase .mini .sb::before{width:40px;height:11px;top:4px}
+.showcase[data-f="pc"] .laptop,.showcase[data-f="tab"] .tablet,.showcase[data-f="m"] .mini{z-index:3;transform:scale(1.03)}
+.showcase[data-f="pc"] .tablet,.showcase[data-f="pc"] .mini,.showcase[data-f="tab"] .laptop,.showcase[data-f="tab"] .mini,.showcase[data-f="m"] .laptop,.showcase[data-f="m"] .tablet{filter:saturate(.75) brightness(.97);transform:scale(.96)}
+.scrtabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:30px}
+.scrtabs button{border:0;cursor:pointer;font:800 14px var(--body);padding:9px 16px;border-radius:99px;background:var(--paper);color:var(--ink2);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 4px 0 #cdb795}
+.scrtabs button.on{background:var(--ink);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 4px 0 #1a110b}
+@media(max-width:760px){.showcase{height:auto;display:grid;gap:26px}.laptop,.tablet{position:relative;width:100%;right:auto;bottom:auto}.showcase .mini{display:none}.devnote{margin-left:0}}
+/* ---------- MODOS (desarrollo) ---------- */
+#modos .m3 a{background:var(--paper);border-radius:24px;padding:20px;box-shadow:var(--clayshadow);display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto 1fr;column-gap:14px;text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+#modos .m3 a:hover{transform:translateY(-6px)}
+#modos .m3 a img,#modos .m3 a svg{grid-row:1/3;width:64px;height:64px;object-fit:contain}
+#modos .m3 a b{font:700 22px/1.1 var(--display);align-self:end}
+#modos .m3 a span{font-size:15px;color:var(--ink2);line-height:1.45}
+#modos .m3note{text-align:center}
+.msub{margin-top:100px}
+.msub h2{font-size:clamp(34px,4vw,54px);margin-top:14px}
+.msub.rev{grid-template-columns:1fr auto}
+.mlist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.mlist li{background:var(--paper);border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:var(--clayshadow);width:fit-content}
+@media(max-width:900px){.msub.rev{grid-template-columns:1fr}.msub.rev>.phwrap{order:-1}}
+/* ---------- DIARIO ---------- */
+.dtrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;justify-items:center}
+.dtrio figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.dtrio figure:nth-child(2){transform:translateY(34px)}
+.dtrio figcaption b{display:block;font:700 21px var(--display)}
+.dtrio figcaption span{color:var(--ink2);font-size:15px}
+.vocab{margin-top:70px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--clay);color:#fff5ea;border-radius:var(--r);padding:26px 30px;box-shadow:var(--clayshadow)}
+.vocab .vic{font-size:44px}
+.vocab b{font:700 26px var(--display);display:block;margin-bottom:4px}
+.vocab p{margin:0;color:#ffe9dc}
+@media(max-width:900px){.dtrio{grid-template-columns:1fr}.dtrio figure:nth-child(2){transform:none}}
+/* ---------- RESULTADOS ---------- */
+.ressec{background:linear-gradient(180deg,transparent,rgba(43,111,207,.06) 30%,rgba(43,111,207,.06) 70%,transparent)}
+.rphones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-items:center}
+.rphones figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.rphones figure:nth-child(even){transform:translateY(30px)}
+.rphones .phone.sm{width:220px}
+.rphones figcaption b{display:block;font:700 19px var(--display)}
+.rphones figcaption span{color:var(--ink2);font-size:14.5px}
+.rmeasure{margin-top:90px}
+.rmeasure h3,.rexamples h3{font-size:clamp(28px,3vw,38px);margin-bottom:22px;text-align:center}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rgrid div{background:var(--paper);border-radius:22px;padding:18px 20px;box-shadow:var(--clayshadow);display:grid;grid-template-columns:44px 1fr;column-gap:12px}
+.rgrid i{grid-row:1/3;font-style:normal;font-size:28px;width:44px;height:44px;border-radius:14px;background:#e6eefb;display:grid;place-items:center}
+.rgrid b{font:700 19px var(--display)}
+.rgrid span{font-size:14.5px;color:var(--ink2);line-height:1.45}
+.rexamples{margin-top:80px}
+.rex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rex article{position:relative;background:var(--paper);border-radius:26px;padding:26px 24px 22px;box-shadow:var(--clayshadow);border-top:8px solid var(--c)}
+.rex article.ok{--c:#3a9a5b}.rex article.warn{--c:#e0a32e}.rex article.alert{--c:#d0453c}
+.rex .rtag{position:absolute;top:-16px;left:22px;background:var(--c);color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.rex h4{font:700 24px var(--display);margin:6px 0 10px}
+.rdata{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;background:#f6f1e8;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.rdata span{font:800 32px/1 var(--display);color:var(--ink2)}
+.rdata span.up{color:#3a9a5b}.rdata span.bad{color:#d0453c}
+.rdata i{font-style:normal;font-size:22px;color:var(--ink2)}
+.rdata small{font-size:13.5px;font-weight:700;color:var(--ink2);flex-basis:100%}
+.rex p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.rex p b{color:var(--ink)}
+.rnote{text-align:center;color:var(--ink2);font-weight:700;margin-top:26px}
+@media(max-width:1000px){.rphones{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:50px}.rgrid,.rex{grid-template-columns:1fr}.rex{gap:34px}}
+@media(max-width:560px){.rphones{grid-template-columns:1fr}.rphones figure:nth-child(even){transform:none}}
+/* ---------- FAMILIAS ---------- */
+.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{background:var(--paper);border-radius:var(--r);padding:28px;border:1px solid rgba(220,203,178,.7);box-shadow:var(--clayshadow)}
+.feat .ic{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:var(--sand);margin-bottom:16px}
+.feat .ic img{width:48px}
+.feat h3{font-size:24px;margin-bottom:6px}
+.feat p{margin:0;color:var(--ink2);font-size:16px;line-height:1.55}
+.feat.wide{grid-column:span 2;background:var(--clay);color:#fff5ea;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.feat.wide p{color:#fbe3d4}
+.flink{display:inline-block;margin:0 0 8px;color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.feat.wide img{height:220px;margin:-50px 0 -28px;filter:drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+@media(max-width:900px){.fam{grid-template-columns:1fr}.feat.wide{grid-column:auto;grid-template-columns:1fr}.feat.wide img{margin:0 auto -28px}}
+
+/* ---------- QUIÉNES SOMOS ---------- */
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.about .fig{position:sticky;top:110px}
+.about .fig{position:relative;background:#e6d6bd;border-radius:40px;height:440px;display:flex;align-items:flex-end;justify-content:center;box-shadow:var(--clayshadow);overflow:hidden}
+.about .fig::before{content:"";position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:78%;height:60px;border-radius:50%;background:rgba(90,55,25,.16);box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
+.about .fig img{position:relative;height:330px;width:auto;margin-bottom:52px;animation:sway 6s ease-in-out infinite;transform-origin:50% 100%}
+.about .story{font-size:clamp(17px,1.4vw,19px);color:var(--ink2);margin:18px 0 0;max-width:36em}
+.about .quote{margin:28px 0 0;padding:4px 0 4px 22px;border-left:5px solid var(--clay);font:600 italic clamp(24px,2.4vw,32px)/1.25 var(--display);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--ink)}
+.about .sign{margin-top:30px;padding-top:22px;border-top:2px dashed #d8c3a4}
+.about .bio{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.about .name{font:700 clamp(26px,2.6vw,34px)/1.1 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 4px}
+.about .role{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-d)}
+.about .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.about .facts div{background:var(--paper);border-radius:20px;padding:14px 18px;box-shadow:var(--clayshadow);min-width:150px}
+.about .facts b{display:block;font:800 34px/1 var(--display);color:var(--clay)}
+.about .facts span{font-weight:700;font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr}.about .fig{height:360px}.about .fig img{height:260px}}
+.road{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+.road article{position:relative;background:var(--paper);border-radius:var(--r);padding:30px 28px 28px;box-shadow:var(--clayshadow);overflow:hidden}
+.road article.main{background:var(--clay);color:#fff6ee}
+.road .n{font:800 italic 56px/1 var(--display);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--clay);opacity:.9}
+.road .main .n{color:#ffd9bf}
+.road .tag{display:inline-block;margin-top:14px;font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--sand);color:var(--clay-d);padding:4px 10px;border-radius:99px}
+.road .main .tag{background:rgba(255,255,255,.2);color:#fff}
+.road h3{font-size:27px;margin:12px 0 8px}
+.road p{margin:0;color:var(--ink2);font-size:16px;line-height:1.55}
+.road .main p{color:#ffe9dc}
+.road .doc{margin-top:18px;background:rgba(255,255,255,.16);border-radius:18px;padding:12px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.road .doc b{display:block;font:700 20px/1.2 var(--display);color:#fff}
+.road .doc span{font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#ffe0cc}
+.road .pics{display:flex;gap:6px;margin-top:18px;align-items:flex-end}
+.road .pics .lt{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 17px var(--display);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.18)}
+@media(max-width:1000px){.road{grid-template-columns:1fr}}
+/* ---------- CTA + PIE ---------- */
+.cta{padding:40px 0 90px}
+.cta .box{position:relative;background:var(--ink);color:var(--cream);border-radius:48px;padding:80px 60px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px}
+.cta h2{font-size:clamp(42px,5vw,74px)}
+.cta h2 em{color:var(--gold-l)}
+.cta p{color:#d9c8ae;font-size:19px}
+.cta .figs{position:relative;height:430px}
+.cta .figs::before{content:"";position:absolute;left:2%;right:2%;bottom:24px;height:74px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#6a4e3a,#503a2a 70%);box-shadow:inset 0 4px 0 rgba(255,255,255,.12),0 10px 0 #2a1c13}
+.cta .figs img{position:absolute;bottom:58px}
+.cta .figs .a{left:6%;height:330px;animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.cta .figs .b{right:6%;height:312px;animation:sway 6s ease-in-out infinite reverse;transform-origin:50% 100%}
+@media(max-width:900px){.cta .box{grid-template-columns:1fr;padding:56px 28px 30px}.cta .figs{height:360px}.cta .figs .a{height:250px;left:2%}.cta .figs .b{height:235px;right:0}}
+footer{text-align:center}
+footer .logos{display:flex;justify-content:center;align-items:center;gap:clamp(30px,6vw,80px);flex-wrap:wrap;padding:20px 24px 14px}
+footer .logos .rs{width:230px}
+footer .logos .cons{width:120px}
+footer small{display:block;color:var(--ink2);font-size:13px;padding-bottom:40px}
+footer .dv{width:100%;height:auto;display:block}
+
+/* ---------- animaciones ---------- */
+@keyframes wob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/50% 60% 40% 50%}33%{border-radius:45% 55% 40% 60%/60% 45% 55% 40%}66%{border-radius:52% 48% 62% 38%/42% 55% 45% 58%}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes coinspin{0%{transform:rotateY(0) rotateX(10deg)}100%{transform:rotateY(360deg) rotateX(10deg)}}
+@keyframes coinflip{0%{transform:rotateY(0) scale(1)}40%{transform:rotateY(540deg) scale(1.12) translateY(-40px)}100%{transform:rotateY(720deg) scale(1)}}
+@keyframes shadowpulse{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.35)}}
+@keyframes plus{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-110px) scale(1)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- R2 · movimiento ---------- */
+.reveal{transition:opacity .8s ease,transform 1.05s cubic-bezier(.34,1.42,.52,1)}
+/* títulos: cada palabra sale de una máscara y rebota al llegar */
+h1.mask,h2.mask{opacity:1!important;transform:none!important}
+.mask .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .08em .2em;margin:-.14em -.08em -.2em}
+.mask .w>span{display:inline-block;transform:translateY(118%) rotate(4deg);transform-origin:0 100%}
+.mask.in .w>span{animation:wordup 1.05s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--d0,0s) + var(--i)*55ms)}
+.mask.d1{--d0:.1s}.mask.d2{--d0:.2s}
+.mask.in{animation:landing .7s ease-out both;animation-delay:calc(var(--d0,0s) + var(--n,6)*55ms + .55s)}
+@keyframes wordup{0%{transform:translateY(118%) rotate(4deg)}58%{transform:translateY(-9%) rotate(-1deg)}76%{transform:translateY(3%)}90%{transform:translateY(-1%)}100%{transform:none}}
+@keyframes landing{0%,100%{transform:none}35%{transform:scale(1.015,.985)}65%{transform:scale(.995,1.008)}}
+.eyebrow.reveal::before{width:0;transition:width .8s .35s cubic-bezier(.34,1.5,.5,1)}
+.eyebrow.reveal.in::before{width:28px}
+.lead.reveal{filter:blur(6px);transition-property:opacity,transform,filter}.lead.reveal.in{filter:none}
+/* logo */
+.hero .logo.reveal{transform:scale(.6) rotate(-6deg)}
+.hero .logo.reveal.in{transform:none;transition:opacity .6s,transform 1.1s cubic-bezier(.34,1.7,.5,1)}
+/* escenas ilustradas: se destapan y se mueven con el scroll */
+.scene{margin:0;border-radius:36px;overflow:hidden;box-shadow:var(--clayshadow);clip-path:inset(10% 8% 10% 8% round 60px);opacity:1!important;transform:none!important;transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)!important}
+.scene.in{clip-path:inset(0 round 36px)}
+.scene img{display:block;width:100%;height:118%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s cubic-bezier(.2,.8,.2,1);will-change:translate}
+.scene.in img{transform:none}
+.scene.wide{height:clamp(260px,40vw,520px);margin-bottom:40px}
+.scene.wide img{margin-top:-6%}
+#familias .sec-head{align-items:center}
+.scene.tall{height:clamp(320px,36vw,470px);max-width:380px;justify-self:end;rotate:2deg}
+.scene.tall img{margin-top:-4%}
+/* iconos de ventajas */
+.vent .feat .ic{width:100%;height:124px;background:none;place-items:center;margin:2px 0 14px}
+.vent .feat .ic img{width:auto;height:100%;max-width:100%;object-fit:contain;transform:scale(.3) translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.34,1.8,.5,1) .25s,opacity .4s .25s}
+.vent .feat.in .ic img{transform:none;opacity:1;animation:bob 4.5s ease-in-out 1.3s infinite}
+.vent .feat:nth-child(2n) .ic img{animation-duration:5.2s}.vent .feat:nth-child(3n) .ic img{animation-duration:3.9s}
+.feat{transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .45s}
+.feat:hover{transform:translateY(-8px) rotate(-.6deg)}
+.vent .feat:hover .ic img{animation:wiggle .7s ease}
+@keyframes wiggle{0%,100%{transform:none}25%{transform:rotate(-8deg) scale(1.08)}55%{transform:rotate(6deg) scale(1.1)}80%{transform:rotate(-2deg)}}
+#familias .feat .ic img{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#familias .feat:hover .ic img{transform:scale(1.18) rotate(-6deg)}
+/* mundo de fantasía */
+.fantasy{position:relative;overflow:hidden;height:clamp(440px,52vw,660px);margin:0 0 56px;display:flex;align-items:flex-end;clip-path:inset(0 6% round 0 0 60px 60px);opacity:1!important;transform:none!important;transition:clip-path 1.4s cubic-bezier(.65,0,.2,1)!important}
+.fantasy.in{clip-path:inset(0 0 round 0)}
+.fantasy>img{position:absolute;inset:-8% 0 auto;width:100%;height:116%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate;will-change:translate}
+.fantasy .fv{display:none}
+.fantasy::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,8,.62) 0%,rgba(28,18,8,.3) 45%,rgba(28,18,8,0) 70%),linear-gradient(180deg,rgba(28,18,8,0) 40%,rgba(28,18,8,.6) 100%)}
+.fantasy .ftxt{position:relative;z-index:2;width:100%;padding-bottom:48px;color:#fff}
+.fantasy .eyebrow{color:#ffd9a8}
+.fantasy h2{font-size:clamp(40px,5.6vw,78px);margin:14px 0 12px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.fantasy h2 em{color:#ffc06a}
+.fantasy .lead{color:#fff4e6;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translateX(-2%)}}
+@media(max-width:700px){.fantasy{height:min(150vw,640px)}.fantasy .fh{display:none}.fantasy .fv{display:block}}
+/* personajes con más contraste y color */
+.stage .andreu,.step .fig img,.tutor .fig img,.pick .big img,.about .fig img,.pets .p img{filter:saturate(1.16) contrast(1.05)}
+.repesca img{filter:saturate(1.16) contrast(1.05) drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.friend img{filter:saturate(1.16) contrast(1.05) drop-shadow(0 12px 12px rgba(60,30,10,.18))}
+.feat.wide img{filter:saturate(1.16) contrast(1.05) drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+@media(max-width:900px){.scene.tall{justify-self:center;rotate:0deg;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.mask .w>span,.vent .feat .ic img{transform:none!important;opacity:1!important}.scene,.fantasy{clip-path:none!important}.scene img{transform:none}.lead.reveal{filter:none}}
+
+/* ---------- R3 ---------- */
+.hero{min-height:0;padding:112px 0 70px}
+.hero .logo{margin-bottom:18px}
+.hero .ctas{align-items:center}
+.hero .ctas .btn:not(.ghost){font-size:31px;padding:26px 48px;gap:14px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.1),0 9px 0 var(--base),0 18px 18px -10px rgba(50,20,5,.45)}
+@media(max-width:560px){.hero .ctas .btn:not(.ghost){font-size:25px;padding:20px 34px;width:100%}}
+/* figuras apoyadas en el suelo: más abajo y con sombra de contacto */
+.tutor .fig img{bottom:10px;z-index:2}
+.tutor .fig::after{content:"";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:54%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,15,.36),rgba(70,40,15,0));z-index:1}
+.about .fig img{margin-bottom:36px;z-index:2}
+.about .fig::after{content:"";position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:56%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,15,.36),rgba(70,40,15,0));z-index:1}
+/* mundo de fantasía: el texto arriba, en el cielo, sin tapar a los personajes */
+.fantasy{align-items:flex-start}
+.fantasy::after{background:linear-gradient(180deg,rgba(251,247,240,.94) 0%,rgba(251,247,240,.62) 24%,rgba(251,247,240,0) 48%)}
+.fantasy .ftxt{padding-top:40px;padding-bottom:0}
+.fantasy .eyebrow{color:var(--clay-d)}
+.fantasy h2{color:var(--ink);text-shadow:0 2px 22px rgba(251,247,240,.9);margin:12px 0 8px}
+.fantasy h2 em{color:var(--clay)}
+.fantasy .lead{color:var(--ink2);text-shadow:0 1px 12px rgba(251,247,240,.9);max-width:44em}
+.fantasy{height:clamp(480px,56vw,760px)}
+.fantasy .fh{object-position:50% 0}
+.fantasy h2{font-size:clamp(34px,4.3vw,64px)}
+.fantasy .lead{max-width:none;font-size:clamp(16px,1.35vw,20px)}
+.chest{border-radius:14px}
+@media(max-width:700px){.fantasy{height:min(176vw,720px)}.fantasy .fv{object-position:50% 0;height:100%;inset:0}
+  .fantasy::after{background:linear-gradient(180deg,rgba(251,247,240,.95) 0%,rgba(251,247,240,.75) 30%,rgba(251,247,240,0) 46%)}
+  .fantasy .ftxt{padding-top:28px}}
+/* cofre */
+.chestbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:#3a281d;border-radius:20px;padding:8px 18px 8px 8px;margin:2px 0 6px;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.chestbox:hover{transform:translateY(-3px)}
+.chestbox:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+.chestbox b{display:block;color:#fff3dc;font-size:17px}
+.chestbox span{color:#d6c3a6;font-size:14.5px;line-height:1.45}
+.chest{width:150px;aspect-ratio:313/300;overflow:hidden}
+.chest img{display:block;width:4900%;max-width:none;height:100%}
+.chest.play img{animation:chestopen 2.6s steps(48) forwards}
+.chest.end img{transform:translateX(-97.9592%)}
+@keyframes chestopen{to{transform:translateX(-97.9592%)}}
+@media(max-width:560px){.chestbox{grid-template-columns:110px minmax(0,1fr)}.chest{width:110px}}
+
+/* ---------- R4 ---------- */
+/* iconos de Ventajas con más aire hasta el título */
+.vent .feat .ic{height:128px;margin:0 0 26px}
+/* Serena y Bram: sin la elipse; solo la sombra de contacto */
+.tutor .fig::before{display:none}
+.tutor .fig::after{width:62%;height:34px;bottom:0;background:radial-gradient(closest-side,rgba(70,40,15,.42),rgba(70,40,15,0))}
+/* Rufus flota en su nube */
+.friend.cloud img{animation:nube 4.8s ease-in-out infinite}
+@keyframes nube{0%,100%{translate:0 -16px}50%{translate:0 -30px}}
+/* mundo de fantasía: sin degradado; el texto va en un papel rasgado */
+.fantasy::after{display:none}
+.fantasy .ftxt{padding-top:34px}
+.tear{display:inline-block;max-width:min(100%,1100px);filter:drop-shadow(0 16px 18px rgba(50,25,8,.3));rotate:-1deg}
+.tear-in{background:var(--paper);padding:20px 44px 24px 34px;clip-path:polygon(0.0% 2.3px,2.94% 1.1px,5.88% 4.6px,8.82% 0.5px,11.76% 3.8px,14.71% 2.6px,17.65% 0.4px,20.59% 3.6px,23.53% 0.3px,26.47% 3.0px,29.41% 0.5px,32.35% 0.6px,35.29% 3.0px,38.24% 5.8px,41.18% 0.9px,44.12% 1.6px,47.06% 4.4px,50.0% 6.6px,52.94% 4.0px,55.88% 2.8px,58.82% 6.8px,61.76% 0.3px,64.71% 6.0px,67.65% 2.0px,70.59% 1.0px,73.53% 0.8px,76.47% 2.2px,79.41% 5.7px,82.35% 1.3px,85.29% 4.1px,88.24% 4.5px,91.18% 2.6px,94.12% 3.8px,97.06% 0.4px,100.0% 0.4px,calc(100% - 1.4px) 11.11%,calc(100% - 4.8px) 22.22%,calc(100% - 3.0px) 33.33%,calc(100% - 2.2px) 44.44%,calc(100% - 4.1px) 55.56%,calc(100% - 3.2px) 66.67%,calc(100% - 2.1px) 77.78%,calc(100% - 5.6px) 88.89%,100.0% calc(100% - 6.3px),97.06% calc(100% - 2.2px),94.12% calc(100% - 5.2px),91.18% calc(100% - 4.7px),88.24% calc(100% - 7.9px),85.29% calc(100% - 6.6px),82.35% calc(100% - 2.6px),79.41% calc(100% - 8.8px),76.47% calc(100% - 1.1px),73.53% calc(100% - 3.8px),70.59% calc(100% - 6.8px),67.65% calc(100% - 1.4px),64.71% calc(100% - 4.4px),61.76% calc(100% - 0.4px),58.82% calc(100% - 6.0px),55.88% calc(100% - 6.9px),52.94% calc(100% - 5.2px),50.0% calc(100% - 7.9px),47.06% calc(100% - 2.8px),44.12% calc(100% - 6.3px),41.18% calc(100% - 5.3px),38.24% calc(100% - 5.2px),35.29% calc(100% - 4.1px),32.35% calc(100% - 7.6px),29.41% calc(100% - 8.5px),26.47% calc(100% - 4.3px),23.53% calc(100% - 6.0px),20.59% calc(100% - 0.5px),17.65% calc(100% - 6.3px),14.71% calc(100% - 5.8px),11.76% calc(100% - 8.9px),8.82% calc(100% - 7.4px),5.88% calc(100% - 2.6px),2.94% calc(100% - 3.5px),0.0% calc(100% - 6.0px),0.2px 88.89%,3.2px 77.78%,1.2px 66.67%,0.8px 55.56%,0.4px 44.44%,5.4px 33.33%,0.9px 22.22%,1.7px 11.11%)}
+.fantasy .tear h2{font-size:clamp(28px,3.3vw,50px);margin:10px 0 6px;text-shadow:none}
+.fantasy .tear .lead{text-shadow:none;max-width:none;margin:0}
+@media(max-width:700px){.tear{display:block;rotate:-.6deg}.tear-in{padding:18px 22px 22px}.fantasy .ftxt{padding-top:18px}}
+/* galleta de privacidad */
+.galleta{display:grid;grid-template-columns:170px minmax(0,1fr);gap:26px;align-items:center;max-width:980px;margin:40px auto 0;padding:30px 40px 32px 28px;border-radius:48px;color:var(--ink);rotate:-.5deg;
+  background:radial-gradient(circle at 18px 18px,rgba(140,80,25,.2) 2.5px,transparent 3.5px) 0 0/36px 36px,linear-gradient(160deg,#f7d89c,#ebb768 60%,#dc9f50);
+  box-shadow:inset 0 0 0 7px rgba(255,238,200,.38),inset 0 -8px 0 rgba(120,60,15,.18),inset 0 6px 14px rgba(255,255,255,.45),0 24px 44px -18px rgba(90,45,10,.5)}
+.galleta .gsello{width:150px;height:150px;margin:0 auto;filter:drop-shadow(0 12px 10px rgba(90,45,10,.38));animation:bob 5s ease-in-out infinite}
+.galleta .gtag{display:inline-block;font-weight:900;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,250,238,.6);color:var(--clay-d);padding:5px 12px;border-radius:99px}
+.galleta h3{font-size:clamp(26px,2.6vw,34px);margin:10px 0 12px;text-align:left}
+.galleta{text-align:left}
+.galleta ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.galleta li{position:relative;padding-left:32px;font-weight:700;font-size:16px;line-height:1.45;color:#3a2614}
+.galleta li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#2f8a43;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.galleta .glegal{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#5a3b1c}
+@media(max-width:700px){.galleta{grid-template-columns:1fr;padding:24px 22px 26px;rotate:0deg;border-radius:36px}.galleta .gsello{width:120px;height:120px}}
+
+/* ---------- R6 · iconos de «Qué mide» ---------- */
+.rgrid div{grid-template-columns:100px minmax(0,1fr);column-gap:14px;align-items:center}
+.rgrid i{width:100px;height:100px;background:none;border-radius:0;align-self:center}
+.rgrid i img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rgrid div:hover i img{transform:scale(1.12) rotate(-6deg)}
+.rgrid b{align-self:end}.rgrid span{align-self:start}
+
+/* ---------- R7 · iconos de los modos ---------- */
+#modos .m3 a{grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-items:center}
+#modos .m3 a img{width:120px;height:120px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#modos .m3 a:hover img{transform:scale(1.1) rotate(-5deg)}
+
+/* ---------- R8 · escenas en ventana, imagen entera ---------- */
+.scene.wide{height:auto;aspect-ratio:1200/896}
+.scene.wide img{height:100%;margin-top:0}
+.fantasy{width:calc(100% - 48px);max-width:1152px;height:auto!important;aspect-ratio:1376/768;margin:0 auto 56px;border-radius:36px;box-shadow:var(--clayshadow);
+  clip-path:inset(10% 8% round 60px)}
+.fantasy.in{clip-path:inset(0 round 36px)}
+.fantasy>img{inset:0;width:100%;height:100%;object-fit:cover;animation:none}
+.fantasy .fh{display:block!important}
+.fantasy .ftxt{padding:28px 0 0 28px}
+.fantasy{aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;background:linear-gradient(90deg,#fff7fd,#f6ebfe 50%,#dde9ff)}
+.fantasy>img{position:relative;inset:auto;height:auto;aspect-ratio:1376/768;margin-top:-56px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%);mask-image:linear-gradient(180deg,transparent 0,#000 13%)}
+.fantasy .ftxt{order:-1;position:relative;z-index:2;padding:30px 30px 0}
+@media(max-width:700px){
+  .fantasy{background:none}.fantasy>img{margin-top:0;-webkit-mask-image:none;mask-image:none}
+  .fantasy{width:calc(100% - 32px);aspect-ratio:auto;display:flex;flex-direction:column;overflow:visible;clip-path:none!important;box-shadow:none;border-radius:0}
+  .fantasy>img{position:relative;inset:auto;height:auto;aspect-ratio:1376/768;border-radius:24px;box-shadow:var(--clayshadow)}
+  .fantasy .ftxt{order:-1;padding:0 0 14px}
+  .tear{display:block}
+}
+
+/* ---------- R9 ---------- */
+.step .fig img[src*="step_"]{height:228px;width:auto;max-width:100%;object-fit:contain}
+
+/* ---------- R10 ---------- */
+.about .sign .mail{margin:10px 0 0;font-weight:800}
+.about .sign .mail a{color:var(--clay-d);text-decoration:underline;text-underline-offset:3px}
+footer .ftig{display:flex;width:max-content;margin:8px auto 0;align-items:center;gap:6px;white-space:nowrap}
+footer .ftig svg{width:17px;height:17px;flex:none}
+footer small a,.galleta .glegal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- R11 ---------- */
+.stage .serena{position:absolute;right:-2%;bottom:0;width:178px;z-index:4;transform-origin:50% 100%;animation:sway 5.6s ease-in-out -1.5s infinite;filter:saturate(1.16) contrast(1.05)}
+@media(max-width:560px){.stage .serena{width:140px;right:-4%}}
+.mailbtn{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:8px 20px 8px 10px;border-radius:999px;text-decoration:none;
+  background:var(--paper);color:var(--ink);font:800 16px var(--body);border:1px solid var(--line);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 0 #d9c7aa,0 10px 14px -8px rgba(80,40,15,.4);transition:transform .15s,box-shadow .15s;max-width:100%}
+.mailbtn:hover{transform:translateY(-2px)}
+.mailbtn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #d9c7aa}
+.mailbtn img{width:52px;height:auto;flex:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.mailbtn:hover img{transform:rotate(-8deg) scale(1.08)}
+.mailbtn span{overflow-wrap:anywhere}
+.about .contact-t{margin:0;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-d)}
+.about .contact{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.igbtn .igic{display:grid;place-items:center;width:46px;height:46px;margin:3px;flex:none;border-radius:14px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.igbtn .igic svg{width:28px;height:28px}
+.igbtn:hover .igic{transform:rotate(-8deg) scale(1.08)}
+
+/* ---------- R12 ---------- */
+.scene.wide.clase{aspect-ratio:1376/768}
+</style>
+<!-- Cloudflare Web Analytics: sin cookies; solo cuenta visitas en rumboalsaber.app -->
+<script>(function(t){if(location.hostname!=="rumboalsaber.app"||t.indexOf("PON-")===0)return;var e=document.createElement("script");e.defer=true;e.src="https://static.cloudflareinsights.com/beacon.min.js";e.setAttribute("data-cf-beacon",JSON.stringify({token:t}));document.head.appendChild(e)})("4c77adae5a2a41a4a933237ddebae721");</script>
+</head>
+<body>
+
+<!-- moneda: oro con rosa de los vientos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gFace" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#f1cd6a"/><stop offset=".75" stop-color="#d49a33"/><stop offset="1" stop-color="#a86e1d"/>
+    </radialGradient>
+    <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7dc8a"/><stop offset=".5" stop-color="#b87d22"/><stop offset="1" stop-color="#e9c05e"/>
+    </linearGradient>
+    <filter id="rough" x="-2%" y="-60%" width="104%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <path id="rimtext" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/>
+  </defs>
+  <symbol id="coin" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="url(#gRim)"/>
+    <circle cx="50" cy="50" r="42" fill="url(#gFace)"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#a86e1d" stroke-width="1.2" stroke-dasharray="1.5 2.5" opacity=".55"/>
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#b27822" stroke-width="1.4" opacity=".6"/>
+    <g transform="translate(50 50)">
+      <path d="M0-25 5-5 25 0 5 5 0 25-5 5-25 0-5-5Z" fill="#fbe29a" stroke="#a86e1d" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M0-25 5-5 0 0ZM25 0 5 5 0 0ZM0 25-5 5 0 0ZM-25 0-5-5 0 0Z" fill="#c78d2c" opacity=".8"/>
+      <path d="M0-14 3-3 14 0 3 3 0 14-3 3-14 0-3-3Z" transform="rotate(45)" fill="#e4b54d" stroke="#a86e1d" stroke-width="1" opacity=".9"/>
+      <circle r="3.2" fill="#fff4cf" stroke="#a86e1d" stroke-width="1"/>
+    </g>
+    <ellipse cx="34" cy="26" rx="14" ry="7" fill="#fff" opacity=".35" transform="rotate(-30 34 26)"/>
+  </symbol>
+  <symbol id="coinback" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="url(#gRim)"/>
+    <circle cx="50" cy="50" r="42" fill="url(#gFace)"/>
+    <text font-family="Nunito,sans-serif" font-weight="900" font-size="6.2" letter-spacing="1.6" fill="#8e5c16" opacity=".85"><textPath href="#rimtext">RUMBO AL SABER · APRENDER JUGANDO ·</textPath></text>
+    <text x="50" y="62" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-style="italic" font-size="34" fill="#9b6b1c" opacity=".9">1</text>
+    <text x="50" y="62" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-style="italic" font-size="34" fill="#fbe29a" transform="translate(-1 -1)">1</text>
+  </symbol>
+</svg>
+
+<nav id="nav">
+  <a class="brand" href="../" aria-label="Rumbo al Saber"><img src="../img/logo_rumbo.webp" alt="Rumbo al Saber"></a>
+  <ul class="main">
+    <li><a href="#ventajas" data-ca="Avantatges">Ventajas</a></li>
+    <li><a href="#como" data-ca="Com funciona">Cómo funciona</a></li>
+    <li><a href="#temario" data-ca="Temari">Temario</a></li>
+    <li><a href="#diario" data-ca="Diari">Diario</a></li>
+    <li><a href="#resultados" data-ca="Resultats">Resultados</a></li>
+    <li><a href="#cursos" data-ca="Cursos">Cursos</a></li>
+    <li><a href="#modos" data-ca="Maneres de jugar">Modos</a></li>
+    <li><a href="#infografias" data-ca="Infografies">Infografías</a></li>
+    <li><a href="#personajes" data-ca="Personatges">Personajes</a></li>
+    <li><a href="#mascotas" data-ca="Mascotes">Mascotas</a></li>
+    <li><a href="#monedero" data-ca="Moneder">Monedero</a></li>
+    <li><a href="#app" data-ca="L'app">La app</a></li>
+    <li><a href="#nosotros" data-ca="Qui som">Quiénes somos</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Más secciones" aria-expanded="false">☰</button>
+  <ul class="more" id="navmore"></ul>
+  <div class="lang" role="group" aria-label="Idioma · versión bilingüe" title="Versión bilingüe: castellano · català">
+    <button data-l="es" class="on">ES</button><button data-l="ca">CA</button>
+  </div>
+  <a class="btn navdemo" href="../app/rumbo-al-saber-DEMO-N6.html" data-ca='<span class="lg">Prova la demo</span><span class="sm">▶ Demo</span>'><span class="lg">Prueba la demo</span><span class="sm">▶ Demo</span></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <img class="logo reveal" src="../img/logo_rumbo.webp" alt="Rumbo al Saber">
+      <span class="eyebrow reveal d1" data-ca="App educativa · 4t de Primària">App educativa · 4.º de Primaria</span>
+      <h1 class="reveal d1" data-ca="Aprendre <em>jugant</em> el que es fa a classe.">Aprender <em>jugando</em> lo que se da en clase.</h1>
+      <p class="lead reveal d2" data-ca="Acompanya el teu fill o filla a 4t de Primària: li explica el currículum oficial amb infografies i veu, et mostra com avança i premia el seu esforç en un món de fantasia en 3D. No té anuncis i cada infant va al seu ritme.">Acompaña a tu hijo o hija en 4.º de Primaria: le explica el currículo oficial con infografías y voz, te enseña cómo avanza y premia su esfuerzo en un mundo de fantasía en 3D. No tiene anuncios y cada niño va a su ritmo.</p>
+      <div class="ctas reveal d3">
+        <a class="btn" href="../app/rumbo-al-saber-DEMO-N6.html" data-ca="▶ Prova la demo">▶ Prueba la demo</a>
+        <p class="pronto" data-pronto data-ca='<span class="et">Pròximament a</span> <span class="gr"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Google Play</span> <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</span></span>'><span class="et">Próximamente en</span> <span class="gr"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Google Play</span> <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</span></span></p>
+        <a class="btn ghost" href="#ventajas" data-ca="Què aporta a la família">Qué aporta a la familia</a>
+        <a class="btn ghost" href="#app" data-ca="Mira l'app per dins">Mira la app por dentro</a>
+      </div>
+      <div class="tiendas reveal d3" data-tiendas hidden>
+        <a class="tienda" data-tienda="gplay" href="#" target="_blank" rel="noopener" hidden data-ca='<img src="../img/tiendas/google-play-ca.webp" width="646" height="250" alt="Baixa a Google Play">'><img src="../img/tiendas/google-play-es.webp" width="646" height="250" alt="Disponible en Google Play"></a>
+      </div>
+      <div class="chips reveal d3">
+        <span class="chip"><b>57</b> <span data-ca="unitats del currículum oficial">unidades del currículo oficial</span></span>
+        <span class="chip"><b>0</b> <span data-ca="anuncis">anuncios</span></span>
+        <span class="chip"><b>+1</b> <span data-ca="curs nou cada any">curso nuevo cada año</span></span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="phone" data-depth="12"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="home" alt="Pantalla de inicio real de la app"></div></div>
+      <img class="andreu" data-depth="22" src="../img/app/tut_social_b0.webp" alt="Bram, el cartógrafo, con su mapa, la brújula y la mochila">
+      <img class="serena" data-depth="18" src="../img/app/hero_serena.webp" alt="Serena, pensativa, con su bastón y su gato">
+      <div class="floatc" data-depth="34" style="left:16%;top:40px;--b:5s"><div class="c3d spin" data-coin style="--s:74px;--t:8px;--d:6s"></div></div>
+      <div class="floatc" data-depth="40" style="right:2%;top:200px;--b:6s;animation-delay:-2s"><div class="c3d spin" data-coin style="--s:58px;--t:7px;--d:5s;animation-delay:-1s"></div></div>
+      <div class="floatc" data-depth="28" style="right:10%;bottom:70px;--b:4.5s;animation-delay:-1s"><div class="c3d spin" data-coin style="--s:46px;--t:6px;--d:4.2s;animation-delay:-2s"></div></div>
+      <div class="floatc" data-depth="30" style="left:4%;top:250px;--b:5.5s;animation-delay:-3s"><div class="c3d spin" data-coin style="--s:40px;--t:5px;--d:4.6s;animation-delay:-3s"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq-clip" aria-hidden="true"><div class="marquee"><div class="track" id="marq"></div></div></div>
+
+<!-- ============ VENTAJAS PARA LA FAMILIA ============ -->
+<section class="sec" id="ventajas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Avantatges per a la família">Ventajas para la familia</span>
+        <h2 class="reveal d1" data-ca="Més autonomia en l'estudi, <em>més tranquil·litat</em> a casa.">Más autonomía en el estudio, <em>más tranquilidad</em> en casa.</h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Rumbo al Saber no substitueix l'escola ni la família: us dona una eina per acompanyar l'estudi de cada dia, amb el mateix temari que es fa a classe.">Rumbo al Saber no sustituye al colegio ni a la familia: os da una herramienta para acompañar el estudio de cada día, con el mismo temario que se da en clase.</p>
+    </div>
+    <figure class="scene wide reveal"><img src="../img/deco/autonomia.webp" alt="Un niño estudia solo con la tableta en la cocina mientras Bram y Serena le ayudan y su padre le mira tranquilo"></figure>
+    <div class="fam vent">
+      <div class="feat reveal"><div class="ic"><img src="../img/deco/icn_estudia.webp" alt=""></div><h3 data-ca="Estudia sol, sense perdre's">Estudia solo, sin perderse</h3><p data-ca="Cada unitat explica abans de preguntar, amb infografia, text i una veu que ho llegeix. Així pot repassar sense que un adult li hagi de tornar a explicar tot.">Cada unidad explica antes de preguntar, con infografía, texto y una voz que lo lee. Así puede repasar sin que un adulto tenga que volver a explicárselo todo.</p></div>
+      <div class="feat reveal d1"><div class="ic"><img src="../img/deco/icn_colegio.webp" alt=""></div><h3 data-ca="Al ritme de l'escola">Al ritmo del colegio</h3><p data-ca="Des del mode tutor marcau el tema que es fa a classe («Ara a classe») i l'app obre aquella lliçó al mapa per repassar-la la mateixa setmana.">Desde el modo tutor marcáis el tema que se está dando en clase («Ahora en clase») y la app abre esa lección en el mapa para repasarla esa misma semana.</p></div>
+      <div class="feat reveal d2"><div class="ic"><img src="../img/deco/icn_ayuda.webp" alt=""></div><h3 data-ca="Sabeu on necessita ajuda">Sabéis dónde necesita ayuda</h3><p data-ca="Veieu la seva nota de l'1 al 10, les unitats i preguntes que més li costen i les lliçons que deixa a mitges, que poden indicar frustració.">Veis su nota del 1 al 10, las unidades y preguntas que más le cuestan y las lecciones que deja a medias, que pueden indicar frustración.</p></div>
+      <div class="feat reveal"><div class="ic"><img src="../img/deco/icn_valores.webp" alt=""></div><h3 data-ca="Motivació amb valors">Motivación con valores</h3><p data-ca="Les monedes es guanyen amb esforç i es bescanvien per premis que pactau a casa. Així aprèn a estalviar i a esperar.">Las monedas se ganan con esfuerzo y se canjean por premios que pactáis en casa. Así aprende a ahorrar y a esperar.</p></div>
+      <div class="feat reveal d1"><div class="ic"><img src="../img/deco/icn_adapta.webp" alt=""></div><h3 data-ca="S'adapta a cada infant">Se adapta a cada niño</h3><p data-ca="Lletra més gran o «escrita a mà», més espai per llegir, exercicis sense rellotge i pantalla sense moviment: ajustos pensats per a la dislèxia, el TDAH o l'autisme, guardats per a cada perfil.">Letra más grande o «escrita a mano», más espacio para leer, ejercicios sin reloj y pantalla sin movimiento: ajustes pensados para la dislexia, el TDAH o el autismo, guardados para cada perfil.</p></div>
+      <div class="feat reveal d2"><div class="ic"><img src="../img/deco/icn_segura.webp" alt=""></div><h3 data-ca="Segura i sense distraccions">Segura y sin distracciones</h3><p data-ca="Sense anuncis, sense xats ni desconeguts i sense recollir dades personals. El progrés es queda al dispositiu de la família.">Sin anuncios, sin chats ni desconocidos y sin recoger datos personales. El progreso se queda en el dispositivo de la familia.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="2" aria-hidden="true"></div>
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Com funciona">Cómo funciona</span>
+        <h2 class="reveal d1" data-ca="Primer entendre, <em>després</em> demostrar.">Primero entender, <em>después</em> demostrar.</h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Cada unitat té tres passes. Els tutors acompanyen cada una amb la seva veu i els seus gestos, i el progrés queda guardat al perfil de cada infant.">Cada unidad tiene tres pasos. Los tutores acompañan cada uno con su voz y sus gestos, y el progreso queda guardado en el perfil de cada niño.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal" style="--bg:#f0d7c4">
+        <span class="num">1</span>
+        <div class="fig"><img src="../img/app/tut_social_b4.webp" alt="Bram cargado de libros"></div>
+        <h3 data-ca="Lliçó">Lección</h3>
+        <p data-ca="Una infografia i un text que es pot escoltar en veu alta, amb la paraula il·luminada i la velocitat regulable.">Una infografía y un texto que se puede escuchar en voz alta, con la palabra iluminada y la velocidad regulable.</p>
+      </article>
+      <article class="step reveal d1" style="--bg:#e3e0c4">
+        <span class="num">2</span>
+        <div class="fig"><img src="../img/deco/step_muneco.webp" alt="El muñeco de prácticas de madera, con espada y escudo"></div>
+        <h3 data-ca="Pràctica">Práctica</h3>
+        <p data-ca="Amb pistes de les mascotes i sense pressió. Una veu el felicita pel seu nom quan encerta i, si falla, li diu «espera, ho repassam» i li llegeix l'explicació.">Con pistas de las mascotas y sin presión. Una voz lo felicita por su nombre cuando acierta y, si falla, le dice «espera, vamos a repasarlo» y le lee la explicación.</p>
+      </article>
+      <article class="step reveal d2" style="--bg:#efdcb8">
+        <span class="num">3</span>
+        <div class="fig"><img src="../img/deco/step_leon.webp" alt="Un león guerrero, la criatura del reto"></div>
+        <h3 data-ca="Repte">Reto</h3>
+        <p data-ca="És el que puntua. Abans de començar, un repàs amb la infografia i el seu text, que es pot escoltar; durant les preguntes el text desapareix (llevat de les lectures de comprensió): així sabem què s'ha entès de veritat.">Es lo que puntúa. Antes de empezar, un repaso con la infografía y su texto, que se puede escuchar; durante las preguntas el texto desaparece (salvo en las lecturas de comprensión): así sabemos qué se ha entendido de verdad.</p>
+      </article>
+    </div>
+    <div class="repesca reveal">
+      <img src="../img/app/tut_natural_sorpresa.webp" alt="Serena sorprendida, con las manos en la cara">
+      <div>
+        <h3 data-ca="Equivocar-se també ensenya">Equivocarse también enseña</h3>
+        <p data-ca="Les preguntes fallades tornen al final en una repesca. La nota es calcula amb la primera resposta, així que la repesca serveix per entendre l'error sense canviar el resultat.">Las preguntas falladas vuelven al final en una repesca. La nota se calcula con la primera respuesta, así que la repesca sirve para entender el error sin cambiar el resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="4" aria-hidden="true"></div>
+<!-- ============ TEMARIO ============ -->
+<section class="sec temario" id="temario">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Temari oficial de 4t">Temario oficial de 4.º</span>
+        <h2 class="reveal d1" data-ca="57 unitats, <em>tot el curs.</em>">57 unidades, <em>todo el curso.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Cada unitat segueix els sabers bàsics del currículum oficial de la LOMLOE per a 4t de Primària, el segon curs del segon cicle, i s'agrupa en els mateixos blocs que marca la normativa, perquè qualsevol mestre reconegui on encaixa cada cosa. Aquesta primera versió s'ha contrastat, saber per saber, amb el currículum de les Illes Balears; les adaptacions als currículums d'altres comunitats arribaran més endavant.">Cada unidad sigue los saberes básicos del currículo oficial de la LOMLOE para 4.º de Primaria, el segundo curso del segundo ciclo, y se agrupa en los mismos bloques que marca la normativa, para que cualquier maestro reconozca dónde encaja cada cosa. Esta primera versión se ha contrastado, saber por saber, con el currículo de las Illes Balears; las adaptaciones a los currículos de otras comunidades llegarán más adelante.</p>
+    </div>
+    <div class="subjects reveal" style="margin:0 0 34px">
+      <div class="s"><img src="../img/app/arc_medi.webp" alt=""><div><b data-ca="Coneixement del Medi">Conocimiento del Medio</b><small data-ca="Disponible">Disponible</small></div></div>
+      <div class="s"><img src="../img/app/arc_mates.webp" alt=""><div><b data-ca="Matemàtiques">Matemáticas</b><small data-ca="Disponible">Disponible</small></div></div>
+      <div class="s"><img src="../img/app/flag_es.webp" alt="Bandera de España"><div><b>Lengua Castellana</b><small data-ca="Disponible">Disponible</small></div></div>
+      <div class="s"><img src="../img/app/flag_en.webp" alt="Bandera del Reino Unido"><div><b data-ca="Anglès">Inglés</b><small data-ca="Disponible">Disponible</small></div></div>
+      <div class="s"><img src="../img/app/flag_ca.webp" alt="Bandera catalana"><div><b data-ca="Llengua Catalana">Lengua Catalana</b><small data-ca="Disponible">Disponible</small></div></div>
+    </div>
+
+    <div class="tstats reveal">
+      <div><b>57</b><span data-ca="unitats">unidades</span></div>
+      <div><b>396</b><span data-ca="pàgines de lliçó amb infografia i veu">páginas de lección con infografía y voz</span></div>
+      <div><b>1.400+</b><span data-ca="preguntes de comprensió, pràctica i repte">preguntas de comprensión, práctica y reto</span></div>
+      <div><b>57</b><span data-ca="minijocs, un per unitat">minijuegos, uno por unidad</span></div>
+    </div>
+    <div class="tcols">
+      <article class="tcol reveal "><header><img src="../img/app/arc_medi.webp" alt=""><div><h3 data-ca="Coneixement del Medi">Conocimiento del Medio</h3>
+      <p class="tnum"><b>14</b> <span data-ca="unitats">unidades</span> · <b>113</b> <span data-ca="pàgines">páginas</span> · <b>393</b> <span data-ca="preguntes">preguntas</span></p></div></header>
+      <div class="tblk"><h4><i>A</i><span data-ca="Cultura científica">Cultura científica</span><em>6</em></h4><ul><li><span data-ca="🔬 Com treballa la ciència">🔬 Cómo trabaja la ciencia</span></li><li><span data-ca="🌿 Els éssers vius i les plantes">🌿 Los seres vivos y las plantas</span></li><li><span data-ca="🦎 Els animals i les seves adaptacions">🦎 Los animales y sus adaptaciones</span></li><li><span data-ca="❤️ El cos humà i la salut">❤️ El cuerpo humano y la salud</span></li><li><span data-ca="🏞️ Ecosistemes i espais naturals">🏞️ Ecosistemas y espacios naturales</span></li><li><span data-ca="⚗️ La matèria, les forces i l&#x27;energia">⚗️ La materia, las fuerzas y la energía</span></li></ul></div><div class="tblk"><h4><i>B</i><span data-ca="Tecnologia i digitalització">Tecnología y digitalización</span><em>2</em></h4><ul><li><span data-ca="💻 Aparells digitals i seguretat">💻 Aparatos digitales y seguridad</span></li><li><span data-ca="⚙️ Projectes i programació">⚙️ Proyectos y programación</span></li></ul></div><div class="tblk"><h4><i>C</i><span data-ca="Societats i territoris">Sociedades y territorios</span><em>6</em></h4><ul><li><span data-ca="🌋 La Terra viva">🌋 La Tierra viva</span></li><li><span data-ca="🗺️ Espanya i les seves comunitats">🗺️ España y sus comunidades</span></li><li><span data-ca="⛰️ Relleu, clima i paisatge d&#x27;Espanya">⛰️ Relieve, clima y paisaje de España</span></li><li><span data-ca="⏳ Viatjar en el temps">⏳ Viajar en el tiempo</span></li><li><span data-ca="🏺 De la prehistòria als romans">🏺 De la prehistoria a los romanos</span></li><li><span data-ca="🏛️ Vivim en societat">🏛️ Vivimos en sociedad</span></li></ul></div></article>
+      <article class="tcol reveal d1"><header><img src="../img/app/arc_mates.webp" alt=""><div><h3 data-ca="Matemàtiques">Matemáticas</h3>
+      <p class="tnum"><b>13</b> <span data-ca="unitats">unidades</span> · <b>84</b> <span data-ca="pàgines">páginas</span> · <b>306</b> <span data-ca="preguntes">preguntas</span></p></div></header>
+      <div class="tblk"><h4><i>A</i><span data-ca="Nombres i operacions">Números y operaciones</span><em>6</em></h4><ul><li><span data-ca="🔢 Números fins al 99.999">🔢 Números hasta el 99.999</span></li><li><span data-ca="➕ Sumar i restar amb soltesa">➕ Sumar y restar con soltura</span></li><li><span data-ca="✖️ Multiplicar: taules i estratègies">✖️ Multiplicar: tablas y estrategias</span></li><li><span data-ca="➗ Dividir i repartir">➗ Dividir y repartir</span></li><li><span data-ca="🍕 Fraccions: parts d&#x27;un tot">🍕 Fracciones: partes de un todo</span></li><li><span data-ca="💶 Euros i cèntims">💶 Euros y céntimos</span></li></ul></div><div class="tblk"><h4><i>B</i><span data-ca="La mesura">La medida</span><em>2</em></h4><ul><li><span data-ca="📏 Llargada, massa, capacitat i angles">📏 Longitud, masa, capacidad y ángulos</span></li><li><span data-ca="⏰ El temps: rellotge i durades">⏰ El tiempo: reloj y duraciones</span></li></ul></div><div class="tblk"><h4><i>C</i><span data-ca="Geometria i espai">Geometría y espacio</span><em>2</em></h4><ul><li><span data-ca="📐 Figures, cossos i perímetre">📐 Figuras, cuerpos y perímetro</span></li><li><span data-ca="🧭 Plànols, itineraris i simetries">🧭 Planos, itinerarios y simetrías</span></li></ul></div><div class="tblk"><h4><i>D</i><span data-ca="Patrons i relacions">Patrones y relaciones</span><em>1</em></h4><ul><li><span data-ca="🧩 Patrons, igualtat i algorismes">🧩 Patrones, igualdad y algoritmos</span></li></ul></div><div class="tblk"><h4><i>E</i><span data-ca="Estadística i probabilitat">Estadística y probabilidad</span><em>2</em></h4><ul><li><span data-ca="📊 Dades, gràfics i atzar">📊 Datos, gráficos y azar</span></li><li><span data-ca="🎲 Dades i atzar II">🎲 Datos y azar II</span></li></ul></div></article>
+      <article class="tcol reveal d2"><header><img src="../img/app/flag_es.webp" alt=""><div><h3 data-ca="Lengua Castellana">Lengua Castellana</h3>
+      <p class="tnum"><b>9</b> <span data-ca="unitats">unidades</span> · <b>59</b> <span data-ca="pàgines">páginas</span> · <b>223</b> <span data-ca="preguntes">preguntas</span></p></div></header>
+      <div class="tblk"><h4><i>A</i><span data-ca="Les llengües i els seus parlants">Las lenguas y sus hablantes</span><em>1</em></h4><ul><li>🗣️ Las lenguas a nuestro alrededor</li></ul></div><div class="tblk"><h4><i>B</i><span data-ca="Comunicació">Comunicación</span><em>3</em></h4><ul><li>📖 Leer y entender</li><li>✍️ Escribir bien</li><li>📖 Leer de verdad</li></ul></div><div class="tblk"><h4><i>C</i><span data-ca="Educació literària">Educación literaria</span><em>1</em></h4><ul><li>📜 Cuentos, poemas y leyendas</li></ul></div><div class="tblk"><h4><i>D</i><span data-ca="Reflexió sobre la llengua">Reflexión sobre la lengua</span><em>4</em></h4><ul><li>🔤 Las clases de palabras</li><li>📝 Acentos y significados</li><li>✏️ Ortografía I: letras que suenan igual</li><li>🔤 Ortografía II: un sonido, varias letras</li></ul></div><div class="tblk tnote"><p data-ca="El contingut va en castellà en els dos idiomes de l'app, perquè és la llengua d'estudi.">El contenido va en castellano en los dos idiomas de la app, porque es la lengua de estudio.</p></div></article>
+      <article class="tcol reveal d3"><header><img src="../img/app/flag_ca.webp" alt=""><div><h3 data-ca="Llengua Catalana">Lengua Catalana</h3>
+      <p class="tnum"><b>9</b> <span data-ca="unitats">unidades</span> · <b>73</b> <span data-ca="pàgines">páginas</span> · <b>236</b> <span data-ca="preguntes">preguntas</span></p></div></header>
+      <div class="tblk"><h4><i>A</i><span data-ca="Les llengües i els parlants">Las lenguas y sus hablantes</span><em>1</em></h4><ul><li>🗺️ Les llengües del nostre voltant</li></ul></div><div class="tblk"><h4><i>B</i><span data-ca="Comunicació">Comunicación</span><em>3</em></h4><ul><li>📖 Llegir i entendre</li><li>✍️ Escriure bé</li><li>🎤 Parlar i escoltar</li></ul></div><div class="tblk"><h4><i>C</i><span data-ca="Educació literària">Educación literaria</span><em>1</em></h4><ul><li>📜 Rondalles, poemes i llegendes</li></ul></div><div class="tblk"><h4><i>D</i><span data-ca="Reflexió sobre la llengua">Reflexión sobre la lengua</span><em>4</em></h4><ul><li>🔤 Les classes de paraules</li><li>📝 Accents i significats</li><li>✏️ Ortografia I: l'apòstrof i les lletres</li><li>🖋️ Ortografia II: dígrafs i signes</li></ul></div><div class="tblk tnote"><p data-ca="El contingut va en català en els dos idiomes de l'app, perquè és la llengua d'estudi: català central, amb una làmina pròpia a cada lliçó. La tutora és l'Eva, la mestra de català.">El contenido va en catalán en los dos idiomas de la app, porque es la lengua de estudio: catalán central, con una lámina propia en cada lección. La tutora es Eva, la maestra de catalán.</p></div></article>
+      <article class="tcol reveal d3"><header><img src="../img/app/flag_en.webp" alt=""><div><h3 data-ca="Anglès">Inglés</h3>
+      <p class="tnum"><b>12</b> <span data-ca="unitats">unidades</span> · <b>67</b> <span data-ca="pàgines">páginas</span> · <b>265</b> <span data-ca="preguntes">preguntas</span></p></div></header>
+      <div class="tblk"><h4><i>1</i><span data-ca="El meu món i jo">Mi mundo y yo</span><em>4</em></h4><ul><li>👋 Hello! Saludar y presentarse</li><li>👨‍👩‍👧 My family</li><li>🏠 My house</li><li>🏫 At school</li></ul></div><div class="tblk"><h4><i>2</i><span data-ca="El meu dia i la meva ciutat">Mi día y mi ciudad</span><em>4</em></h4><ul><li>⏰ My day</li><li>🍎 Food</li><li>🧥 Clothes and weather</li><li>🏘️ My town</li></ul></div><div class="tblk"><h4><i>3</i><span data-ca="Lleure, natura i cultures">Ocio, naturaleza y culturas</span><em>4</em></h4><ul><li>🦁 Animals</li><li>⚽ Free time</li><li>🎃 Festivals</li><li>📖 Stories</li></ul></div>
+      <div class="tblk tnote"><h4><i>✦</i><span data-ca="Com s'aprèn">Cómo se aprende</span></h4><p data-ca="L'explicació va en català o castellà; tot el que és anglès surt en un recuadre que es llegeix amb veu anglesa. Preguntes d'escoltar, d'escriure i d'ordenar frases.">La explicación va en castellano o catalán; todo lo que es inglés sale en un recuadro que se lee con voz inglesa. Preguntas de escuchar, de escribir y de ordenar frases.</p></div></article>
+    </div>
+    <div class="tunit reveal">
+      <h3 data-ca="Què hi ha dins cada unitat">Qué hay dentro de cada unidad</h3>
+      <ol>
+        <li><b data-ca="Lliçó">Lección</b><span data-ca="De 5 a 10 pàgines. Cada pàgina acaba amb una pregunta de comprensió.">De 5 a 10 páginas. Cada página termina con una pregunta de comprensión.</span></li>
+        <li><b data-ca="Pràctica">Práctica</b><span data-ca="De 5 a 12 preguntes amb pistes de les mascotes.">De 5 a 12 preguntas con pistas de las mascotas.</span></li>
+        <li><b data-ca="Repte">Reto</b><span data-ca="De 8 a 16 preguntes que posen nota, sense el text davant (a les lectures, el text es queda).">De 8 a 16 preguntas que ponen nota, sin el texto delante (en las lecturas, el texto se queda).</span></li>
+        <li><b data-ca="Minijoc">Minijuego</b><span data-ca="Per fixar el que s'ha après jugant: ordenar, classificar, calcular.">Para fijar lo aprendido jugando: ordenar, clasificar, calcular.</span></li>
+      </ol>
+    </div>
+    <div class="tnorm reveal">
+      <b data-ca="⚖️ Normativa en què es basa">⚖️ Normativa en la que se basa</b>
+      <ul>
+        <li data-ca="<b>LOMLOE</b> (Llei orgànica 3/2020): competències específiques, criteris d'avaluació i sabers bàsics.">
+          <b>LOMLOE</b> (Ley Orgánica 3/2020): competencias específicas, criterios de evaluación y saberes básicos.</li>
+        <li data-ca="<b>Reial decret 157/2022, d'1 de març</b>, ensenyaments mínims de l'educació primària a tot l'Estat (BOE núm. 52, 2-3-2022).">
+          <b>Real Decreto 157/2022, de 1 de marzo</b>, enseñanzas mínimas de la educación primaria en todo el Estado (BOE núm. 52, 2-3-2022).</li>
+        <li data-ca="<b>Decret 41/2025, d'1 d'agost</b>, currículum de l'educació primària de les Illes Balears (BOIB núm. 103, 4-8-2025): el currículum autonòmic amb què s'ha contrastat aquesta primera versió.">
+          <b>Decreto 41/2025, de 1 de agosto</b>, currículo de la educación primaria de las Illes Balears (BOIB núm. 103, 4-8-2025): el currículo autonómico con el que se ha contrastado esta primera versión.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="1" aria-hidden="true"></div>
+<!-- ============ DIARIO ============ -->
+<section class="sec" id="diario">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Diari personal">Diario personal</span>
+        <h2 class="reveal d1" data-ca="Tot el que ha après, <em>sempre a mà.</em>">Todo lo aprendido, <em>siempre a mano.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Les lliçons acabades es guarden al diari per tornar-les a llegir sense proves: la infografia, el text i la veu. Amb el cercador es troba qualsevol paraula clau en un moment. També hi ha les taules de multiplicar per repassar-les, les criatures que ha vençut i, en una altra pestanya, els resultats per al tutor.">Las lecciones terminadas se guardan en el diario para volver a leerlas sin pruebas: la infografía, el texto y la voz. Con el buscador se encuentra cualquier palabra clave en un momento. También están las tablas de multiplicar para repasarlas, las criaturas que ha vencido y, en otra pestaña, los resultados para el tutor.</p>
+    </div>
+    <div class="dtrio">
+      <figure class="reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="diary" alt="Diario real"></div></div>
+        <figcaption><b data-ca="L'avanç general">El avance general</b><span data-ca="Lliçons, làmines, reptes i paraules apreses.">Lecciones, láminas, retos y palabras aprendidas.</span></figcaption></figure>
+      <figure class="reveal d1"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="dsearch" alt="Buscador del diario"></div></div>
+        <figcaption><b data-ca="Cercador de paraules clau">Buscador de palabras clave</b><span data-ca="Troba-les dins les lliçons que ja ha fet.">Las encuentra dentro de las lecciones ya hechas.</span></figcaption></figure>
+      <figure class="reveal d2"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="gloss" alt="Explicación de una palabra clave"></div></div>
+        <figcaption><b data-ca="Paraules que s'expliquen">Palabras que se explican</b><span data-ca="Significat, sinònims, antònims i si és aguda, plana o esdrúixola.">Significado, sinónimos, antónimos y si es aguda, llana o esdrújula.</span></figcaption></figure>
+    </div>
+    <div class="vocab reveal">
+      <span class="vic">✨</span>
+      <div><b data-ca="Més vocabulari, amb l'ajuda d'una mascota">Más vocabulario, con la ayuda de una mascota</b>
+      <p data-ca="A les lliçons, les paraules clau surten subratllades. Si l'alumne en toca una, una mascota li explica què vol dir, amb sinònims, antònims i la síl·laba tònica. Consultar-la no costa res ni cansa la mascota, i la paraula queda guardada al diari per repassar-la quan vulgui.">En las lecciones, las palabras clave aparecen subrayadas. Si el alumno toca una, una mascota le explica qué significa, con sinónimos, antónimos y la sílaba tónica. Consultarla no cuesta nada ni cansa a la mascota, y la palabra queda guardada en el diario para repasarla cuando quiera.</p></div>
+    </div>
+    <div class="vocab reveal" style="margin-top:18px">
+      <span class="vic">🧮</span>
+      <div><b data-ca="Generador de comptes i espai per fer el compte">Generador de cuentas y espacio para hacer la cuenta</b>
+      <p data-ca="A Matemàtiques, l'alumne tria què vol practicar (sumes, restes, multiplicacions o divisions, des d'una xifra fins a nombres grans) i l'app li prepara cinc comptes de cada tipus, amb nombres nous cada vegada i la correcció en acabar. La divisió s'explica pas a pas. Com els minijocs, és entrenament: no dona monedes, i els resultats queden per al tutor, separats per operació. A més, a totes les preguntes de Matemàtiques hi ha un espai per fer el compte en vertical; si la pregunta és una operació, el compte ja surt posat i el seu resultat és la resposta. Tot funciona sense connexió.">En Matemáticas, el alumno elige qué quiere practicar (sumas, restas, multiplicaciones o divisiones, desde una cifra hasta números grandes) y la app le prepara cinco cuentas de cada tipo, con números nuevos cada vez y la corrección al terminar. La división se explica paso a paso. Como los minijuegos, es entrenamiento: no da monedas, y los resultados quedan para el tutor, separados por operación. Además, en todas las preguntas de Matemáticas hay un espacio para hacer la cuenta en vertical; si la pregunta es una operación, la cuenta ya sale puesta y su resultado es la respuesta. Todo funciona sin conexión.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="0" aria-hidden="true"></div>
+<!-- ============ RESULTADOS ============ -->
+<section class="sec ressec" id="resultados">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Resultats per al tutor">Resultados para el tutor</span>
+        <h2 class="reveal d1" data-ca="El progrés, <em>a la vista.</em>">El progreso, <em>a la vista.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Els resultats són al Diari i mostren, amb dades clares, on va bé l'alumne i on necessita ajuda. Serveixen a la família i també al docent.">Los resultados están en el Diario y muestran, con datos claros, dónde va bien el alumno y dónde necesita ayuda. Sirven a la familia y también al docente.</p>
+    </div>
+    <div class="rphones">
+      <figure class="reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="res1" alt="Nota global y por asignatura"></div></div>
+        <figcaption><b data-ca="La nota, clara">La nota, clara</b><span data-ca="De l'1 al 10, global i per assignatura.">Del 1 al 10, global y por asignatura.</span></figcaption></figure>
+      <figure class="reveal d1"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="res2" alt="Evolución y actividad"></div></div>
+        <figcaption><b data-ca="Evolució i constància">Evolución y constancia</b><span data-ca="Com canvia la nota i quins dies ha estudiat.">Cómo cambia la nota y qué días ha estudiado.</span></figcaption></figure>
+      <figure class="reveal d2"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="res3" alt="Dónde necesita ayuda"></div></div>
+        <figcaption><b data-ca="On necessita ajuda">Dónde necesita ayuda</b><span data-ca="Unitats i preguntes que més li costen.">Unidades y preguntas que más le cuestan.</span></figcaption></figure>
+      <figure class="reveal d3"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="res4" alt="Lecciones sin terminar"></div></div>
+        <figcaption><b data-ca="Senyals de frustració">Señales de frustración</b><span data-ca="Lliçons deixades a mitges o l'app tancada.">Lecciones dejadas a medias o la app cerrada.</span></figcaption></figure>
+    </div>
+
+    <div class="rmeasure">
+      <h3 class="reveal" data-ca="Què mesura">Qué mide</h3>
+      <div class="rgrid">
+        <div class="reveal"><i><img src="../img/deco/med_nota.webp" alt=""></i><b data-ca="Nota de l'1 al 10">Nota del 1 al 10</b><span data-ca="Només compten els reptes i la primera resposta: la repesca serveix per aprendre.">Solo cuentan los retos y la primera respuesta: la repesca sirve para aprender.</span></div>
+        <div class="reveal d1"><i><img src="../img/deco/med_asignatura.webp" alt=""></i><b data-ca="Per assignatura i bloc">Por asignatura y bloque</b><span data-ca="Errors a la primera, corregits i deixats a mitges, bloc a bloc.">Errores a la primera, corregidos y dejados a medias, bloque a bloque.</span></div>
+        <div class="reveal d2"><i><img src="../img/deco/med_evolucion.webp" alt=""></i><b data-ca="Evolució">Evolución</b><span data-ca="La nota dels darrers reptes en una gràfica.">La nota de los últimos retos en una gráfica.</span></div>
+        <div class="reveal"><i><img src="../img/deco/med_actividad.webp" alt=""></i><b data-ca="Activitat diària">Actividad diaria</b><span data-ca="Els darrers 14 dies: què ha fet i què ha deixat a mitges.">Los últimos 14 días: qué ha hecho y qué ha dejado a medias.</span></div>
+        <div class="reveal d1"><i><img src="../img/deco/med_dificiles.webp" alt=""></i><b data-ca="Unitats i preguntes difícils">Unidades y preguntas difíciles</b><span data-ca="Amb el percentatge d'errors i les vegades que ha fallat cada pregunta.">Con el porcentaje de errores y las veces que ha fallado cada pregunta.</span></div>
+        <div class="reveal d2"><i><img src="../img/deco/med_palabras.webp" alt=""></i><b data-ca="Paraules consultades">Palabras consultadas</b><span data-ca="El vocabulari que ha hagut de consultar a les lliçons.">El vocabulario que ha necesitado consultar en las lecciones.</span></div>
+      </div>
+    </div>
+
+    <div class="rexamples">
+      <h3 class="reveal" data-ca="Com llegir-los: tres exemples">Cómo leerlos: tres ejemplos</h3>
+      <div class="rex">
+        <article class="reveal ok">
+          <span class="rtag" data-ca="Va bé">Va bien</span>
+          <h4 data-ca="Una nota que puja">Una nota que sube</h4>
+          <div class="rdata"><span>5,4</span><i>→</i><span class="up">7,6</span><small data-ca="en dues setmanes">en dos semanas</small></div>
+          <p><b data-ca="Què vol dir:">Qué significa:</b> <span data-ca="la pràctica diària funciona i l'alumne guanya confiança.">la práctica diaria funciona y el alumno gana confianza.</span></p>
+          <p><b data-ca="Què fer:">Qué hacer:</b> <span data-ca="reconèixer l'esforç, mantenir la rutina i pactar un premi del moneder.">reconocer el esfuerzo, mantener la rutina y pactar un premio del monedero.</span></p>
+        </article>
+        <article class="reveal d1 warn">
+          <span class="rtag" data-ca="Cal reforçar">Hay que reforzar</span>
+          <h4 data-ca="Una unitat que es resisteix">Una unidad que se resiste</h4>
+          <div class="rdata"><span class="bad">56%</span><small data-ca="d'errors a «Sumar i restar»; «Arrodoneix 3.486» fallada 3 vegades">de errores en «Sumar y restar»; «Redondea 3.486» fallada 3 veces</small></div>
+          <p><b data-ca="Què vol dir:">Qué significa:</b> <span data-ca="la dificultat és en aquesta unitat; la resta de matèries van bé.">la dificultad está en esa unidad; el resto de materias van bien.</span></p>
+          <p><b data-ca="Què fer:">Qué hacer:</b> <span data-ca="repassar junts la lliçó al Diari, amb la infografia i la veu, i tornar a fer l'entrenament.">repasar juntos la lección en el Diario, con la infografía y la voz, y volver a hacer el entrenamiento.</span></p>
+        </article>
+        <article class="reveal d2 alert">
+          <span class="rtag" data-ca="Atenció">Atención</span>
+          <h4 data-ca="Abandonaments seguits">Abandonos seguidos</h4>
+          <div class="rdata"><span class="bad">2×</span><small data-ca="la mateixa unitat deixada a mitges; una vegada tancant l'app">la misma unidad dejada a medias; una vez cerrando la app</small></div>
+          <p><b data-ca="Què vol dir:">Qué significa:</b> <span data-ca="pot ser un senyal de frustració. L'app ho avisa en vermell.">puede ser una señal de frustración. La app lo avisa en rojo.</span></p>
+          <p><b data-ca="Què fer:">Qué hacer:</b> <span data-ca="seure amb ell, fer la lliçó plegats i treure pressió. Si es repeteix, comentar-ho amb el tutor de l'escola.">sentarse con él, hacer la lección juntos y quitar presión. Si se repite, comentarlo con el tutor del colegio.</span></p>
+        </article>
+      </div>
+      <aside class="galleta reveal" aria-labelledby="gal-t">
+      <img class="gsello" src="../img/deco/sello_privacidad.webp" alt="">
+      <div>
+        <span class="gtag" data-ca="Garantia de privacitat">Garantía de privacidad</span>
+        <h3 id="gal-t" data-ca="La privacitat, a casa">La privacidad, en casa</h3>
+        <ul>
+        <li data-ca="No recollim dades personals: no hi ha comptes, ni correus, ni registres.">No recogemos datos personales: no hay cuentas, ni correos, ni registros.</li>
+        <li data-ca="El progrés, les notes i el diari es guarden només al dispositiu de la família.">El progreso, las notas y el diario se guardan solo en el dispositivo de la familia.</li>
+        <li data-ca="Sense anuncis ni seguiment publicitari, sense xats i sense contacte amb desconeguts.">Sin anuncios ni seguimiento publicitario, sin chats y sin contacto con desconocidos.</li>
+        <li data-ca="La família decideix què comparteix amb l'escola.">La familia decide qué comparte con la escuela.</li>
+        <li data-ca="Si la família avisa d'un error des de l'app, només s'envia aquella pregunta i el tipus de dispositiu, mai el nom de l'infant.">Si la familia avisa de un error desde la app, solo se envía esa pregunta y el tipo de dispositivo, nunca el nombre del niño.</li>
+        </ul>
+        <p class="glegal" data-ca="Dissenyada amb els principis de privacitat des del disseny i de minimització de dades del Reglament general de protecció de dades (RGPD, UE 2016/679) i de la Llei orgànica 3/2018 (LOPDGDD), amb una cura especial perquè la fan servir menors. <a href=&quot;privacidad.html&quot;>Llegeix la política de privacitat completa</a>.">Diseñada con los principios de privacidad desde el diseño y de minimización de datos del Reglamento General de Protección de Datos (RGPD, UE 2016/679) y de la Ley Orgánica 3/2018 (LOPDGDD), con especial cuidado por tratarse de menores. <a href="../privacidad.html">Lee la política de privacidad completa</a>.</p>
+      </div>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="4" aria-hidden="true"></div>
+<!-- ============ UNA PLATAFORMA QUE CRECE ============ -->
+<section class="sec" id="cursos" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Una plataforma que creix">Una plataforma que crece</span>
+        <h2 class="reveal d1" data-ca="Avui, 4t. <em>Cada any, un curs més.</em>">Hoy, 4.º. <em>Cada año, un curso más.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Rumbo al Saber és una plataforma: l'app és la mateixa i cada curs és un paquet nou que s'hi afegeix. Així creix amb el vostre fill, curs rere curs, sense haver de canviar d'eina.">Rumbo al Saber es una plataforma: la app es la misma y cada curso es un paquete nuevo que se añade dentro. Así crece con tu hijo, curso tras curso, sin tener que cambiar de herramienta.</p>
+    </div>
+    <div class="road">
+      <article class="main reveal">
+        <span class="n">4.º</span><br>
+        <span class="tag" data-ca="Disponible">Disponible</span>
+        <h3 data-ca="4t de Primària">4.º de Primaria</h3>
+        <p data-ca="Coneixement del Medi, Matemàtiques, Llengua Castellana, Llengua Catalana i Anglès, amb 57 unitats. L'app és gratuïta i es pot provar amb la demo.">Conocimiento del Medio, Matemáticas, Lengua Castellana, Lengua Catalana e Inglés, con 57 unidades. La app es gratuita y se puede probar con la demo.</p>
+      </article>
+      <article class="reveal d1">
+        <span class="n">+1</span><br>
+        <span class="tag" data-ca="Cada any">Cada año</span>
+        <h3 data-ca="Un curs nou">Un curso nuevo</h3>
+        <p data-ca="Cada any s'incorpora un curs més, amb el seu temari, els seus personatges i un aspecte adaptat a l'edat. Cada curs complet s'afegeix des de la mateixa app.">Cada año se incorpora un curso más, con su temario, sus personajes y un aspecto adaptado a la edad. Cada curso completo se añade desde la propia app.</p>
+      </article>
+      <article class="reveal d2">
+        <span class="n">∞</span><br>
+        <span class="tag" data-ca="El que es queda">Lo que se queda</span>
+        <h3 data-ca="L'historial passa de curs">El historial pasa de curso</h3>
+        <p data-ca="En canviar de curs es conserven les monedes i tot l'historial: les notes i els assoliments de cada curs, i una gràfica que compara l'evolució d'un any a l'altre.">Al cambiar de curso se conservan las monedas y todo el historial: las notas y los logros de cada curso, y una gráfica que compara la evolución de un año a otro.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="1" aria-hidden="true"></div>
+<!-- ============ MODOS DE JUEGO ============ -->
+<section class="sec" id="modos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Maneres de jugar">Modos de juego</span>
+        <h2 class="reveal d1" data-ca="Tres maneres <em>de jugar.</em>">Tres maneras <em>de jugar.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="El mateix temari, tres camins per recórrer-lo. Cada infant tria el que més el motiva, i el pot canviar quan vulgui sense perdre l'avanç fet.">El mismo temario, tres caminos para recorrerlo. Cada niño elige el que más le motiva, y puede cambiarlo cuando quiera sin perder el avance realizado.</p>
+    </div>
+    <div class="m3">
+      <a href="#m-clasico" class="reveal"><img src="../img/deco/mod_clasico.webp" alt=""><b data-ca="Clàssic">Clásico</b><span data-ca="Una assignatura i les seves unitats, en ordre.">Una asignatura y sus unidades, en orden.</span></a>
+      <a href="#m-exploracion" class="reveal d1"><img src="../img/deco/mod_exploracion.webp" alt=""><b data-ca="Exploració">Exploración</b><span data-ca="Un camí que alterna assignatures.">Un camino que alterna asignaturas.</span></a>
+      <a href="#aventura" class="reveal d2"><img src="../img/deco/mod_aventura.webp" alt=""><b data-ca="Aventura">Aventura</b><span data-ca="Un mapa amb camins, tresors, perills i caps.">Un mapa con caminos, tesoros, peligros y jefes.</span></a>
+    </div>
+  </div>
+  <div class="wrap split msub" id="m-clasico">
+    <div class="phwrap reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="units" alt="Modo clásico real"></div></div></div>
+    <div>
+      <span class="eyebrow reveal" data-ca="Mode clàssic">Modo clásico</span>
+      <h2 class="reveal d1" data-ca="Pas a pas, <em>com a classe.</em>">Paso a paso, <em>como en clase.</em></h2>
+      <p class="lead reveal d2" data-ca="Tries l'assignatura i el bloc, i avances unitat a unitat: lliçó, entrenament i repte, en ordre. Així es segueix el temari de l'escola setmana a setmana, i cada unitat inclou un minijoc per practicar jugant.">Eliges la asignatura y el bloque, y avanzas unidad a unidad: lección, entrenamiento y reto, en orden. Así se sigue el temario del colegio semana a semana, y cada unidad incluye un minijuego para practicar jugando.</p>
+      <ul class="mlist reveal d3">
+        <li data-ca="📚 El temari oficial, organitzat per blocs">📚 El temario oficial, organizado por bloques</li>
+        <li data-ca="🎮 Un minijoc a cada unitat">🎮 Un minijuego en cada unidad</li>
+        <li data-ca="🎯 Una missió diària de 10 preguntes">🎯 Una misión diaria de 10 preguntas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap split msub rev" id="m-exploracion">
+    <div>
+      <span class="eyebrow reveal" data-ca="Mode exploració">Modo exploración</span>
+      <h2 class="reveal d1" data-ca="Un camí que <em>canvia de matèria.</em>">Un camino que <em>cambia de materia.</em></h2>
+      <p class="lead reveal d2" data-ca="Un recorregut que va alternant assignatures. Cada parada té tres passes: primer s'explica la lliçó, després es repassa i al final arriba el repte. En acabar, el camí obre una lliçó nova d'una altra assignatura, així que cada sessió mescla matèries.">Un recorrido que va alternando asignaturas. Cada parada tiene tres pasos: primero se explica la lección, después se repasa y al final llega el reto. Al terminar, el camino abre una lección nueva de otra asignatura, así que cada sesión mezcla materias.</p>
+      <ul class="mlist reveal d3">
+        <li data-ca="📖 Lliçó → ✏️ Repàs → 🏅 Repte">📖 Lección → ✏️ Repaso → 🏅 Reto</li>
+        <li data-ca="🌍 🔢 📚 Les assignatures s'alternen">🌍 🔢 📚 Las asignaturas se alternan</li>
+        <li data-ca="🚶 El personatge camina fins a la parada següent">🚶 El personaje camina hasta la siguiente parada</li>
+      </ul>
+    </div>
+    <div class="phwrap reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="explore" alt="Camino de exploración real"></div></div></div>
+  </div>
+  <div class="wrap split msub" id="aventura">
+    <div class="phwrap reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="map" alt="Mapa real del modo aventura"></div></div></div>
+    <div>
+      <span class="eyebrow reveal" data-ca="Mode aventura">Modo aventura</span>
+      <h2 class="reveal d1" style="font-size:clamp(38px,4.8vw,64px);margin-top:14px" data-ca="Descobreix el <em>mode aventura.</em>">Descubre el <em>modo aventura.</em></h2>
+      <p class="lead reveal d2" data-ca="Al mode Aventurer cada unitat és una casella del camí, amb rutes diferents, tresors i perills. En Branquianegra aguaita pels camins, disposat a quedar-se part del teu botí si no superes el seu repte. Però també hi trobaràs amics, com en Rufus el mag, que et donarà aixopluc, et regalarà un dia de ratxa i et desafiarà amb endevinalles: si l'encertes, et guanyes un val de ratxa. Al final del camí t'espera el cap final, que posarà a prova tot el que has après. Si el derrotes, guanyaràs un gran tresor: or, un val de ratxa i una mascota nova.">En el modo Aventurero cada unidad es una casilla del camino, con rutas distintas, tesoros y peligros. Branquianegra acecha en los caminos, dispuesto a quedarse con parte de tu botín si no superas su reto. Pero también encontrarás amigos, como Rufus el mago, que te dará cobijo, te regalará un día de racha y te desafiará con adivinanzas: si la aciertas, te llevas un vale de racha. Al final del camino te espera el jefe final, que pondrá a prueba todo lo aprendido. Si lo derrotas, ganarás un gran tesoro: oro, un vale de racha y una nueva mascota.</p>
+      <div class="adv">
+        <article class="reveal"><img src="../img/app/tut_guia_celebra.webp" alt="Branquianegra"><b>Branquianegra</b><span data-ca="Et repta pel camí i, si falles, s'emporta part del teu or.">Te reta en el camino y, si fallas, se lleva parte de tu oro.</span></article>
+        <article class="reveal d1"><img src="../img/app/tut_rufus_idle.webp" alt="Rufus"><b data-ca="El refugi d'en Rufus">El refugio de Rufus</b><span data-ca="Aixopluc, un dia de ratxa i un val si encertes l'endevinalla.">Cobijo, un día de racha y un vale si aciertas la adivinanza.</span></article>
+        <article class="reveal d2 dragon"><img src="../img/app/boss_dragon.webp" alt="El drac vermell, cap final"><b data-ca="El drac vermell">El dragón rojo</b><span data-ca="El cap final i el repte més difícil: preguntes de tot el trimestre i sense mascotes.">El jefe final y el reto más difícil: preguntas de todo el trimestre y sin mascotas.</span></article>
+        <article class="reveal d3 treasure"><div class="tico"><svg viewBox="0 0 100 100"><use href="#coin"/></svg><i>🎟️</i><img src="../img/pets/pet_20.webp" alt=""></div><b data-ca="El gran tresor">El gran tesoro</b><span data-ca="Or, un val de ratxa i una mascota nova.">Oro, un vale de racha y una mascota nueva.</span></article>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="handline reveal" data-v="2" aria-hidden="true"></div>
+<!-- ============ INFOGRAFÍAS ============ -->
+<section class="sec info" id="infografias">
+  <div class="wrap split">
+    <div class="phwrap reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="lesson3" alt="Lección real con infografía"></div></div></div>
+    <div>
+      <span class="eyebrow reveal" data-ca="Infografies">Infografías</span>
+      <h2 class="reveal d1" style="font-size:clamp(38px,4.8vw,64px);margin-top:14px" data-ca="Cada lliçó, <em>una làmina</em> il·lustrada.">Cada lección, <em>una lámina</em> ilustrada.</h2>
+      <p class="lead reveal d2" data-ca="Cada lliçó s'obre amb una infografia que resumeix la idea clau en una imatge. Totes segueixen el mateix estil, que dona al projecte un aspecte propi i ajuda a entendre la lliçó. Estan en català i en castellà (les d'anglès, amb els rètols en anglès), i fan servir exemples propers i llocs reals.">Cada lección se abre con una infografía que resume la idea clave en una imagen. Todas siguen el mismo estilo, que da al proyecto un aspecto propio y ayuda a entender la lección. Están en catalán y en castellano (las de inglés, con los rótulos en inglés), y usan ejemplos cercanos y lugares reales.</p>
+      <div class="count reveal d3">
+        <div><b>240+</b><span data-ca="infografies">infografías</span></div>
+        <div><b>5</b><span data-ca="assignatures">asignaturas</span></div>
+        <div><b>ca·es</b><span data-ca="dues llengües">dos idiomas</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="gal" id="gal" aria-label="Galería de infografías"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""></div>
+
+<div class="handline reveal" data-v="3" aria-hidden="true"></div>
+<!-- ============ PERSONAJES ============ -->
+<section class="sec" id="personajes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Tria el teu heroi">Elige tu héroe</span>
+        <h2 class="reveal d1" data-ca="Cada infant, <em>el seu heroi.</em>">Cada niño, <em>su héroe.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="L'infant tria qui el representa dins el món de Fantasia, amb 30 herois. En van apareixent de nous a mesura que puja de nivell.">El niño elige quién lo representa dentro del mundo de Fantasía, con 30 héroes. Van apareciendo nuevos a medida que sube de nivel.</p>
+    </div>
+    <div class="worlds" id="worlds" hidden></div>
+    <div class="split" style="align-items:stretch">
+      <div class="phwrap reveal" style="align-self:center"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="avatars" alt="Pantalla real de personajes"></div></div></div>
+      <div class="pick reveal d1" id="pick"></div>
+    </div>
+
+    <div class="tutors">
+      <article class="tutor t-a reveal" data-tutor="bram">
+        <div class="who"><div><span class="role" data-ca="El cartògraf">El cartógrafo</span><h3>Bram</h3></div></div>
+        <div class="bubble-row"><div class="bubble"></div></div>
+        <div class="fig">
+          <img src="../img/app/tut_social_b0.webp" alt="Bram con su mapa, la brújula y la mochila" class="on">
+          <img src="../img/app/tut_social_b2.webp" alt="Bram mirando a lo lejos desde una roca">
+          <img src="../img/app/tut_social_b8.webp" alt="Bram investigando una hoja con la lupa">
+          <img src="../img/app/tut_social_b4.webp" alt="Bram cargado de libros">
+          <img src="../img/app/tut_social_b5.webp" alt="Bram observando con prismáticos">
+        </div>
+        <div class="poses"></div>
+      </article>
+      <article class="tutor t-b reveal d1" data-tutor="serena">
+        <div class="who"><div></div><div style="text-align:right"><span class="role" data-ca="La naturalista">La naturalista</span><h3>Serena</h3></div></div>
+        <div class="bubble-row"><div class="bubble"></div></div>
+        <div class="fig">
+          <img src="../img/app/tut_natural_piensa.webp" alt="Serena pensando, con la mano en la barbilla" class="on">
+          <img src="../img/app/tut_natural_senala.webp" alt="Serena agachada señalando una pista">
+          <img src="../img/app/tut_natural_rie.webp" alt="Serena riendo, abrazada a su bastón">
+          <img src="../img/app/tut_natural_salta.webp" alt="Serena saltando de alegría con su gato">
+          <img src="../img/app/tut_natural_calma.webp" alt="Serena sentada, respirando con calma, con su gato">
+          <img src="../img/app/tut_natural_sorpresa.webp" alt="Serena sorprendida, con las manos en la cara">
+        </div>
+        <div class="poses"></div>
+      </article>
+    </div>
+
+    <div class="friends">
+      <h3 class="reveal" data-ca="I més tutors dins l'app">Y más tutores dentro de la app</h3>
+      <div class="row">
+        <div class="friend reveal big1"><img src="../img/app/tut_marta_8.webp" alt="Marta saludando con un cartel que dice Hello"><b>Marta</b><span data-ca="la mestra d'anglès">la maestra de inglés</span></div>
+        <div class="friend reveal d1"><img src="../img/app/tut_lengua_p06.webp" alt="Loki tocando la mandolina"><b>Loki</b><span data-ca="el bard">el bardo</span></div>
+        <div class="friend cloud reveal d2"><img src="../img/app/tut_rufus_idle.webp" alt="Rufus sentado en su nube"><b>Rufus</b><span data-ca="el mag del refugi">el mago del refugio</span></div>
+        <div class="friend reveal d3 eva"><img src="../img/app/tut_eva_web.webp" alt="Eva, la maestra de catalán, saludando"><b>Eva</b><span data-ca="la mestra de català">la maestra de catalán</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="0" aria-hidden="true"></div>
+<!-- ============ MASCOTAS ============ -->
+<section class="sec petsec" id="mascotas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Mascotes">Mascotas</span>
+        <h2 class="reveal d1" data-ca="Si tens un dubte, <em>pregunta-ho a la mascota.</em>">Si tienes una duda, <em>pregúntale a tu mascota.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Cada mascota en sap d'una, dues o tres assignatures segons com sigui de rara: comuna (una), rara (dues) o èpica (tres). Quan una pregunta s'encalla, toques la mascota que en sap i et dona una pista. Prova-ho: només t'ajudarà la que en sap.">Cada mascota sabe de una, dos o tres asignaturas según lo rara que sea: común (una), rara (dos) o épica (tres). Cuando una pregunta se atasca, tocas a la mascota que sabe del tema y te da una pista. Pruébalo: solo te ayudará la que sabe.</p>
+    </div>
+    <div class="split">
+      <div class="phwrap reveal"><div class="phone sm"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="prhint" alt="Pregunta real con la pista de una mascota"></div></div></div>
+      <div class="demo reveal d1" id="demo"></div>
+    </div>
+    <div class="pet-rules">
+      <div class="reveal"><b data-ca="A totes les proves">En todas las pruebas</b><p data-ca="Ajuden a la lliçó, al repàs, al repte i als caps de tram, sempre en la seva matèria. Només al cap final vas tot sol.">Ayudan en la lección, el repaso, el reto y los jefes de tramo, siempre en su materia. Solo en el jefe final vas solo.</p></div>
+      <div class="reveal d1"><b data-ca="Després es cansa">Después se cansa</b><p data-ca="Després de donar una pista en una prova es posa grisa. Es desperta gastant un dia de ratxa o passant pel refugi d'en Rufus.">Después de dar una pista en una prueba se pone gris. Se despierta gastando un día de racha o pasando por el refugio de Rufus.</p></div>
+      <div class="reveal d2"><b data-ca="Una col·lecció que creix">Una colección que crece</b><p data-ca="Més de seixanta mascotes que es van desbloquejant nivell a nivell fins al final del curs. Se'n comença amb una i, pujant de nivell, se'n poden dur fins a quatre alhora.">Más de sesenta mascotas que se van desbloqueando nivel a nivel hasta el final del curso. Se empieza con una y, subiendo de nivel, se pueden llevar hasta cuatro a la vez.</p></div>
+    </div>
+    <div class="petgrid reveal">
+      <div class="pfilter" id="pfilter"></div>
+      <div class="pets" id="pets"></div>
+      <img id="flagEN" src="../img/app/flag_en.webp" alt="" hidden>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="1" aria-hidden="true"></div>
+<!-- ============ MONEDERO ============ -->
+<section class="sec coinsec" id="monedero">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:40px">
+      <div>
+        <span class="eyebrow reveal" data-ca="El moneder">El monedero</span>
+        <h2 class="reveal d1" data-ca="Guanyar, gestionar <em>i saber esperar.</em>">Ganar, gestionar <em>y saber esperar.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Les monedes d'or s'acumulen en un moneder. Es guanyen a l'app i també a casa: la família en pot donar per les tasques i les rutines. I es poden bescanviar per recompenses que es pacten a casa.">Las monedas de oro se acumulan en un monedero. Se ganan en la app y también en casa: la familia puede darlas por las tareas y las rutinas. Y pueden canjearse por recompensas que se pactan en casa.</p>
+    </div>
+    <div class="coin-grid">
+      <div>
+        <div class="coin-stage" id="coinStage">
+          <div class="coin-shadow"></div>
+          <div class="c3d spin" id="bigcoin" data-coin role="button" tabindex="0" style="--s:280px;--t:26px" aria-label="Criatura vencida: +3 monedas" data-ca-aria="Criatura vençuda: +3 monedes"></div>
+          <div class="coin-hint" data-ca="👆 Toca la moneda: criatura vençuda">👆 Toca la moneda: criatura vencida</div>
+        </div>
+        <div class="rules">
+          <div class="rule reveal"><i>🏅</i><div><b data-ca="Es guanyen a l'app…">Se ganan en la app…</b><span data-ca="Vencent criatures: cada una guarda un botí a l'atzar segons la seva força. Sense cap error, tot; amb un error, la meitat.">Venciendo criaturas: cada una guarda un botín al azar según su fuerza. Sin ningún fallo, entero; con un fallo, la mitad.</span></div></div>
+          <div class="rule reveal d1"><i>🏡</i><div><b data-ca="…i també a casa">…y también en casa</b><span data-ca="Des del mode tutor, la família afegeix monedes a mà per fer el llit, parar taula o llegir: així es creen rutines.">Desde el modo tutor, la familia añade monedas a mano por hacer la cama, poner la mesa o leer: así se crean rutinas.</span></div></div>
+          <div class="rule reveal d2"><i>🔥</i><div><b data-ca="La constància reactiva els premis">La constancia reactiva los premios</b><span data-ca="Un premi bescanviat queda inactiu. Es guanya un val de ratxa cada 3 dies seguits de joc (3 focs = 1 tiquet), en vèncer un cap de tram i en encertar l'endevinalla d'en Rufus. Només amb vals es pot tornar a activar (i cada vegada val una mica més). Si un dia no es juga, es perd la ratxa, però no els vals.">Un premio canjeado queda inactivo. Se gana un vale de racha cada 3 días seguidos de juego (3 fuegos = 1 ticket), al vencer a un jefe de tramo y al acertar la adivinanza de Rufus. Solo con vales se puede volver a activar (y cada vez cuesta un poco más). Si un día no se juega, se pierde la racha, pero no los vales.</span></div></div>
+        </div>
+      </div>
+      <div class="wallet reveal d1" id="wallet" style="position:relative">
+        <div class="wstats">
+          <div class="wstat"><svg viewBox="0 0 100 100"><use href="#coin"/></svg><div><b id="wCoins">0</b><small data-ca="monedes<br>al moneder">monedas<br>en el monedero</small></div></div>
+          <div class="wstat"><span class="em">🔥</span><div><b id="wStreak">0</b><small data-ca="dies<br>seguits">días<br>seguidos</small></div></div>
+          <div class="wstat"><span class="em">🎟️</span><div><b id="wVales">0</b><small data-ca="vals de<br>ratxa">vales de<br>racha</small></div></div>
+        </div>
+        <div class="wlabel" data-ca="Guanyar a l'app">Ganar en la app</div>
+        <div class="wbtns" id="bApp"></div>
+        <div class="wlabel" data-ca="Guanyar a casa · ho posa la família">Ganar en casa · lo pone la familia</div>
+        <div class="wbtns" id="bHome"></div>
+        <div class="wlabel" data-ca="La ratxa">La racha</div>
+        <div class="wbtns" id="bStreak"></div>
+        <div class="wlabel" data-ca="Premis de casa">Premios de casa</div>
+        <div class="chestbox" id="chestbox" role="button" tabindex="0" aria-label="Abrir el cofre">
+          <div class="chest" id="chest"><img src="../img/deco/cofre_tira.webp" alt=""></div>
+          <div><b data-ca="Cada premi, un cofre">Cada premio, un cofre</b><span data-ca="En bescanviar un premi s'obre el cofre. Toca'l per tornar-ho a veure.">Al canjear un premio se abre el cofre. Tócalo para verlo otra vez.</span></div>
+        </div>
+        <div id="prizes"></div>
+        <div class="wlabel" data-ca="Moviments del moneder">Movimientos del monedero</div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="2" aria-hidden="true"></div>
+<!-- ============ LA APP POR DENTRO ============ -->
+<section class="sec" id="app" style="padding-top:40px;overflow:hidden">
+  <div class="fantasy reveal">
+    <img class="fh" src="../img/deco/fantasia_h.webp" alt="">
+    <div class="wrap ftxt"><div class="tear"><div class="tear-in">
+      <span class="eyebrow reveal" data-ca="Dins l'app">Dentro de la app</span>
+      <h2 class="reveal d1" data-ca="Un món de fantasia <em>per explorar.</em>">Un mundo de fantasía <em>por explorar.</em></h2>
+      <p class="lead reveal d2" data-ca="Boscos, castells i camins que es van obrint a mesura que aprèn, amb els seus herois i les seves mascotes.">Bosques, castillos y caminos que se van abriendo a medida que aprende, con sus héroes y sus mascotas.</p>
+    </div></div></div>
+  </div>
+  <div class="wrap">
+    <p class="lead reveal" style="margin:0 0 30px" data-ca="Funciona sense internet, a l'ordinador, a la tauleta o al mòbil.">Funciona sin internet, en el ordenador, la tableta o el móvil.</p>
+    <div class="cf reveal" id="cf"></div>
+    <div class="cf-cap" id="cfcap"><h3></h3><p></p></div>
+    <div class="cf-nav"><button class="arr" id="cfPrev" aria-label="Anterior">←</button><div class="cf-dots" id="cfDots"></div><button class="arr" id="cfNext" aria-label="Siguiente">→</button></div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="4" aria-hidden="true"></div>
+<!-- ============ DISPOSITIVOS ============ -->
+<section class="sec devsec" id="dispositivos" style="padding-top:50px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Mòbil, tauleta i ordinador">Móvil, tableta y ordenador</span>
+        <h2 class="reveal d1" data-ca="En gran, <em>encara millor.</em>">En grande, <em>todavía mejor.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="La mateixa app s'adapta a cada pantalla. A la tauleta i a l'ordinador aprofita l'espai: més personatges a la vista, làmines més grans i el mapa d'aventura a tota amplada.">La misma app se adapta a cada pantalla. En la tableta y el ordenador aprovecha el espacio: más personajes a la vista, láminas más grandes y el mapa de aventura a lo ancho.</p>
+    </div>
+    <div class="devs reveal" id="devs">
+      <button data-d="pc" class="on"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="22" rx="3"/><path d="M3 37h42l-3 4H6z"/></svg><b data-ca="Ordinador">Ordenador</b><span data-ca="A casa o a l'aula">En casa o en el aula</span></button>
+      <button data-d="tab"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="38.5" cy="24" r="1.4"/></svg><b data-ca="Tauleta">Tableta</b><span data-ca="Ideal per a les làmines">Ideal para las láminas</span></button>
+      <button data-d="m"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 9h6"/></svg><b data-ca="Mòbil">Móvil</b><span data-ca="Sempre a mà">Siempre a mano</span></button>
+    </div>
+    <div class="showcase reveal" id="showcase">
+      <div class="laptop"><div class="lscr"><img class="shot" data-shot="pc_home" alt="La app en el ordenador"></div><div class="lbase"></div></div>
+      <div class="tablet"><div class="tscr"><img class="shot" data-shot="tab_avatars" alt="La app en la tableta"></div></div>
+      <div class="phone sm mini"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="lesson3" alt="La app en el móvil"></div></div>
+    </div>
+    <div class="scrtabs reveal" id="scrtabs"></div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="0" aria-hidden="true"></div>
+<!-- ============ FAMILIAS ============ -->
+<section class="sec" id="familias" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Per a famílies i escoles">Para familias y escuelas</span>
+        <h2 class="reveal d1" data-ca="Pensada per a casa, <em>útil a l'aula.</em>">Pensada para casa, <em>útil en el aula.</em></h2>
+      </div>
+    </div>
+    <figure class="scene wide clase reveal"><img src="../img/deco/casa_clase.webp" alt="A la izquierda, un niño repasa en casa con la app, Bram y Serena; a la derecha, al día siguiente, levanta la mano en clase para responder una división en la pizarra"></figure>
+    <div class="fam">
+      <div class="feat reveal"><div class="ic"><img src="../img/libro.webp" alt=""></div><h3 data-ca="Sense internet">Sin internet</h3><p data-ca="Un cop instal·lada, funciona sense connexió i sense comptes. Les dades es queden al dispositiu.">Una vez instalada, funciona sin conexión y sin cuentas. Los datos se quedan en el dispositivo.</p></div>
+      <div class="feat reveal d1"><div class="ic"><img src="../img/pets/pet_43.webp" alt="El mini robot"></div><h3 data-ca="Un perfil per infant">Un perfil por niño</h3><p data-ca="Cada un amb el seu progrés, el seu personatge, les seves mascotes i el seu moneder.">Cada uno con su progreso, su personaje, sus mascotas y su monedero.</p></div>
+      <div class="feat reveal d2"><div class="ic"><img src="../img/app/arc_llengua.webp" alt=""></div><h3 data-ca="Versió bilingüe">Versión bilingüe</h3><p data-ca="És bilingüe, en castellà i català, amb veus que llegeixen les lliçons mentre les paraules s'il·luminen. L'anglès es llegeix amb veu anglesa.">Es bilingüe, en castellano y catalán, con voces que leen las lecciones mientras las palabras se iluminan. El inglés se lee con voz inglesa.</p></div>
+      <div class="feat wide reveal">
+        <div>
+          <h3 data-ca="Fes un seguiment del seu progrés">Haz un seguimiento de su progreso</h3>
+          <a href="#resultados" class="flink" data-ca="Mira com funcionen els resultats ↑">Mira cómo funcionan los resultados ↑</a>
+          <p data-ca="A més de la nota numèrica, les Notes mostren les unitats amb més errors, les preguntes que més li costen i cada lliçó que ha deixat a mitges o ha tancat sense acabar. Si ho repeteix a la mateixa unitat, l'app ho avisa: pot ser un senyal de frustració.">Además de la nota numérica, las Notas muestran las unidades con más errores, las preguntas que más le cuestan y cada lección que ha dejado a medias o ha cerrado sin terminar. Si se repite en la misma unidad, la app avisa: puede ser una señal de frustración.</p>
+        </div>
+        <img src="../img/app/tut_social_b7.webp" alt="Bram regando una planta">
+      </div>
+      <div class="feat reveal d1"><div class="ic"><img src="../img/app/castle.webp" alt=""></div><h3 data-ca="Mode tutor amb PIN">Modo tutor con PIN</h3><p data-ca="La família posa els premis de casa, dona monedes per les tasques i pot canviar il·lustracions i àudios.">La familia pone los premios de casa, da monedas por las tareas y puede cambiar ilustraciones y audios.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="1" aria-hidden="true"></div>
+<!-- ============ QUIÉNES SOMOS ============ -->
+<section class="sec about" id="nosotros" style="padding-top:60px">
+  <div class="wrap">
+    <div class="fig reveal"><img src="../img/app/tut_social_p06.webp" alt="Personaje dibujando un mapa en su mesa"></div>
+    <div>
+      <span class="eyebrow reveal" data-ca="Qui som">Quiénes somos</span>
+      <h2 class="reveal d1" style="font-size:clamp(38px,4.8vw,64px);margin-top:14px" data-ca="Tot va començar <em>a casa.</em>">Todo empezó <em>en casa.</em></h2>
+      <p class="story reveal d1" data-ca="Rumbo al Saber va començar amb un pare que volia posar-li les coses més fàcils al seu fill a l'hora d'estudiar. Cercant com fer-ho, va acabar creant una app a la seva mida, amb personatges, monedes i aventures en lloc de llistes i deures.">Rumbo al Saber empezó con un padre que quería ponerle las cosas más fáciles a su hijo a la hora de estudiar. Buscando cómo hacerlo, acabó creando una app a su medida, con personajes, monedas y aventuras en lugar de listas y deberes.</p>
+      <p class="story reveal d2" data-ca="Amb el temps, el projecte es va obrir a qualsevol alumne, sobretot als que troben més obstacles per aprendre, com els infants amb dislèxia, TDAH o autisme. Per això l'app llegeix en veu alta, il·lumina cada paraula, deixa regular la velocitat i la mida de la lletra, i proposa una pràctica sense pressió on equivocar-se forma part del camí.">Con el tiempo, el proyecto se abrió a cualquier alumno, sobre todo a quienes encuentran más obstáculos para aprender, como los niños con dislexia, TDAH o autismo. Por eso la app lee en voz alta, ilumina cada palabra, deja regular la velocidad y el tamaño de la letra, y propone una práctica sin presión donde equivocarse forma parte del camino.</p>
+      <blockquote class="quote reveal d2" data-ca="Aprendre jugant és la manera més natural i motivadora d'aprendre.">Aprender jugando es la manera más natural y motivadora de aprender.</blockquote>
+      <div class="sign reveal d3">
+        <p class="contact-t" data-ca="Contacte">Contacto</p>
+        <div class="contact">
+          <a class="mailbtn" href="mailto:hola@rumboalsaber.app"><img src="../img/deco/sobre.webp" alt=""><span>hola@rumboalsaber.app</span></a>
+          <a class="mailbtn igbtn" href="https://www.instagram.com/cole.rumboalsaber/" target="_blank" rel="noopener" aria-label="Instagram de Rumbo al Saber: @cole.rumboalsaber" data-ca-aria="Instagram de Rumbo al Saber: @cole.rumboalsaber"><i class="igic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></i><span>@cole.rumboalsaber</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="handline reveal" data-v="2" aria-hidden="true"></div>
+<!-- ============ LO QUE VIENE ============ -->
+<section class="sec" id="futuro" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal" data-ca="Full de ruta">Hoja de ruta</span>
+        <h2 class="reveal d1" data-ca="El que <em>ve ara.</em>">Lo que <em>viene ahora.</em></h2>
+      </div>
+      <p class="lead reveal d2" data-ca="Aquests són els propers passos que ens agradaria fer per arribar a més alumnes i fer-ho millor.">Estos son los próximos pasos que nos gustaría dar para llegar a más alumnos y hacerlo mejor.</p>
+    </div>
+    <div class="road">
+      <article class="main reveal">
+        <span class="n">01</span><br>
+        <span class="tag" data-ca="Accessibilitat · pla de futur">Accesibilidad · plan de futuro</span>
+        <h3 data-ca="Assessorament neurològic">Asesoramiento neurológico</h3>
+        <p data-ca="Ens agradaria comptar amb assessorament neurològic per millorar els continguts, els ritmes i la manera d'interactuar de l'app, i adaptar-la millor als infants amb dislèxia, TDAH o autisme.">Nos gustaría contar con asesoría neurológica para mejorar los contenidos, los ritmos y la forma de interactuar de la app, y adaptarla mejor a los niños con dislexia, TDAH o autismo.</p>
+      </article>
+      <article class="reveal d1">
+        <span class="n">02</span><br>
+        <span class="tag" data-ca="Cursos">Cursos</span>
+        <h3 data-ca="5è de Primària">5.º de Primaria</h3>
+        <p data-ca="L'any que ve hi sumarem 5è de Primària, amb tot el seu temari, perquè l'aprenentatge continuï d'un curs al següent.">El año que viene sumaremos 5.º de Primaria, con todo su temario, para que el aprendizaje continúe de un curso al siguiente.</p>
+        <div class="pics"><span class="lt" style="width:auto;padding:0 12px;background:linear-gradient(180deg,#6cc083,#3a9a5b)">5.º</span></div>
+      </article>
+      <article class="reveal d2">
+        <span class="n">03</span><br>
+        <span class="tag" data-ca="Cursos">Cursos</span>
+        <h3 data-ca="6è de Primària">6.º de Primaria</h3>
+        <p data-ca="Després arribarà 6è de Primària, per acompanyar l'alumne fins al final de l'etapa.">Después llegará 6.º de Primaria, para acompañar al alumno hasta el final de la etapa.</p>
+        <div class="pics"><span class="lt" style="width:auto;padding:0 12px;background:linear-gradient(180deg,#5b8fd6,#2f64ad)">6.º</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="logos">
+    <img class="rs" src="../img/logo_rumbo.webp" alt="Rumbo al Saber">
+  </div>
+  <small>© 2026 Rumbo al Saber · <span data-ca="Web R24">Web R24</span> · <a href="../privacidad.html" data-ca="Política de privacitat">Política de privacidad</a><a class="ftig" href="https://www.instagram.com/cole.rumboalsaber/" target="_blank" rel="noopener" aria-label="Instagram de Rumbo al Saber: @cole.rumboalsaber"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>@cole.rumboalsaber</span></a></small>
+</footer>
+
+<script>
+if(typeof IMG==="undefined") window.I=p=>p;   /* a la carpeta les imatges es carreguen per ruta */
+
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='es';
+const T=(es,ca)=>lang==='ca'?ca:es;
+
+/* ---------- monedas 3D: dos caras + canto de capas apiladas ---------- */
+function buildCoin(el){
+  const t=parseFloat(getComputedStyle(el).getPropertyValue('--t'))||20;
+  const n=Math.max(4,Math.round(t/2));
+  let h='';
+  for(let k=0;k<=n;k++){const z=-t/2+k*t/n;h+=`<div class="edge" style="transform:translateZ(${z.toFixed(2)}px)"></div>`}
+  h+='<div class="face front"><svg viewBox="0 0 100 100"><use href="#coin"/></svg></div><div class="face back"><svg viewBox="0 0 100 100"><use href="#coinback"/></svg></div>';
+  el.innerHTML=h;
+}
+$$('[data-coin]').forEach(buildCoin);
+
+/* ---------- tiendas ----------
+   Escribe aquí el enlace de la ficha cuando la app esté publicada; con el enlace vacío, el distintivo no se ve. */
+const TIENDAS={gplay:""};
+$$('[data-tienda]').forEach(a=>{const u=TIENDAS[a.dataset.tienda];if(u){a.href=u;a.hidden=false;a.closest('[data-tiendas]').hidden=false}});
+if(Object.values(TIENDAS).some(Boolean))$$('[data-pronto]').forEach(e=>e.hidden=true);
+
+/* ---------- idioma ---------- */
+$$('[data-ca]').forEach(el=>el.dataset.es=el.innerHTML);
+function shots(){ $$('[data-shot]').forEach(im=>im.src=I(`../img/screens/${im.dataset.shot}_${lang}.webp`)) }
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  $$('[data-ca]').forEach(el=>el.innerHTML=el.dataset[l]);
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  const c=$('#bigcoin');c.setAttribute('aria-label',l==='ca'?c.dataset.caAria:'Criatura vencida: +3 monedas');
+  shots();buildMarquee();buildGallery();renderWallet();tutors.forEach(t=>t.render(false));renderWorlds();renderDemo();renderPets();renderCF();renderDev();
+  try{localStorage.setItem('ras-lang',l)}catch(e){}
+  fitNav();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- nav ---------- */
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('hide',y>lastY&&y>400);lastY=y},{passive:true});
+
+/* ---------- menú desplegable ---------- */
+/* la barra enseña todos los enlaces que caben; los que no, van al botón ☰ */
+function fitNav(){const n=$('#nav'),u=n.querySelector('ul.main'),li=[...u.children],more=$('#navmore');
+  li.forEach(x=>x.classList.remove('ovf'));n.classList.remove('has-more');
+  const over=()=>u.scrollWidth>u.clientWidth+1||n.scrollWidth>n.clientWidth+1;
+  if(over()){n.classList.add('has-more');for(let k=li.length-1;k>=0&&over();k--)li[k].classList.add('ovf')}
+  more.innerHTML='';li.filter(x=>x.classList.contains('ovf')).forEach(x=>{const c=x.cloneNode(true);c.classList.remove('ovf');
+    c.querySelector('a').addEventListener('click',()=>n.classList.remove('open'));more.appendChild(c)});
+  if(!more.children.length)n.classList.remove('open')}
+addEventListener('resize',fitNav);addEventListener('load',fitNav);if(document.fonts)document.fonts.ready.then(fitNav);
+$('#burger').onclick=e=>{e.stopPropagation();const n=$('#nav'),o=n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#nav ul a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+document.addEventListener('click',e=>{if(!e.target.closest('#nav'))$('#nav').classList.remove('open')});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- parallax del hero ---------- */
+const stage=$('#stage');
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    $$('[data-depth]',stage).forEach(el=>{const d=+el.dataset.depth;el.style.translate=`${-x*d}px ${-y*d}px`});
+  });
+}
+
+
+/* ---------- líneas hechas a mano (un trazado distinto en cada separación) ---------- */
+const squig=(()=>{let d='M10 30';for(let x=10,k=0;x<1080;x+=64,k++){const a=10+6*Math.sin(k*1.7);d+=` Q ${x+32} ${k%2?30+a:30-a} ${x+64} 30`}return d})();
+const HL=[
+ [[5,'M8 30 C 90 22, 160 34, 250 27 S 420 18, 520 28 S 700 38, 800 26 S 960 18, 1040 28 Q 1075 32, 1092 25'],[2.4,'M30 34 C 120 28, 200 37, 300 31 S 470 23, 580 32 S 760 40, 860 30 S 1000 24, 1070 32',.55]],
+ [[5,'M10 34 C 140 24, 290 42, 430 32 C 500 27, 548 12, 540 30 C 533 46, 490 36, 520 22 C 580 0, 700 44, 860 32 S 1040 26, 1090 32'],[2.4,'M620 44 C 720 50, 820 40, 920 44',.55]],
+ [[4.5,squig]],
+ [[5,'M62 30 c -26 -4, -34 -26, -12 -26 c 18 0, 16 22, -2 20 M 62 30 C 200 22, 380 38, 550 30 S 900 22, 1036 30 c 22 2, 30 22, 10 24 c -16 2, -18 -18, 4 -20']],
+ [[3.5,'M10 26 C 200 38, 400 16, 600 30 S 950 42, 1090 26'],[3.5,'M20 36 C 220 22, 420 44, 620 28 S 960 18, 1080 36',.8]]];
+$$('.handline').forEach(el=>{
+  const v=HL[+el.dataset.v||0];
+  el.innerHTML=`<svg viewBox="0 0 1100 60" preserveAspectRatio="none"><g filter="url(#rough)">${v.map(([w,d,o],i)=>`<path class="${i?'p2':''}" pathLength="1" stroke-width="${w}" ${o?`opacity="${o}"`:''} d="${d}"/>`).join('')}</g></svg>`;
+});
+
+/* ---------- marquee ---------- */
+const MQ={es:['Lección','Práctica','Reto','Infografías','Monedero','Mascotas','Vales de racha','Currículo oficial','Para toda la familia','Un curso nuevo cada año'],
+          ca:['Lliçó','Pràctica','Repte','Infografies','Moneder','Mascotes','Vals de ratxa','Currículum oficial','Per a tota la família','Un curs nou cada any']};
+function buildMarquee(){
+  const items=MQ[lang].map(w=>`<span>${w}</span><svg viewBox="0 0 100 100"><use href="#coin"/></svg>`).join('');
+  $('#marq').innerHTML=items+items;
+}
+
+/* ---------- infografías ---------- */
+const INFO=[['en_hello_1','en_family_1','en_house_1','atzar1','en_school_4','division','en_family_5','ciencia1','en_hello_6','lengua2'],
+            ['en_school_1','atzar2','en_house_4','multiplicar','en_family_2','ciencia3','en_school_2','atzar6','en_hello_3','lengua5','en_house_2']];
+const INFO_N={"en_hello_1": {"es": "Hello! Goodbye! Saludar según la hora del día", "ca": "Hello! Goodbye! Saludar segons l'hora del dia"}, "en_family_1": {"es": "My family: la familia en inglés", "ca": "My family: la família en anglès"}, "en_house_1": {"es": "My house: las partes de la casa en inglés", "ca": "My house: les parts de la casa en anglès"}, "atzar1": {"es": "Experimentos de azar", "ca": "Experiments d'atzar"}, "en_school_4": {"es": "What time is it? Las horas en inglés", "ca": "What time is it? Les hores en anglès"}, "division": {"es": "Cómo se hace una división", "ca": "Com es fa una divisió"}, "en_family_5": {"es": "Colours: los colores en inglés", "ca": "Colours: els colors en anglès"}, "ciencia1": {"es": "El método científico", "ca": "El mètode científic"}, "en_hello_6": {"es": "The alphabet: deletrear en inglés", "ca": "The alphabet: lletrejar en anglès"}, "lengua2": {"es": "Una lengua, muchas variedades", "ca": "Una llengua, moltes varietats"}, "en_school_1": {"es": "School things: el material escolar en inglés", "ca": "School things: el material escolar en anglès"}, "atzar2": {"es": "Apuntar lo que sale", "ca": "Apuntar el que surt"}, "en_house_4": {"es": "Where is the cat? Dónde está cada cosa", "ca": "Where is the cat? On és cada cosa"}, "multiplicar": {"es": "Multiplicar números largos", "ca": "Multiplicar nombres llargs"}, "en_family_2": {"es": "This is my…: presentar a la familia", "ca": "This is my…: presentar la família"}, "ciencia3": {"es": "Solo cambia una cosa: el experimento justo", "ca": "Només canvia una cosa: l'experiment just"}, "en_school_2": {"es": "School subjects: las asignaturas en inglés", "ca": "School subjects: les assignatures en anglès"}, "atzar6": {"es": "Inventar un problema", "ca": "Inventar un problema"}, "en_hello_3": {"es": "How are you? Cómo estás", "ca": "How are you? Com estàs"}, "lengua5": {"es": "Otras formas de comunicarse", "ca": "Altres maneres de comunicar-se"}, "en_house_2": {"es": "Furniture: los muebles en inglés", "ca": "Furniture: els mobles en anglès"}};
+function buildGallery(){
+  const b=(k,dup)=>`<button data-k="${k}"${dup?' tabindex="-1" aria-hidden="true"':''} aria-label="${T('Ampliar la infografía','Ampliar la infografia')}: ${INFO_N[k][lang]}"><img src="${I(`../img/info/${k}_${lang}.webp`)}" alt="" loading="lazy"></button>`;
+  $('#gal').innerHTML=INFO.map((r,i)=>`<div class="row${i?' rev':''}">${r.map(k=>b(k)).join('')+r.map(k=>b(k,1)).join('')}</div>`).join('');
+}
+const lb=$('#lb');
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=I(`../img/info/${b.dataset.k}_${lang}.webp`);lb.querySelector('img').alt=INFO_N[b.dataset.k][lang];lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ---------- monedero (reglas reales de la app) ---------- */
+const W={coins:12,streak:2,vales:0,log:[],prizes:[
+  {c:12,es:'Elegir la cena del viernes',ca:'Triar el sopar del divendres'},
+  {c:15,es:'Elegir la película en familia del fin de semana',ca:'Triar la pel·lícula en família del cap de setmana'},
+  {c:25,es:'30 minutos de videojuegos',ca:'30 minuts de videojocs'},
+  {c:30,es:'Un cómic nuevo',ca:'Un còmic nou'},
+  {c:40,es:'Un libro nuevo',ca:'Un llibre nou'},
+  {c:80,es:'Un juego de mesa',ca:'Un joc de taula'},
+  {c:100,es:'Un videojuego nuevo',ca:'Un videojoc nou'}].map(p=>({...p,used:false}))};
+const EARN={
+  app:[{k:'sec',n:3,es:'Criatura vencida',ca:'Criatura vençuda'},{k:'boss',n:10,v:1,es:'Jefe de tramo',ca:'Cap de tram'},{k:'bonus',n:5,es:'Tesoro del mapa',ca:'Tresor del mapa'}],
+  home:[{k:'cama',n:1,es:'Hacer la cama',ca:'Fer el llit'},{k:'mesa',n:1,es:'Poner la mesa',ca:'Parar taula'},{k:'leer',n:2,es:'Leer 20 minutos',ca:'Llegir 20 minuts'},{k:'deb',n:2,es:'Deberes sin recordatorio',ca:'Deures sense recordatori'}]};
+const priceStep=c=>c>=60?40:c>=40?20:c>=20?10:c>=10?5:2;   // igual que en la app
+const reviveCost=c=>Math.max(1,Math.floor(c/10));
+function addLog(n,txt){W.log.unshift({n,txt});W.log.length=Math.min(W.log.length,4)}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#wallet').appendChild(t);setTimeout(()=>t.remove(),2400)}
+function renderWallet(){
+  $('#wCoins').textContent=W.coins;$('#wStreak').textContent=W.streak;$('#wVales').textContent=W.vales;
+  $('#bApp').innerHTML=EARN.app.map((e,i)=>`<button data-a="${i}">${e[lang]} <b>+${e.n}</b>${e.v?` <b>🎟️+${e.v}</b>`:''}</button>`).join('');
+  $('#bHome').innerHTML=EARN.home.map((e,i)=>`<button class="home" data-h="${i}">${e[lang]} <b>+${e.n}</b></button>`).join('');
+  $('#bStreak').innerHTML=`<button data-s="day">${T('Jugar un día más','Jugar un dia més')} <b>🔥+1</b></button><button data-s="rufus">${T('Adivinanza de Rufus','Endevinalla d\'en Rufus')} <b>🎟️+1</b></button><button class="dim" data-s="skip">${T('Un día sin jugar','Un dia sense jugar')}</button>`;
+  $('#prizes').innerHTML=W.prizes.map((p,i)=>{
+    const need=reviveCost(p.c);
+    const btn=p.used
+      ?`<button class="rv" data-r="${i}" ${W.vales>=need?'':'disabled'}>${T('Reactivar','Reactivar')} · ${need} 🎟️</button>`
+      :`<button data-c="${i}" ${W.coins>=p.c?'':'disabled'}>${T('Canjear','Bescanviar')}</button>`;
+    return `<div class="prize${p.used?' used':''}"><div><span class="n">${p[lang]}</span>${p.used?`<span class="tag">${T('Canjeado','Bescanviat')}</span>`:''}<br><span class="c"><svg viewBox="0 0 100 100"><use href="#coin"/></svg>${p.c}</span></div>${btn}</div>`}).join('');
+  $('#log').innerHTML=W.log.length?W.log.map(l=>`<div><span>${l.txt}</span><b class="${l.n<0?'neg':''}">${l.n>0?'+':''}${l.n}</b></div>`).join(''):`<div><span>${T('Todavía no hay movimientos.','Encara no hi ha moviments.')}</span></div>`;
+}
+function earn(n,txt,fromCoin){
+  W.coins+=n;addLog(n,txt);renderWallet();bump($('#wCoins'));
+  if(fromCoin){const c=$('#bigcoin');c.classList.remove('spin','flip');void c.offsetWidth;c.classList.add('flip')}
+  plus(n);if(!reduce)burst(Math.min(20,4+n*3));
+}
+function bump(el){el.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+const cstage=$('#coinStage');
+function plus(n){const r=cstage.getBoundingClientRect(),p=document.createElement('div');p.className='plus';p.textContent='+'+n;p.style.left=(r.width/2+80)+'px';p.style.top=(r.height/2-160)+'px';cstage.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function burst(n){
+  const r=cstage.getBoundingClientRect(),cx=r.width/2,cy=r.height/2-20;
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');b.className='burst';
+    b.innerHTML='<svg viewBox="0 0 100 100"><use href="#coin"/></svg>';
+    const s=16+Math.random()*24;b.style.width=b.style.height=s+'px';b.style.left=cx-s/2+'px';b.style.top=cy-s/2+'px';
+    cstage.appendChild(b);
+    const a=Math.random()*Math.PI*2,v=140+Math.random()*180;
+    b.animate([{transform:'translate(0,0) rotate(0)',opacity:1},
+               {transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-110}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.55},
+               {transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v+240}px) rotate(${Math.random()*900}deg)`,opacity:0}],
+              {duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove();
+  }
+}
+const big=$('#bigcoin');
+big.addEventListener('click',()=>earn(3,T('Criatura vencida','Criatura vençuda'),true));
+big.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();big.click()}});
+big.addEventListener('animationend',e=>{if(e.animationName==='coinflip'){big.classList.remove('flip');big.classList.add('spin')}});
+$('#wallet').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.a!=null){const x=EARN.app[d.a];if(x.v){W.vales+=x.v;bump($('#wVales'))}earn(x.n,x[lang])}
+  else if(d.h!=null){const x=EARN.home[d.h];earn(x.n,'🏡 '+x[lang])}
+  else if(d.s==='day'){W.streak++;if(W.streak%3===0){W.vales++;toast(T('¡3 días seguidos! +1 vale de racha 🎟️','3 dies seguits! +1 val de ratxa 🎟️'))}renderWallet();bump($('#wStreak'))}
+  else if(d.s==='rufus'){W.vales++;renderWallet();bump($('#wVales'));toast(T('¡Adivinanza acertada! +1 vale de racha 🎟️','Endevinalla encertada! +1 val de ratxa 🎟️'))}
+  else if(d.s==='skip'){W.streak=0;renderWallet();toast(T('La racha vuelve a cero, pero conservas tus vales','La ratxa torna a zero, però conserves els vals'))}
+  else if(d.c!=null){const p=W.prizes[d.c];W.coins-=p.c;p.used=true;addLog(-p.c,'🎁 '+p[lang]);renderWallet();bump($('#wCoins'));if(!reduce)burst(14);toast(T('¡Premio canjeado! Queda inactivo','Premi bescanviat! Queda inactiu'))}
+  else if(d.r!=null){const p=W.prizes[d.r],need=reviveCost(p.c);W.vales-=need;p.used=false;const old=p.c;p.c+=priceStep(p.c);renderWallet();toast(T(`Reactivado: ahora cuesta ${p.c} (antes ${old})`,`Reactivat: ara costa ${p.c} (abans ${old})`))}
+});
+
+/* ---------- mundos y personajes ---------- */
+const CH_SHOWN=9;
+const CHARS=Array.from({length:30},(_,i)=>'pk_fan_'+String(i).padStart(2,'0'));
+const WORLDS=[{id:'fan',img:'fantasia',es:'Fantasía',ca:'Fantasia'}];
+let world='fan',chosen=0;
+function renderWorlds(){
+  $('#worlds').innerHTML=WORLDS.map(w=>`<button data-w="${w.id}" class="wban w-${w.id} ${w.id===world?'on':''} ${w.soon?'wsoon':''}">
+    <span class="wic"><img src="${I(`../img/worlds/${w.img}.webp`)}" alt=""></span><span class="wname">${w[lang]}</span>
+    <span class="wsub">${w.soon?T('Próximamente','Aviat'):T('30 héroes para elegir. Disponible.','30 herois per triar. Disponible.')}</span></button>`).join('');
+  const w=WORLDS.find(x=>x.id===world);
+  $('#pick').innerHTML=w.soon
+    ?`<div class="soon" style="grid-column:1/-1"><img class="soonimg" src="${I(`../img/worlds/${w.img}.webp`)}" alt=""><h3>${w[lang]}</h3><p>${T('Este mundo está en preparación. Cuando llegue, tendrá sus propios héroes, igual que Fantasía.','Aquest món està en preparació. Quan arribi, tindrà els seus propis herois, igual que Fantasia.')}</p></div>`
+    :`<div class="big"><img src="${I(`../img/chars/${CHARS[chosen]}.webp`)}" alt="${T('El héroe elegido','L\'heroi triat')}"></div><div><p style="margin:0 0 14px;color:var(--ink2);font-weight:700">${T('Toca un personaje para elegirlo:','Toca un personatge per triar-lo:')}</p><div class="grid-ch">${CHARS.slice(0,CH_SHOWN).map((c,i)=>`<button data-c="${i}" class="${i===chosen?'on':''}" aria-pressed="${i===chosen}" aria-label="${T('Elegir el héroe','Triar l\'heroi')} ${i+1}"><img src="${I(`../img/chars/${c}.webp`)}" alt="" loading="lazy"></button>`).join('')}<div class="chmore"><b>+${CHARS.length-CH_SHOWN}</b><span>${T('más en la app','més a l\'app')}</span></div></div></div>`;
+}
+$('#worlds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;world=b.dataset.w;renderWorlds()});
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chosen=+b.dataset.c;
+  $$('.grid-ch button').forEach((x,i)=>{x.classList.toggle('on',i===chosen);x.setAttribute('aria-pressed',i===chosen)});
+  const im=$('#pick .big img');im.src=I(`../img/chars/${CHARS[chosen]}.webp`);im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop');
+  setTimeout(()=>im.classList.remove('pop'),460)});
+
+/* ---------- tutores ---------- */
+const POSES={
+ bram:[
+  {es:'Mapa',ca:'Mapa',sa:'¡Hola, explorador! Hoy trazamos un mapa nuevo.',sc:'Hola, explorador! Avui dibuixam un mapa nou.'},
+  {es:'Explora',ca:'Explora',sa:'Desde aquí arriba se ve todo el camino.',sc:'Des d\'aquí dalt es veu tot el camí.'},
+  {es:'Investiga',ca:'Investiga',sa:'Con la lupa, hasta una hoja tiene secretos.',sc:'Amb la lupa, fins i tot una fulla té secrets.'},
+  {es:'Estudia',ca:'Estudia',sa:'Primero lo entendemos, después lo demostramos.',sc:'Primer ho entenem, després ho demostram.'},
+  {es:'Observa',ca:'Observa',sa:'Un buen científico mira con atención.',sc:'Un bon científic mira amb atenció.'}],
+ serena:[
+  {es:'Piensa',ca:'Pensa',sa:'Mmm… ¿y si lo pensamos paso a paso?',sc:'Mmm… i si ho pensam pas a pas?'},
+  {es:'Pista',ca:'Pista',sa:'Fíjate aquí: la pista está en este número.',sc:'Fixa-t\'hi: la pista és en aquest nombre.'},
+  {es:'¡Bien!',ca:'Bé!',sa:'¡Muy bien! Lo has entendido.',sc:'Molt bé! Ho has entès.'},
+  {es:'¡Hurra!',ca:'Visca!',sa:'¡Reto superado! Hasta mi gato salta.',sc:'Repte superat! Fins i tot el meu moix bota.'},
+  {es:'Calma',ca:'Calma',sa:'Respira hondo. Con calma sale mejor.',sc:'Respira fondo. Amb calma surt millor.'},
+  {es:'¡Ups!',ca:'Ups!',sa:'¡Ups! Equivocarse también enseña.',sc:'Ups! Equivocar-se també ensenya.'}]
+};
+const tutors=$$('.tutor').map(card=>{
+  const key=card.dataset.tutor,imgs=$$('.fig img',card),bub=$('.bubble',card),bar=$('.poses',card);
+  let i=0,timer,typing;
+  function type(txt){
+    clearInterval(typing);bub.textContent='';bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+    if(reduce){bub.textContent=txt;return}
+    let k=0;typing=setInterval(()=>{bub.textContent=txt.slice(0,++k);if(k>=txt.length)clearInterval(typing)},28);
+  }
+  function render(anim=true){
+    const P=POSES[key];
+    bar.innerHTML=P.map((p,j)=>`<button class="${j===i?'on':''}" data-j="${j}">${p[lang]}</button>`).join('');
+    $$('button',bar).forEach(b=>b.onclick=()=>{go(+b.dataset.j);stop()});
+    imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
+    const line=lang==='ca'?P[i].sc:P[i].sa;
+    anim?type(line):(bub.textContent=line);
+  }
+  function go(j){i=j;render()}
+  function stop(){clearInterval(timer)}
+  new IntersectionObserver(([e])=>{stop();if(e.isIntersecting&&!reduce)timer=setInterval(()=>go((i+1)%imgs.length),3800)},{threshold:.4}).observe(card);
+  card.addEventListener('pointerenter',stop);
+  return {render};
+});
+
+/* ---------- mascotas: cada una es de una asignatura (reparto de la app: medi, llengua, mates…) ---------- */
+const AREA={medi:{c:'#1f77a8',e:'🌍',es:'Conocimiento del Medio',ca:'Coneixement del Medi'},
+            llengua:{c:'#d9661f',e:'📚',es:'Lengua Castellana',ca:'Lengua Castellana'},
+            mates:{c:'#2b6fcf',e:'🔢',es:'Matemáticas',ca:'Matemàtiques'},
+            angles:{c:'#c8102e',e:'🇬🇧',es:'Inglés',ca:'Anglès'}};
+const RARS={n:{es:'Común',ca:'Comuna',c:'#8a94a0'},r:{es:'Rara',ca:'Rara',c:'#2f7fd1'},e:{es:'Épica',ca:'Èpica',c:'#d99a1c'}};
+/* selección de las mejores; la app tiene 67. El área sigue el reparto de la app (índice % 3) */
+const PET_TOTAL=67;
+/* rareses i assignatures tal com són a l'app (comuna 1, rara 2, èpica 3) */
+const PETS=[["pet_00", "n", ["medi"]], ["pet_06", "r", ["mates", "angles"]], ["pet_13", "e", ["llengua", "mates", "angles"]], ["pet_01", "n", ["llengua"]], ["pet_07", "r", ["angles", "medi"]], ["pet_21", "e", ["llengua", "mates", "angles"]], ["pet_02", "n", ["mates"]], ["pet_08", "r", ["medi", "llengua"]], ["pet_22", "e", ["mates", "angles", "medi"]], ["pet_03", "n", ["angles"]], ["pet_09", "r", ["llengua", "mates"]], ["pet_27", "e", ["angles", "medi", "llengua"]], ["pet_04", "n", ["medi"]], ["pet_15", "r", ["angles", "medi"]], ["pet_43", "e", ["angles", "medi", "llengua"]], ["pet_05", "n", ["llengua"]], ["pet_16", "r", ["medi", "llengua"]], ["pet_44", "e", ["medi", "llengua", "mates"]], ["pet_10", "n", ["mates"]], ["pet_18", "r", ["mates", "angles"]]].map(([id,r,as])=>({id,r,as}));
+let pf='all';
+function renderPets(){
+  const em=a=>a==='angles'?`<img class="fl" src="${$('#flagEN').src}" alt="">`:AREA[a].e;
+  $('#pfilter').innerHTML=[['all',T('Todas','Totes'),'🐾']].concat(Object.entries(AREA).map(([k,v])=>[k,v[lang],em(k)]))
+    .map(([k,n,e])=>`<button data-f="${k}" class="${pf===k?'on':''}">${e} ${n}</button>`).join('');
+  $('#pets').innerHTML=PETS.map(p=>`<div class="p r-${p.r}${pf!=='all'&&!p.as.includes(pf)?' off':''}" style="--rc:${RARS[p.r].c}"><span class="icos">${p.as.map(a=>`<span class="ico${a==='angles'?' en':''}" style="background:${AREA[a].c}" title="${AREA[a][lang]}">${em(a)}</span>`).join('')}</span><img src="${I(`../img/pets/${p.id}.webp`)}" alt="${T('Mascota','Mascota')} ${RARS[p.r][lang].toLowerCase()} · ${p.as.map(a=>AREA[a][lang]).join(', ')}" loading="lazy"><em class="rar">${RARS[p.r][lang]}</em></div>`).join('')
+    +`<div class="p more"><b>+${PET_TOTAL-PETS.length}</b><span>${T('más en la app','més a l\'app')}</span></div>`;
+}
+$('#pfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.f;renderPets()});
+
+/* demo de pista */
+let tired={},answered=null;
+const DEMO={area:'mates',q:{es:'El Mulhacén mide 3.479 metros. ¿Cuánto es redondeado al millar?',ca:'El Mulhacén fa 3.479 metres. Quant és arrodonit al miler?'},
+  o:[{es:'4.000 metros',ca:'4.000 metres'},{es:'3.000 metros',ca:'3.000 metres',ok:1},{es:'3.500 metros',ca:'3.500 metres'}],
+  helpers:[{id:'pet_43',a:'llengua'},{id:'pet_26',a:'mates'},{id:'pet_46',a:'llengua'}],
+  hint:{es:'Pista: mira la cifra de las centenas. Si es menos de 5, se redondea hacia abajo.',ca:'Pista: mira la xifra de les centenes. Si és menys de 5, s\'arrodoneix cap avall.'}};
+let hintTxt=null;
+function renderDemo(){
+  const d=$('#demo');
+  d.innerHTML=`<span class="area" style="background:${AREA[DEMO.area].c}">${AREA[DEMO.area].e} ${AREA[DEMO.area][lang]}</span><div class="q">${DEMO.q[lang]}</div>
+   <div class="opts">${DEMO.o.map((o,i)=>`<button data-o="${i}" class="${answered===i?(o.ok?'ok':'no'):''}">${o[lang]}</button>`).join('')}</div>
+   <div class="helpers">${DEMO.helpers.map(h=>`<button class="helper${tired[h.id]?' tired':''}" data-p="${h.id}" data-a="${h.a}" title="${AREA[h.a][lang]}"><span class="ico" style="background:${AREA[h.a].c}">${AREA[h.a].e}</span><img src="${I(`../img/pets/${h.id}.webp`)}" alt=""></button>`).join('')}</div>
+   <div class="hint" id="hint">${hintTxt?hintTxt[lang]:'💡 '+T('Toca la mascota de la materia para pedirle una pista.','Toca la mascota de la matèria per demanar-li una pista.')}</div>
+   <div style="text-align:right;margin-top:10px"><button class="btn ghost" id="demoReset" style="padding:9px 16px;font-size:14px">↺ ${T('Volver a probar','Tornar-ho a provar')}</button></div>`;
+}
+$('#demo').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='demoReset'){tired={};answered=null;hintTxt=null;renderDemo();return}
+  if(b.dataset.o!=null){answered=+b.dataset.o;renderDemo();return}
+  if(b.dataset.p){
+    const a=b.dataset.a,id=b.dataset.p;
+    if(tired[id]) hintTxt={es:'😴 Esta mascota ya ha dado su pista y está cansada.',ca:'😴 Aquesta mascota ja ha donat la seva pista i està cansada.'};
+    else if(a!==DEMO.area) hintTxt={es:`🙅 Es de ${AREA[a].es}: en esta pregunta no puede ayudarte.`,ca:`🙅 És de ${AREA[a].ca}: en aquesta pregunta no et pot ajudar.`};
+    else {hintTxt={es:'💡 '+DEMO.hint.es,ca:'💡 '+DEMO.hint.ca};tired[id]=1}
+    renderDemo();const h=$('#hint');h.classList.add('pop');
+  }
+});
+
+
+
+/* ---------- carrusel de pantallas reales ---------- */
+const CF=[
+ {s:'home',es:['Inicio','Tu personaje, la misión de hoy, el modo de juego y las asignaturas.'],ca:['Inici','El teu personatge, la missió d\'avui, la manera de jugar i les assignatures.']},
+ {s:'map',es:['Modo Aventurero','Un camino de casillas con tesoros, mazmorras, el refugio de Rufus y jefes de tramo. Cada criatura vencida suelta un botín.'],ca:['Mode Aventurer','Un camí de caselles amb tresors, masmorres, el refugi d\'en Rufus i caps de tram.']},
+ {s:'explore',es:['Camino de exploración','Cada unidad es lección, repaso y reto; al terminar, el camino se abre en otra asignatura.'],ca:["Camí d'exploració","Cada unitat és lliçó, repàs i repte; en acabar, el camí s'obre en una altra assignatura."]},
+ {s:'lesson',es:['Lección','Infografía, texto y lectura en voz alta con la palabra iluminada.'],ca:['Lliçó','Infografia, text i lectura en veu alta amb la paraula il·luminada.']},
+ {s:'lesson2',es:['Matemáticas que se ven','Cada concepto, una lámina ilustrada: el euro y sus cien céntimos.'],ca:['Matemàtiques que es veuen','Cada concepte, una làmina il·lustrada: l\'euro i els seus cent cèntims.']},
+ {s:'prhint',es:['La pista de la mascota','Si una pregunta se atasca, la mascota de la materia echa una mano.'],ca:['La pista de la mascota','Si una pregunta s\'encalla, la mascota de la matèria hi dona un cop de mà.']},
+ {s:'arcade',es:['Sala de juegos','La balanza, el mercado, el constructor de figuras… minijuegos para cada unidad.'],ca:['Sala de jocs','La balança, el mercat, el constructor de figures… minijocs per a cada unitat.']},
+ {s:'chal',es:['Desafío en Inglaterra','En la región del inglés, cada reto es un combate: escucha, escribe y vence al goblin.'],ca:["Desafiament a Anglaterra","A la regió de l'anglès, cada repte és un combat: escolta, escriu i venç el goblin."]},
+ {s:'chal2',es:['Desafío en la nieve','Las matemáticas se luchan en la tundra: la cuenta se hace en la cuadrícula, con las llevadas.'],ca:['Desafiament a la neu',"Les matemàtiques es lluiten a la tundra: el compte es fa a la quadrícula, amb les que en duus."]},
+ {s:'raid',es:['Mazmorra de Merlín','Opcional y más difícil: más monedas de oro y criaturas que solo viven en las mazmorras.'],ca:['Masmorra de Merlí',"Opcional i més difícil: més monedes d'or i criatures que només viuen a les masmorres."]},
+ {s:'band',es:['Branquianegra','El pirata te roba monedas: acierta sus tres preguntas, también las de escuchar en inglés, y las recuperas.'],ca:['Branquianegra',"El pirata et roba monedes: encerta les seves tres preguntes, també les d'escoltar en anglès, i les recuperes."]},
+ {s:'boss',es:['Jefe final','El dragón rojo cierra el trimestre: preguntas de todo, sin mascotas ni pistas.'],ca:['Cap final','El drac vermell tanca el trimestre: preguntes de tot, sense mascotes ni pistes.']},
+ {s:'avatars',es:['Personajes','Eliges quién te representa: nuevos héroes aparecen al subir de nivel.'],ca:['Personatges','Tries qui et representa: nous herois apareixen en pujar de nivell.']},
+ {s:'pets',es:['Mascotas','Comunes, raras y épicas: saben de una, dos o tres asignaturas. Subiendo de nivel se pueden llevar hasta cuatro a la vez.'],ca:['Mascotes',"Comunes, rares i èpiques: en saben d'una, dues o tres assignatures. Pujant de nivell, en pots dur fins a quatre alhora."]},
+ {s:'diary',es:['Diario personal','Las lecciones terminadas, para repasar la teoría sin pruebas, con buscador de palabras clave.'],ca:["Diari personal","Les lliçons acabades, per repassar la teoria sense proves, amb cercador de paraules clau."]},
+ {s:'res3',es:['Resultados en el Diario','Unidades con más errores, preguntas que cuestan y lecciones abandonadas: todo para saber dónde ayudar.'],ca:['Resultats al Diari','Unitats amb més errors, preguntes que costen i lliçons abandonades: tot per saber on ajudar.']},
+ {s:'rewards',es:['Recompensas','El monedero, los premios de casa y los vales de racha para reactivarlos.'],ca:['Recompenses','El moneder, els premis de casa i els vals de ratxa per reactivar-los.']}];
+let cfi=0,cfTimer;
+function renderCF(){
+  const box=$('#cf');
+  if(!box.children.length) box.innerHTML=CF.map((c,i)=>`<div class="phone sm" data-i="${i}"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><img class="shot" data-shot="${c.s}" alt=""></div></div>`).join('');
+  shots();
+  $$('.phone img.shot',box).forEach((im,i)=>im.alt=T('Pantalla de la app: ','Pantalla de l\'app: ')+CF[i][lang][0]);
+  const wide=innerWidth>700?300:150;
+  $$('.phone',box).forEach((ph,i)=>{
+    let o=i-cfi;if(o>CF.length/2)o-=CF.length;if(o<-CF.length/2)o+=CF.length;
+    const a=Math.abs(o);
+    ph.style.transform=`translateX(${o*wide}px) translateZ(${-a*140}px) rotateY(${-o*18}deg) scale(${1-a*.06})`;
+    ph.style.opacity=a>2?0:1;ph.style.zIndex=10-a;ph.style.filter=a?'saturate(.7) brightness(.95)':'none';ph.style.pointerEvents=a>2?'none':'auto';
+  });
+  const c=CF[cfi][lang];$('#cfcap h3').textContent=c[0];$('#cfcap p').textContent=c[1];
+  $('#cfDots').innerHTML=CF.map((_,i)=>`<button class="${i===cfi?'on':''}" data-i="${i}" aria-label="${T('Pantalla','Pantalla')} ${i+1}: ${CF[i][lang][0]}"></button>`).join('');
+}
+function cfGo(i){cfi=(i+CF.length)%CF.length;renderCF()}
+$('#cfPrev').onclick=()=>{cfGo(cfi-1);cfStop()};$('#cfNext').onclick=()=>{cfGo(cfi+1);cfStop()};
+$('#cfDots').onclick=e=>{const b=e.target.closest('button');if(b){cfGo(+b.dataset.i);cfStop()}};
+$('#cf').onclick=e=>{const p=e.target.closest('.phone');if(p){cfGo(+p.dataset.i);cfStop()}};
+function cfStop(){clearInterval(cfTimer)}
+if(!reduce) new IntersectionObserver(([e])=>{cfStop();if(e.isIntersecting)cfTimer=setInterval(()=>cfGo(cfi+1),4200)},{threshold:.4}).observe($('#cf'));
+addEventListener('resize',()=>renderCF());
+
+
+/* ---------- dispositivos: el mismo pantallazo real en ordenador, tableta y móvil ---------- */
+const DEVSCR=[{k:'home',es:'Inicio',ca:'Inici',m:'home'},{k:'map',es:'Modo aventura',ca:'Mode aventura',m:'map'},{k:'lesson3',es:'Lección',ca:'Lliçó',m:'lesson3'},{k:'avatars',es:'Personajes',ca:'Personatges',m:'avatars'}];
+let dsi=0,dev='pc',dsTimer;
+function renderDev(){
+  $('#scrtabs').innerHTML=DEVSCR.map((d,i)=>`<button data-i="${i}" class="${i===dsi?'on':''}">${d[lang]}</button>`).join('');
+  const d=DEVSCR[dsi];
+  $('#showcase .laptop img').dataset.shot='pc_'+d.k; $('#showcase .tablet img').dataset.shot='tab_'+d.k; $('#showcase .mini img').dataset.shot=d.m;
+  $('#showcase').dataset.f=dev; $$('#devs button').forEach(b=>b.classList.toggle('on',b.dataset.d===dev));
+  shots();
+}
+$('#devs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.d;renderDev();clearInterval(dsTimer)});
+$('#scrtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dsi=+b.dataset.i;renderDev();clearInterval(dsTimer)});
+if(!reduce) new IntersectionObserver(([e])=>{clearInterval(dsTimer);if(e.isIntersecting)dsTimer=setInterval(()=>{dsi=(dsi+1)%DEVSCR.length;renderDev()},3800)},{threshold:.3}).observe($('#showcase'));
+
+/* ---------- arranque ---------- */
+let saved='es';try{saved=localStorage.getItem('ras-lang')||'es'}catch(e){}
+shots();buildMarquee();buildGallery();renderWallet();renderWorlds();renderDemo();renderPets();renderCF();renderDev();tutors.forEach(t=>t.render(false));
+
+/* ---------- R2 · títulos en máscara ---------- */
+function maskHeads(){
+  $$('h1.reveal,h2.reveal').forEach(h=>{
+    h.classList.add('mask');let i=0;
+    const walk=n=>[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+          const w=document.createElement('span');w.className='w';w.innerHTML=`<span style="--i:${i++}"></span>`;w.firstChild.textContent=t;f.appendChild(w)});
+        c.replaceWith(f)}
+      else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)});
+    walk(h);h.style.setProperty('--n',i);
+  });
+}
+maskHeads();
+const _setLang=setLang;setLang=l=>{_setLang(l);maskHeads()};
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+/* ---------- R2 · parallax de las escenas ---------- */
+if(!reduce){const pars=$$('[data-par]');let tick=0;
+  const upd=()=>{tick=0;const vh=innerHeight;pars.forEach(im=>{const r=im.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>vh)return;const k=(r.top+r.height/2-vh/2)/vh;im.style.translate=`0 ${(-k*+im.dataset.par).toFixed(1)}px`})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});upd()}
+
+/* ---------- R3 · el cofre se abre al verlo y al canjear un premio ---------- */
+const chest=$('#chest');
+function openChest(){if(reduce){chest.classList.add('end');return}chest.classList.remove('play');void chest.offsetWidth;chest.classList.add('play')}
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){openChest();o.disconnect()}},{threshold:.6}).observe(chest);
+$('#chestbox').addEventListener('click',openChest);
+$('#chestbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChest()}});
+$('#prizes').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b&&!b.disabled)openChest()});
+if(saved!=='es')setLang(saved);
+})();
+</script>
+</body>
+</html>
