@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://marlock1978.github.io https://script.google.com https://script.googleusercontent.com data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ee">
-<title>Rumbo al Saber · 4.º de Primaria · DEMO N6</title>
+<title>Rumbo al Saber · 4.º de Primaria · DEMO N6.1</title>
 <style>
  :root{
   --bg:#f6f3ee; --card:#ffffff; --ink:#2b2440; --dim:#4a4459; --line:#e7e2d9;
@@ -5577,7 +5577,7 @@ const HINTS_M=[["m_numeros", "Pon cada número en su cajón.", {"ca": "Compta le
 const K_MAIN="cole3:data", K_PACK="cole3:pack";
 let DB={profiles:[],pin:"2468",prizes:null};
 let PACK={art:{},audio:{}};
-let cur=null,scr="profiles",ui="ca",sess=null,modal=null,memOnly=false;
+let cur=null,scr="profiles",ui=(function(){try{return localStorage.getItem("ras-lang")==="ca"?"ca":"es"}catch(e){return "es"}})(),sess=null,modal=null,memOnly=false;
 let adminOk=false,logoTaps=0,newBadges=[],adminTab="prizes",adminGroup=null,avTab=0,editP=false,delId=null;
 let setTab="ui";
 let admQ="";
@@ -17853,7 +17853,7 @@ try{ render() }catch(e){}
  /* la demo no s'actualitza */
  try{ updCheck=function(){ updSet("", ca()?"La demo no s'actualitza: la versió completa es baixa de la botiga.":"La demo no se actualiza: la versión completa se descarga de la tienda.") } }catch(e){}
  /* nom de la versió: V.1.17 DEMO */
- vName=function(){ return "DEMO N6" };
+ vName=function(){ return "DEMO N6.1" };
  /* distintiu discret a dalt */
  const st=document.createElement("style"); st.textContent=`
   .demolock{position:fixed;inset:0;z-index:9999;background:rgba(20,16,40,.55);display:flex;align-items:center;justify-content:center;padding:18px}
