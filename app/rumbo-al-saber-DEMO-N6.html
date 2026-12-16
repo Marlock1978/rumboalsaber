@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://marlock1978.github.io https://script.google.com https://script.googleusercontent.com data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ee">
-<title>Rumbo al Saber · 4.º de Primaria · DEMO N6.1</title>
+<title>Rumbo al Saber · 4.º de Primaria · DEMO N6.2</title>
 <style>
  :root{
   --bg:#f6f3ee; --card:#ffffff; --ink:#2b2440; --dim:#4a4459; --line:#e7e2d9;
@@ -17853,7 +17853,7 @@ try{ render() }catch(e){}
  /* la demo no s'actualitza */
  try{ updCheck=function(){ updSet("", ca()?"La demo no s'actualitza: la versió completa es baixa de la botiga.":"La demo no se actualiza: la versión completa se descarga de la tienda.") } }catch(e){}
  /* nom de la versió: V.1.17 DEMO */
- vName=function(){ return "DEMO N6.1" };
+ vName=function(){ return "DEMO N6.2" };
  /* distintiu discret a dalt */
  const st=document.createElement("style"); st.textContent=`
   .demolock{position:fixed;inset:0;z-index:9999;background:rgba(20,16,40,.55);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -18388,5 +18388,77 @@ const css=document.createElement("style"); css.textContent=`
 document.head.appendChild(css);
 })();
 
+</script>
+<script>
+/* DEMO · «Probar una actividad sin crear perfil» (pedido por Andrés, 2026-12-16).
+   Desde la bienvenida: 1.ª lección de «Números hasta el millar» + 3 preguntas de práctica.
+   Usa un alumno de mentira que solo vive en memoria: mientras dura, no se guarda nada.
+   Solo para la demo: no poner en codigo/, porque de ahí lo coge también la app. */
+(function(){
+const UNIDAD="m_numeros", QUE=["Escribe el número que tiene 3 millares","¿Cuántas centenas hay en el número 2.605","¿Cuántas unidades vale la cifra 7 en el número 7.208"];
+let on=false, fase="", puntos=0, total=0;
+const T9=(es,ca)=>ui==="ca"?ca:es;
+const esText=q=>String(q&&typeof q==="object"?(q.es||""):(q||""));
+function quita(){ DB.profiles=DB.profiles.filter(p=>!p._prueba); if(cur==="prueba") cur=null; }
+function fuera(dest){ on=false; fase=""; sess=null; modal=null; try{VEU.callar()}catch(e){} stopTimer(); quita(); TTS.stop(); applyWorld(); scr=dest; render(); scrollTo(0,0); }
+
+window.pruebaYa=function(){
+  SFX.play("click"); TTS.stop(); quita();
+  const u=UNITS.find(x=>x.id===UNIDAD); if(!u) return;
+  const p=newProfile("",ui,"fantasia",packAvatars("fantasia")[0],"violeta"); p.id="prueba"; p._prueba=true;
+  on=true; fase="les"; puntos=0; total=0;
+  DB.profiles.push(p); cur=p.id; applyWorld(); sessNode=null;
+  const pg={...u.lesson[0],n:1}; if(pg.check) pg.check=reshuffle({...pg.check,o:[...pg.check.o]});
+  sess={unit:u,mode:"les",repas:true,i:0,phase:"read",picked:null,checked:false,fails:0,items:[pg]};
+  go("play",true);
+};
+function practica(){
+  const u=sess.unit; total=1; puntos=sess.fails?0:1; fase="pr";
+  const todas=[...u.practice,...u.challenge];
+  let it=QUE.map(t=>todas.find(q=>esText(q.q).startsWith(t))).filter(Boolean);
+  if(!it.length) it=u.practice.filter(q=>!q.gen).slice(0,3);
+  total+=it.length;
+  sess={unit:u,mode:"pr",repas:true,i:0,ok:0,picked:null,checked:false,wrong:[],round:1,hintShown:false,
+    items:it.map(q=>reshuffle({...q,o:q.o?[...q.o]:undefined}))};
+  initQ(sess.items[0]); go("play",true);
+}
+window.pruebaFin=function(que){ SFX.play("click");
+  if(que==="otra"){ pruebaYa(); return }
+  if(que==="perfil"){ DB.seen=true; DB.lang=ui; save(); startCreate(); return }
+  introStep=0; scr="intro"; render(); scrollTo(0,0); };
+
+const _save=save; save=function(){ if(on) return; return _save.apply(this,arguments) };
+const _go=go; go=function(s){
+  if(on&&NAVDEST.includes(s)){ fuera("intro"); return }
+  return _go.apply(this,arguments) };
+const _ln=lessonNext; lessonNext=function(){ if(on&&fase==="les"){ TTS.stop(); VEU.callar(); practica(); return } return _ln.apply(this,arguments) };
+const _eq=endQuiz; endQuiz=function(){ if(!on) return _eq.apply(this,arguments);
+  puntos+=sess.ok||0; fuera("pruebafin"); SFX.play("level"); confetti(); };
+const _nb=navBar; navBar=function(){ return (on||scr==="pruebafin")?"":_nb.apply(this,arguments) };
+
+const _sp=screenProfiles; screenProfiles=function(){
+  if(scr!=="pruebafin") return _sp.apply(this,arguments);
+  return `<div class="wrap center pbfin"><div class="card pop">
+    <div class="pbimg">${img("tut_natural_celebra","🎉",230)}</div>
+    <h1>${T9("¡Actividad terminada!","Activitat acabada!")}</h1>
+    <p class="pbn">${puntos>1?`<b>${puntos}</b> de <b>${total}</b> ${T9("a la primera","a la primera")}`:T9(`Has practicado con <b>${total}</b> preguntas`,`Has practicat amb <b>${total}</b> preguntes`)}</p>
+    <p>${T9("Así es cada lección: primero se explica y después se practica. Con un perfil se guardan el progreso, las notas y las monedas.","Així és cada lliçó: primer s'explica i després es practica. Amb un perfil es guarden el progrés, les notes i les monedes.")}</p>
+    <button class="btn" onclick="pruebaFin('perfil')">${T9("Crear un perfil y empezar","Crea un perfil i comença")}</button>
+    <div class="row pbrow"><button class="ghost" onclick="pruebaFin('otra')">↻ ${T9("Repetir la actividad","Repeteix l'activitat")}</button>
+    <button class="ghost" onclick="pruebaFin('inicio')">${T9("Volver al principio","Torna al principi")}</button></div></div></div>`;
+};
+const _si=screenIntro; screenIntro=function(){
+  const h=_si.apply(this,arguments); if(introBack||DB.profiles.length) return h;
+  const b=`<button class="btn pbya" onclick="pruebaYa()">▶ ${T9("Probar una actividad sin crear perfil","Prova una activitat sense crear perfil")}</button>`;
+  const i=h.indexOf('<div class="steps">'); return i<0?h:h.slice(0,i)+b+h.slice(i);
+};
+const st=document.createElement("style"); st.textContent=`
+ .btn.pbya{display:block;width:min(100%,520px);margin:4px auto 16px;min-height:60px;font-size:20px;background:#2f9e44;box-shadow:0 5px 0 #1f7a31}
+ .pbfin{padding-top:24px}.pbfin .card{padding:26px 24px}.pbfin h1{margin:10px 0 6px}.pbfin .pbn{font-size:24px;margin:0 0 12px}.pbfin p{font-size:18px;line-height:1.5}
+ .pbfin .pbimg{display:flex;justify-content:center}.pbfin .btn{min-height:60px;font-size:20px;margin-top:10px}
+ .pbfin .pbrow{gap:10px;margin-top:14px;flex-wrap:wrap}.pbfin .pbrow .ghost{flex:1 1 200px;min-height:52px;font-size:17px}`;
+document.head.appendChild(st);
+if(scr==="intro") render();
+})();
 </script>
 </body></html>
