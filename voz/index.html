@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#4A22C4">
+<title>Equipo: escuchar y hablar</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#4A22C4}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(155deg,#4A22C4,#8A1FA8 55%,#B8245F) fixed;color:#fff;font:17px/1.45 Roboto,system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:20px 20px 210px}
+h1{font-size:28px;line-height:1.2;margin:0 0 16px}
+button,select,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;min-height:56px;border-radius:28px;font-weight:700;background:rgba(255,255,255,.18);padding:0 20px}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.oro{background:#FFD75E;color:#2A1152}
+.m{display:grid;grid-template-columns:60px 1fr 56px;gap:6px 14px;align-items:center;background:rgba(255,255,255,.14);border-radius:20px;padding:14px;margin:0 0 12px;border:3px solid transparent}
+.m.on{border-color:#FFD75E}.m img{width:60px;height:60px;flex:none;object-fit:contain}
+.m p{grid-column:1/-1}.m b{font-size:17px}.m p{margin:4px 0 0;overflow-wrap:anywhere}.m .q{color:#FFD75E;font-weight:700}
+.m button{width:56px;padding:0;display:grid;place-items:center}
+footer{position:fixed;left:0;right:0;bottom:0;background:#2A1152;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+footer>div{max-width:600px;margin:0 auto;display:grid;gap:10px}
+footer button{font-size:18px;min-height:64px;border-radius:32px;display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+svg{width:26px;height:26px;fill:currentColor;flex:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+select,textarea{width:100%;border:0;border-radius:18px;background:#fff;color:#2A1152;padding:14px 16px;min-height:56px}
+textarea{min-height:170px;resize:vertical;font-size:19px;line-height:1.4}
+button:disabled{opacity:.45;cursor:default}#dice{margin:-8px 0 14px}#dice:empty{display:none}.m small{display:block;font-size:14px;font-weight:400;opacity:.85}.gira svg{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}footer button{padding:0 10px}
+#aviso{margin:12px 0 0;min-height:26px}
+.rec{background:#E5364B!important;color:#fff!important;animation:l 1.4s infinite}@keyframes l{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.rec,.gira svg{animation:none}}
+details{margin-top:18px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+</style></head><body>
+<main>
+<section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="lista"></div>
+<details><summary>Cambiar la voz</summary><label for="voz">Voz del teléfono</label><select id="voz"></select><label for="vel">Velocidad</label><select id="vel"><option value=".85">Despacio</option><option value="1">Normal</option><option value="1.2">Rápida</option></select></details></section>
+<section id="hablar" hidden><h1>Dar una instrucción</h1><label for="para">¿Para quién?</label><select id="para"></select>
+<label for="txt">Tu mensaje</label><textarea id="txt" placeholder="Pulsa «Hablar» y aparecerá aquí"></textarea><p id="aviso" role="status"></p></section>
+</main>
+<footer><div id="f1"><div class="dos"><button class="oro" id="play"></button><button id="stop"></button></div><div class="dos"><button id="act"></button><button id="ir"></button></div></div>
+<div id="f2" hidden><button class="oro" id="mic"></button><div class="dos"><button id="volver">Mensajes</button><button id="env">Enviar</button></div></div></footer>
+<script>
+const $=i=>document.getElementById(i),IDS=['max','sol','reels','ideas','nacional','ventas','quinto','arte','maestro','libritos','centros','libro','estrella','navidad','youtube','colorear','musica','sexto'],
+N=['Max','Sol','Reels','Ideas','Nacional','Ventas','Quinto','Arte','Maestro','Libritos','Centros','Libro','Estrella','Navidad','YouTube','Colorear','Música','Sexto'],
+I={play:'M8 5v14l11-7z',pausa:'M6 5h4v14H6zM14 5h4v14h-4z',stop:'M6 6h12v12H6z',act:'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z',mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z'};
+const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',I[k]);s.append(p);return s},
+pon=(b,k,t)=>b.replaceChildren(ico(k),...(t?[t]:[]));
+const guarda=(k,v)=>{try{localStorage.setItem('voz:'+k,v);return true}catch{return false}},lee=k=>{try{return localStorage.getItem('voz:'+k)}catch{return null}};
+const dice=t=>$('dice').textContent=t||'';
+let ms=[],docs=[],todo=[];
+// Los mensajes llegan detrás de la almohadilla (#): el navegador no los envía al servidor.
+function carga(){calla();const h=new URLSearchParams(location.hash.slice(1)),alta=/^([\w-]{30,200})\.([\w-]{20,100})$/.exec(h.get('alta')||'');
+ if(alta){history.replaceState(null,'',location.pathname);const ya=lee('alta');if(!ya||ya===alta[0]||confirm('Este teléfono ya está conectado. ¿Cambiar la conexión?'))dice(guarda('alta',alta[0])?'Teléfono conectado con el documento.':'Este navegador no deja guardar la conexión.')}
+ ms=h.getAll('m').slice(0,18).map(x=>{const [id,q,...r]=x.split('~'),i=IDS.indexOf(id);return{i,n:N[i],q:(q||'').slice(0,400),t:r.join('~').slice(0,1500)}}).filter(m=>m.i>=0&&(m.q||m.t));
+ const p=IDS.indexOf(h.get('para'));$('para').value=p>=0?p:0;pinta();vista(h.has('hablar'));if(!h.has('hablar')&&(alta||h.has('actualiza')||!ms.length))trae()}
+function pinta(){todo=[...docs,...ms];
+ $('t').textContent=todo.length>1?todo.length+' mensajes':todo.length?'Mensaje de '+todo[0].n:'Mensajes';
+ $('lista').replaceChildren(...todo.map((m,k)=>{const d=document.createElement('article'),im=new Image,b=document.createElement('b'),bt=document.createElement('button');
+  d.className='m';im.alt='';im.onerror=()=>im.style.visibility='hidden';if(m.i>=0)im.src='/img/equipo/robots/'+IDS[m.i]+'.png';else im.style.visibility='hidden';b.textContent=m.n;
+  if(m.f){const s=document.createElement('small');s.textContent=m.f;b.append(s)}d.append(im,b,bt);
+  for(const [x,q] of [[m.t,''],[m.q,'q']])if(x){const p=document.createElement('p');p.className=q;p.textContent=x;d.append(p)}
+  bt.onclick=()=>toca(k);return d}));marca()}
+function vista(h){if(h)calla();else para();$('oir').hidden=$('f1').hidden=h;$('hablar').hidden=$('f2').hidden=!h;scrollTo(0,0)}
+// Conexión con el documento de Drive: un programa propio en Google. La dirección y la clave viven solo en este teléfono.
+async function pide(o){const a=lee('alta');if(!a)throw new Error('alta');const [id,clave]=a.split('.'),c=new AbortController,t=setTimeout(()=>c.abort(),25000);
+ try{const r=await (await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify({...o,clave}),signal:c.signal,credentials:'omit'})).json();if(!r||!r.ok)throw new Error(r&&r.error||'mal');return r}finally{clearTimeout(t)}}
+const falla=e=>({alta:'Falta conectar este teléfono con el documento.',clave:'La clave ya no vale. Pide a Max otro enlace.'}[e.message]||'No hay conexión con el documento. Prueba otra vez.');
+async function trae(){const b=$('act');b.disabled=true;b.classList.add('gira');dice('Leyendo el documento…');
+ try{const r=await pide({accion:'leer'});calla();docs=(Array.isArray(r.mensajes)?r.mensajes:[]).slice(0,8).map(m=>{const n=String(m.quien||'').slice(0,40),c=/^claude$/i.test(n)?'max':n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),i=IDS.indexOf(c);return{i,n:i>=0?N[i]:n,f:String(m.fecha||'').slice(0,20),q:'',t:String(m.texto||'').slice(0,3000)}});pinta();dice(docs.length?'Al día. Lo más nuevo está arriba.':'El documento no tiene mensajes.')}
+ catch(e){dice(todo.length&&e.message==='alta'?'':falla(e))}b.disabled=false;b.classList.remove('gira')}
+$('act').onclick=trae;
+// Escuchar: la voz del propio teléfono. Pausar guarda la frase y al seguir la repite desde el principio.
+const ss=window.speechSynthesis;let vs=[],turno=0,est='parado',cola=[],ci=0,fi=0;
+function voces(){if(!ss)return;vs=ss.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>/es[-_]ES/i.test(b.lang)-/es[-_]ES/i.test(a.lang));
+ $('voz').replaceChildren(...(vs.length?vs.map((v,i)=>new Option('Voz '+(i+1)+' · '+v.name,v.voiceURI)):[new Option('La del teléfono','')]));const g=lee('voz');if(vs.some(v=>v.voiceURI===g))$('voz').value=g}
+if(ss){voces();ss.addEventListener?.('voiceschanged',voces)}
+$('vel').value=lee('vel')||'1';$('voz').onchange=e=>guarda('voz',e.target.value);$('vel').onchange=e=>guarda('vel',e.target.value);
+function marca(){const k=est==='parado'?-1:cola[ci];[...$('lista').children].forEach((d,i)=>{const b=d.querySelector('button'),s=i===k&&est==='suena';d.classList.toggle('on',i===k);pon(b,s?'pausa':'play');b.setAttribute('aria-label',(s?'Pausar a ':'Escuchar a ')+todo[i].n)});
+ pon($('play'),est==='suena'?'pausa':'play',est==='suena'?'Pausa':est==='pausa'?'Seguir':'Escuchar');$('play').disabled=!todo.length;$('stop').disabled=est==='parado';
+ if(k>=0&&est==='suena')$('lista').children[k].scrollIntoView({block:'nearest',behavior:'smooth'})}
+const corta=()=>{turno++;ss&&ss.cancel()};
+function calla(){corta();est='parado';cola=[];ci=fi=0;marca()}
+function pausa(){corta();est='pausa';marca()}
+function empieza(ks){calla();cola=ks;suena()}
+function toca(k){if(cola[ci]===k&&est==='suena')pausa();else if(cola[ci]===k&&est==='pausa')suena();else empieza([k])}
+const frases=m=>[m.n+(m.f?' dice':'')+'.',...(m.t+' '+m.q).replace(/https?:\/\/\S+/g,'el enlace').split(/(?<=[.!?:;])\s+|\n+/)].map(x=>x.replace(/[«»*#"]/g,'').replace(/(\d)\.º/g,'$1º').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x)).flatMap(x=>x.match(/.{1,220}(?:\s|$)|.{1,220}/gs)||[]);
+async function suena(){if(!ss){dice('Este navegador no tiene voz. Abre la página en Chrome.');return}const t=++turno;est='suena';marca();
+ for(;ci<cola.length;ci++,fi=0){marca();const fs=frases(todo[cola[ci]]);
+  for(;fi<fs.length;fi++){const ok=await new Promise(r=>{const u=new SpeechSynthesisUtterance(fs[fi]),v=vs.find(v=>v.voiceURI===$('voz').value);if(v)u.voice=v;u.lang=v?v.lang:'es-ES';u.rate=+$('vel').value||1;u.onend=()=>r(1);u.onerror=()=>r(0);window.__u=u;ss.speak(u)});
+   if(t!==turno)return;if(!ok){calla();dice('No ha sonado. Sube el volumen y pulsa otra vez.');return}}}
+ calla()}
+$('play').onclick=()=>est==='suena'?pausa():est==='pausa'?suena():empieza(todo.map((_,i)=>i));$('stop').onclick=calla;
+$('ir').onclick=()=>{const k=est!=='parado'?cola[ci]:todo.length===1?0:-1;if(k>=0&&todo[k].i>=0)$('para').value=todo[k].i;vista(true)};$('volver').onclick=()=>vista(false);
+// Hablar: el navegador pasa la voz a texto.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,quiero=false,base='';
+const av=t=>$('aviso').textContent=t||'',boton=()=>{const hay=!quiero&&!!$('txt').value.trim();pon($('mic'),quiero?'stop':'mic',quiero?'Terminar':hay?'Seguir hablando':'Hablar');$('mic').classList.toggle('rec',quiero);$('env').classList.toggle('oro',hay);$('mic').classList.toggle('oro',!hay)};
+function para(){quiero=false;try{rec&&rec.stop()}catch{}boton()}
+function oye(){base=$('txt').value.trim();const r=rec=new SR;r.lang='es-ES';r.interimResults=true;r.continuous=false;let dicho='',mal=false;
+ r.onresult=e=>{if(r!==rec)return;dicho=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();$('txt').value=(base?base+' ':'')+dicho};
+ r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;mal=true;quiero=false;av({'not-allowed':'Falta el permiso del micrófono: toca el candado de arriba y permítelo.','service-not-allowed':'Aquí no se puede. Abre la página en Chrome.','audio-capture':'No encuentro el micrófono.',network:'Sin conexión para pasar la voz a texto.'}[e.error]||'No ha funcionado. Prueba otra vez.')};
+ r.onend=()=>{if(r!==rec)return;if(quiero&&dicho)return oye();quiero=false;if(!mal&&$('aviso').textContent.startsWith('Te escucho'))av($('txt').value.trim()?'Revisa el texto y pulsa «Enviar».':'No te he oído. Pulsa y habla.');boton()};
+ try{r.start()}catch{quiero=false;boton()}}
+$('mic').onclick=()=>{if(quiero)return para();if(!SR){av('Este navegador no pasa la voz a texto. Abre la página en Chrome o usa el micrófono del teclado.');$('txt').focus();return}quiero=true;av('Te escucho…');boton();oye()};
+$('txt').oninput=()=>quiero||boton();
+$('env').onclick=async()=>{const x=$('txt').value.trim().slice(0,3000);if(!x){av('Aún no hay mensaje.');return}para();rec=null;const b=$('env');b.disabled=true;av('Enviando…');
+ try{await pide({accion:'apuntar',para:N[$('para').value],texto:x,id:lee('id')||(guarda('id',String(Date.now())),lee('id'))});$('txt').value='';guarda('id','');av('Enviado. Ya está apuntado en el documento para '+N[$('para').value]+'.')}
+ catch(e){av(falla(e)+' Tu mensaje sigue aquí.')}b.disabled=false;boton()};
+$('para').replaceChildren(...N.map((n,i)=>new Option(n,i)));pon($('stop'),'stop','Parar');pon($('act'),'act','Actualizar');pon($('ir'),'mic','Contestar');
+addEventListener('hashchange',()=>location.hash.length>1&&carga());addEventListener('pagehide',()=>{if(est==='suena')pausa();para()});boton();carga();
+</script></body></html>
