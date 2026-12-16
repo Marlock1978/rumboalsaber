@@ -14,10 +14,10 @@ button,select,textarea{font:inherit;color:inherit}
 button{border:0;cursor:pointer;min-height:56px;border-radius:28px;font-weight:700;background:rgba(255,255,255,.18);padding:0 20px}
 button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .oro{background:#FFD75E;color:#2A1152}
-.m{display:grid;grid-template-columns:60px 1fr 56px;gap:6px 14px;align-items:center;background:rgba(255,255,255,.14);border-radius:20px;padding:14px;margin:0 0 12px;border:3px solid transparent}
+.m{display:grid;grid-template-columns:60px 1fr 52px 52px;gap:6px 10px;align-items:center;background:rgba(255,255,255,.14);border-radius:20px;padding:14px;margin:0 0 12px;border:3px solid transparent}
 .m.on{border-color:#FFD75E}.m img{width:60px;height:60px;flex:none;object-fit:contain}
 .m p{grid-column:1/-1}.m b{font-size:17px}.m p{margin:4px 0 0;overflow-wrap:anywhere}.m .q{color:#FFD75E;font-weight:700}
-.m button{width:56px;padding:0;display:grid;place-items:center}
+.m button{width:52px;min-height:52px;padding:0;display:grid;place-items:center}
 footer{position:fixed;left:0;right:0;bottom:0;background:#2A1152;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
 footer>div{max-width:600px;margin:0 auto;display:grid;gap:10px}
 footer button{font-size:18px;min-height:64px;border-radius:32px;display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
@@ -31,44 +31,55 @@ button:disabled{opacity:.45;cursor:default}#dice{margin:-8px 0 14px}#dice:empty{
 #aviso{margin:12px 0 0;min-height:26px}
 .rec{background:#E5364B!important;color:#fff!important;animation:l 1.4s infinite}@keyframes l{50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.rec,.gira svg{animation:none}}
-.cab{display:flex;justify-content:flex-end;max-width:640px;width:100%;margin:0 auto;padding:14px 20px 0;position:absolute;left:0;right:0}.cab button{width:56px;padding:0;display:grid;place-items:center}h1{padding-right:68px}
+.cab{display:flex;justify-content:flex-end;max-width:640px;width:100%;margin:0 auto;padding:14px 20px 0;position:absolute;left:0;right:0}.cab button{width:56px;padding:0;display:grid;place-items:center}h1{padding-right:132px;min-height:62px}.cab{gap:8px;pointer-events:none}.cab button{pointer-events:auto}.chr{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:32px;font-weight:700;font-size:19px;text-decoration:none;margin:0 0 12px}.chr:focus-visible{outline:3px solid #fff;outline-offset:2px}#deshaz{margin:0 0 14px;width:100%}.m img.yo,#avm{border-radius:50%;object-fit:cover}.av{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin:14px 0 0}#avm{width:64px;height:64px;background:#FFD75E}#avx{grid-column:2}#pasa{background:#2A1152;border-radius:24px;padding:20px;margin:30px 0 16px}#pasa h2{margin:0;font-size:22px}#pasa p{margin:8px 0 14px}#pasa button{width:100%}#envios article{border-top:1px solid rgba(255,255,255,.25);padding:12px 0}#envios b{color:#FFD75E}#envios p{margin:4px 0 0;overflow-wrap:anywhere}#registro button{width:100%;margin-top:14px}
 dialog{border:0;border-radius:28px;background:#2A1152;color:#fff;padding:22px;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}dialog::backdrop{background:rgba(20,5,45,.65)}dialog h2{margin:0;font-size:24px}
 .ran{display:grid;grid-template-columns:56px 1fr 56px;gap:12px;align-items:center}.ran button{padding:0;font-size:28px}input[type=range]{width:100%;height:48px;margin:0;accent-color:#FFD75E}output{float:right;color:#FFD75E}
 dialog .dos{margin-top:22px}dialog .dos button{padding:0 8px}.nota{font-size:15px;opacity:.85;margin:14px 0 0}
 </style></head><body>
-<div class="cab"><button id="aj" aria-label="Ajustes de voz"></button></div>
+<div class="cab"><button id="reg" aria-label="Mis envíos"></button><button id="aj" aria-label="Ajustes"></button></div>
 <main>
-<section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="con" hidden><h2>Conecta este teléfono</h2><p>Copia el enlace largo que te dio Max en el chat y pulsa el botón. Si te lo pide cada vez, abre esta página en Chrome.</p><button class="oro" id="pegar">Pegar y conectar</button><label for="enl">O pégalo aquí a mano</label><input id="enl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://rumboalsaber.app/voz/…"><p id="cona" role="status"></p></div><div id="ins" hidden><h2>Guárdala como aplicación</h2><p>Así el teléfono recuerda la conexión y entras desde su icono.</p><button class="oro" id="instala">Instalar</button></div><div id="lista"></div>
+<section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="con" hidden><h2>Conecta este teléfono</h2><p>Copia el enlace largo que te dio Max en el chat y pulsa el botón. </p><a class="oro chr" id="chr" hidden>Abrir en Chrome</a><p id="chrn" hidden>Si te lo pide cada vez, pulsa primero «Abrir en Chrome» y conéctalo allí.</p><button class="oro" id="pegar">Pegar y conectar</button><label for="enl">O pégalo aquí a mano</label><input id="enl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://rumboalsaber.app/voz/…"><p id="cona" role="status"></p></div><div id="ins" hidden><h2>Guárdala como aplicación</h2><p>Así el teléfono recuerda la conexión y entras desde su icono.</p><button class="oro" id="instala">Instalar</button></div><div id="pasa" hidden><h2>Que no te lo pida más</h2><p>Aquí quizá no se quede guardado. Ábrela en Chrome: pasa ya conectada.</p><a class="oro chr" id="chr2">Abrir en Chrome</a><button id="yaes">Ya se queda guardado</button></div><button id="deshaz" hidden>Deshacer: devolver el mensaje</button><div id="lista"></div>
 </section>
 <section id="hablar" hidden><h1>Dar una instrucción</h1><label for="para">¿Para quién?</label><select id="para"></select>
 <label for="txt">Tu mensaje</label><textarea id="txt" placeholder="Pulsa «Hablar» y aparecerá aquí"></textarea><p id="aviso" role="status"></p></section>
 </main>
 <footer><div id="f1"><div class="dos"><button class="oro" id="play"></button><button id="stop"></button></div><div class="dos"><button id="act"></button><button id="ir"></button></div><button id="rev"></button></div>
 <div id="f2" hidden><button class="oro" id="mic"></button><div class="dos"><button id="volver">Mensajes</button><button id="env">Enviar</button></div></div></footer>
-<dialog id="ajustes" aria-labelledby="ajt"><h2 id="ajt">Ajustes de voz</h2><label for="voz">Voz</label><select id="voz"></select><label for="vel">Velocidad <output id="velt" for="vel"></output></label><div class="ran"><button data-r="vel" data-d="-1" aria-label="Menos velocidad">−</button><input type="range" id="vel" min="0.6" max="1.8" step="0.1"><button data-r="vel" data-d="1" aria-label="Más velocidad">+</button></div><label for="tono">Tono <output id="tonot" for="tono"></output></label><div class="ran"><button data-r="tono" data-d="-1" aria-label="Menos tono">−</button><input type="range" id="tono" min="0.5" max="1.8" step="0.1"><button data-r="tono" data-d="1" aria-label="Más tono">+</button></div><p class="nota">Se guarda solo en este teléfono. Algunas voces no cambian de tono.</p><div class="dos"><button id="probar">Probar</button><button class="oro" id="listo">Listo</button></div></dialog>
+<dialog id="registro" aria-labelledby="regt"><h2 id="regt">Mis envíos</h2><p id="regd" role="status"></p><div id="envios"></div><button class="oro" id="regc">Cerrar</button></dialog>
+<dialog id="ajustes" aria-labelledby="ajt"><h2 id="ajt">Ajustes</h2><div class="av"><img id="avm" alt="Tu avatar"><button id="avs">Subir mi avatar</button><button id="avx" hidden>Quitar el avatar</button></div><input type="file" id="avf" accept="image/*" hidden><p class="nota" id="avn" role="status"></p><label for="voz">Voz</label><select id="voz"></select><label for="vel">Velocidad <output id="velt" for="vel"></output></label><div class="ran"><button data-r="vel" data-d="-1" aria-label="Menos velocidad">−</button><input type="range" id="vel" min="0.6" max="1.8" step="0.1"><button data-r="vel" data-d="1" aria-label="Más velocidad">+</button></div><label for="tono">Tono <output id="tonot" for="tono"></output></label><div class="ran"><button data-r="tono" data-d="-1" aria-label="Menos tono">−</button><input type="range" id="tono" min="0.5" max="1.8" step="0.1"><button data-r="tono" data-d="1" aria-label="Más tono">+</button></div><p class="nota">Se guarda solo en este teléfono. Algunas voces no cambian de tono.</p><p class="nota" id="donde"></p><div class="dos"><button id="probar">Probar</button><button class="oro" id="listo">Listo</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i),IDS=['max','sol','reels','ideas','nacional','ventas','quinto','arte','maestro','libritos','centros','libro','estrella','navidad','youtube','colorear','musica','sexto'],
 N=['Max','Sol','Reels','Ideas','Nacional','Ventas','Quinto','Arte','Maestro','Libritos','Centros','Libro','Estrella','Navidad','YouTube','Colorear','Música','Sexto'],
-I={aj:'M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.500 11a7.600 7.600 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1a7.600 7.600 0 0 0 1.700 1l.4 2.700h4l.4-2.700a7.600 7.600 0 0 0 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z',ojo:'M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z',play:'M8 5v14l11-7z',pausa:'M6 5h4v14H6zM14 5h4v14h-4z',stop:'M6 6h12v12H6z',act:'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z',mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z'};
+I={x:'M18.300 5.700 12 12l6.300 6.300-1.400 1.400L10.600 13.400 4.300 19.700 2.900 18.300 9.200 12 2.900 5.700 4.300 4.300l6.300 6.300 6.300-6.300z',lista:'M4 5h3v3H4zM9 5h11v3H9zM4 10.500h3v3H4zM9 10.500h11v3H9zM4 16h3v3H4zM9 16h11v3H9z',aj:'M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.500 11a7.600 7.600 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1a7.600 7.600 0 0 0 1.700 1l.4 2.700h4l.4-2.700a7.600 7.600 0 0 0 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z',ojo:'M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z',play:'M8 5v14l11-7z',pausa:'M6 5h4v14H6zM14 5h4v14h-4z',stop:'M6 6h12v12H6z',act:'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z',mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z'};
 const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',I[k]);s.append(p);return s},
 pon=(b,k,t)=>b.replaceChildren(ico(k),...(t?[t]:[]));
 const guarda=(k,v)=>{try{localStorage.setItem('voz:'+k,v);return true}catch{return false}},lee=k=>{try{return localStorage.getItem('voz:'+k)}catch{return null}};
 // El navegador no debe borrar la conexión. Instalada como aplicación, la conserva siempre.
 const fija=()=>{try{navigator.storage?.persist?.().catch(()=>{})}catch{}},app=matchMedia('(display-mode: standalone)').matches;let inst=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;verIns()});addEventListener('appinstalled',()=>{inst=null;verIns();dice('Instalada. Ábrela desde su icono «Equipo».')});
-const verIns=()=>{$('ins').hidden=!inst||app||!lee('alta')};
+const verIns=()=>{$('ins').hidden=!inst||app||!lee('alta');puente()};
+// Android: abrir esta misma página en el Chrome de verdad, que sí conserva la conexión, los ajustes y el micrófono. Lo de detrás de # no sale del teléfono.
+const droide=/Android/i.test(navigator.userAgent),enChrome=h=>'intent://rumboalsaber.app/voz/'+(h?'#'+h:'')+'#Intent;scheme=https;package=com.android.chrome;end';
+const puente=()=>{const a=lee('alta'),ver=droide&&!app,h=location.hash.slice(1);$('chr').hidden=$('chrn').hidden=!ver;$('chr').href=enChrome(h);$('chr2').href=enChrome('alta='+a);$('pasa').hidden=!ver||!a||!!lee('fijo')||!$('con').hidden||!$('ins').hidden;
+ $('donde').textContent='Abierta '+(app?'como aplicación':/; wv\)/.test(navigator.userAgent)?'dentro de otra aplicación':'en el navegador')+' · Entradas guardadas aquí: '+(lee('veces')||0)+'.'};
 const dice=t=>$('dice').textContent=t||'';
 let ms=[],docs=[],todo=[];
+// Quitar un mensaje lo esconde en este teléfono. En el documento sigue.
+const sena=m=>[m.f||'',m.n,(m.t||m.q).slice(0,60)].join('|'),fuera=()=>{try{const l=JSON.parse(lee('fuera')||'[]');return Array.isArray(l)?l:[]}catch{return[]}};
+const quita=m=>{calla();guarda('fuera',JSON.stringify([...fuera(),sena(m)].slice(-200)));pinta();$('deshaz').hidden=false;dice('Mensaje quitado de aquí. En el documento sigue.')};
+// Tu avatar: se recorta y se guarda solo en este teléfono.
+const SINFOTO="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFD75E"/><path fill="#2A1152" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7 2-7 5h14c0-3-3-5-7-5z"/></svg>');
+let foto=lee('avatar')||'';const mia=()=>/^data:image\/(jpeg|png|webp);base64,/.test(foto)?foto:SINFOTO,verFoto=()=>{$('avm').src=mia();$('avx').hidden=!foto};
 // Los mensajes llegan detrás de la almohadilla (#): el navegador no los envía al servidor.
 function carga(){calla();const h=new URLSearchParams(location.hash.slice(1)),alta=/^([\w-]{30,200})\.([\w-]{20,100})$/.exec(h.get('alta')||'');
- if(alta){history.replaceState(null,'',location.pathname);const ya=lee('alta');if(!ya||ya===alta[0]||confirm('Este teléfono ya está conectado. ¿Cambiar la conexión?'))dice(guarda('alta',alta[0])?'Teléfono conectado con el documento.':'Este navegador no deja guardar la conexión.')}
+ guarda('veces',+(lee('veces')||0)+1);if(!alta&&lee('alta'))guarda('fijo','1');if(alta){history.replaceState(null,'',location.pathname);const ya=lee('alta');if(!ya||ya===alta[0]||confirm('Este teléfono ya está conectado. ¿Cambiar la conexión?'))dice(guarda('alta',alta[0])?'Teléfono conectado con el documento.':'Este navegador no deja guardar la conexión.')}
  ms=h.getAll('m').slice(0,18).map(x=>{const [id,q,...r]=x.split('~'),i=IDS.indexOf(id);return{i,n:N[i],q:(q||'').slice(0,400),t:r.join('~').slice(0,1500)}}).filter(m=>m.i>=0&&(m.q||m.t));
  const p=IDS.indexOf(h.get('para'));$('para').value=p>=0?p:0;pinta();vista(h.has('hablar'));sin(!lee('alta'));if(!h.has('hablar')&&(alta||h.has('actualiza')||lee('alta')||!ms.length))trae()}
-function pinta(){todo=[...docs,...ms];
+function pinta(){const f=new Set(fuera());todo=[...docs.filter(m=>!f.has(sena(m))).slice(0,8),...ms.filter(m=>!f.has(sena(m)))];
  $('t').textContent=todo.length>1?todo.length+' mensajes':todo.length?'Mensaje de '+todo[0].n:'Mensajes';
  $('lista').replaceChildren(...todo.map((m,k)=>{const d=document.createElement('article'),im=new Image,b=document.createElement('b'),bt=document.createElement('button');
-  d.className='m';im.alt='';im.onerror=()=>im.style.visibility='hidden';if(m.i>=0)im.src='/img/equipo/robots/'+IDS[m.i]+'.png';else im.style.visibility='hidden';b.textContent=m.n;
-  if(m.f){const s=document.createElement('small');s.textContent=m.f;b.append(s)}d.append(im,b,bt);
+  d.className='m';im.alt='';im.onerror=()=>im.style.visibility='hidden';if(m.i>=0)im.src='/img/equipo/robots/'+IDS[m.i]+'.png';else if(/^andr/i.test(m.n)){im.src=mia();im.className='yo'}else im.style.visibility='hidden';b.textContent=m.n;const bx=document.createElement('button');bx.setAttribute('aria-label','Quitar el mensaje de '+m.n);pon(bx,'x');bx.onclick=()=>quita(m);
+  if(m.f){const s=document.createElement('small');s.textContent=m.f;b.append(s)}d.append(im,b,bt,bx);
   for(const [x,q] of [[m.t,''],[m.q,'q']])if(x){const p=document.createElement('p');p.className=q;p.textContent=x;d.append(p)}
   bt.onclick=()=>toca(k);return d}));marca()}
 function vista(h){if(h)calla();else para();$('oir').hidden=$('f1').hidden=h;$('hablar').hidden=$('f2').hidden=!h;scrollTo(0,0)}
@@ -84,9 +95,17 @@ async function conecta(t){const a=/([\w-]{30,200})\.([0-9a-f]{64})/.exec(String(
 $('pegar').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)return conecta(t);$('cona').textContent='No puedo leer lo copiado. Mantén el dedo en la casilla y elige «Pegar».';$('enl').focus()};
 $('enl').oninput=()=>{if($('enl').value.trim().length>60)conecta($('enl').value)};
 async function trae(){const b=$('act');b.disabled=true;b.classList.add('gira');dice('Leyendo el documento…');
- try{const r=await pide({accion:'leer'});calla();docs=(Array.isArray(r.mensajes)?r.mensajes:[]).slice(0,8).map(m=>{const n=String(m.quien||'').slice(0,40),c=/^(claude|max)\b/i.test(n)?'max':n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),i=IDS.indexOf(c);return{i,n:i>=0?N[i]:n,f:String(m.fecha||'').slice(0,20),q:'',t:String(m.texto||'').slice(0,3000)}});pinta();sin(false);dice(docs.length?'Al día. Lo más nuevo está arriba.':'El documento no tiene mensajes.')}
+ try{const r=await pide({accion:'leer'});calla();docs=(Array.isArray(r.mensajes)?r.mensajes:[]).slice(0,12).map(m=>{const n=String(m.quien||'').slice(0,40),c=/^(claude|max)\b/i.test(n)?'max':n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),i=IDS.indexOf(c);return{i,n:i>=0?N[i]:n,f:String(m.fecha||'').slice(0,20),q:'',t:String(m.texto||'').slice(0,3000)}});pinta();sin(false);dice(docs.length?'Al día. Lo más nuevo está arriba.':'El documento no tiene mensajes.')}
  catch(e){sin(e.message==='alta'||e.message==='clave');dice(falla(e))}b.disabled=false;b.classList.remove('gira')}
-$('act').onclick=trae;
+$('deshaz').onclick=()=>{calla();guarda('fuera',JSON.stringify(fuera().slice(0,-1)));$('deshaz').hidden=true;dice('Mensaje devuelto.');pinta()};
+$('avs').onclick=()=>$('avf').click();$('avx').onclick=()=>{foto='';guarda('avatar','');verFoto();$('avn').textContent='Avatar quitado.';pinta()};
+$('avf').onchange=async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;try{const b=await createImageBitmap(a),l=Math.min(b.width,b.height),c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,240);x.drawImage(b,(b.width-l)/2,(b.height-l)/2,l,l,0,0,240,240);foto=c.toDataURL('image/jpeg',.85);$('avn').textContent=guarda('avatar',foto)?'Avatar guardado en este teléfono.':'Este navegador no deja guardar el avatar.';verFoto();pinta()}catch{$('avn').textContent='No puedo abrir esa imagen. Prueba con otra foto.'}};
+$('act').onclick=trae;$('yaes').onclick=()=>{guarda('fijo','1');puente()};
+// Mis envíos: todo lo que Andrés ha mandado, con su fecha. Se lee del documento.
+$('reg').onclick=async()=>{if(est==='suena')pausa();para();$('envios').replaceChildren();$('regd').textContent='Leyendo…';$('registro').showModal();
+ try{const r=await pide({accion:'mios'}),l=Array.isArray(r.envios)?r.envios:[];$('regd').textContent=l.length?(l.length===1?'1 envío.':l.length+' envíos.')+' Lo más nuevo, arriba.':'Aún no has mandado nada.';
+  $('envios').replaceChildren(...l.map(e=>{const d=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');b.textContent=String(e.fecha||'')+(e.para?' · para '+e.para:'');p.textContent=String(e.texto||'');d.append(b,p);return d}))}
+ catch(e){$('regd').textContent=falla(e)}};$('regc').onclick=()=>$('registro').close();$('registro').onclick=e=>e.target===$('registro')&&$('registro').close();
 $('instala').onclick=async()=>{const e=inst;if(!e)return;inst=null;verIns();e.prompt()};
 // Pedir que revisen: deja el encargo en el documento.
 $('rev').onclick=async()=>{const b=$('rev');b.disabled=true;dice('Enviando…');scrollTo(0,0);
@@ -128,7 +147,7 @@ const av=t=>$('aviso').textContent=t||'',boton=()=>{const hay=!quiero&&!!$('txt'
 function para(){quiero=false;try{rec&&rec.stop()}catch{}boton()}
 function oye(){base=$('txt').value.trim();const r=rec=new SR;r.lang='es-ES';r.interimResults=true;r.continuous=false;let dicho='',mal=false;
  r.onresult=e=>{if(r!==rec)return;dicho=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();$('txt').value=(base?base+' ':'')+dicho};
- r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;mal=true;quiero=false;av({'not-allowed':'Falta el permiso del micrófono: toca el candado de arriba y permítelo.','service-not-allowed':'Aquí no se puede. Abre la página en Chrome.','audio-capture':'No encuentro el micrófono.',network:'Sin conexión para pasar la voz a texto.'}[e.error]||'No ha funcionado. Prueba otra vez.')};
+ r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;mal=true;quiero=false;av({'not-allowed':'Falta el permiso del micrófono: permítelo y elige «Mientras se usa el sitio».','service-not-allowed':'Aquí no se puede. Abre la página en Chrome.','audio-capture':'No encuentro el micrófono.',network:'Sin conexión para pasar la voz a texto.'}[e.error]||'No ha funcionado. Prueba otra vez.')};
  r.onend=()=>{if(r!==rec)return;if(quiero&&dicho)return oye();quiero=false;if(!mal&&$('aviso').textContent.startsWith('Te escucho'))av($('txt').value.trim()?'Revisa el texto y pulsa «Enviar».':'No te he oído. Pulsa y habla.');boton()};
  try{r.start()}catch{quiero=false;boton()}}
 $('mic').onclick=()=>{if(quiero)return para();if(!SR){av('Este navegador no pasa la voz a texto. Abre la página en Chrome o usa el micrófono del teclado.');$('txt').focus();return}quiero=true;av('Te escucho…');boton();oye()};
@@ -136,6 +155,6 @@ $('txt').oninput=()=>quiero||boton();
 $('env').onclick=async()=>{const x=$('txt').value.trim().slice(0,3000);if(!x){av('Aún no hay mensaje.');return}para();rec=null;const b=$('env');b.disabled=true;av('Enviando…');
  try{await pide({accion:'apuntar',para:N[$('para').value],texto:x,id:lee('id')||(guarda('id',String(Date.now())),lee('id'))});$('txt').value='';guarda('id','');av('Enviado. Ya está apuntado en el documento para '+N[$('para').value]+'.')}
  catch(e){if(e.message==='alta'||e.message==='clave'){sin(true);vista(false);dice('Conecta el teléfono y vuelve a «Contestar»: tu mensaje sigue ahí.')}else av(falla(e)+' Tu mensaje sigue aquí.')}b.disabled=false;boton()};
-$('para').replaceChildren(...N.map((n,i)=>new Option(n,i)));pon($('stop'),'stop','Parar');pon($('act'),'act','Actualizar');pon($('ir'),'mic','Contestar');pon($('rev'),'ojo','Pedir que revisen');
-addEventListener('hashchange',()=>location.hash.length>1&&carga());addEventListener('pagehide',()=>{if(est==='suena')pausa();para()});boton();carga();
+$('para').replaceChildren(...N.map((n,i)=>new Option(n,i)));pon($('stop'),'stop','Parar');pon($('act'),'act','Actualizar');pon($('ir'),'mic','Contestar');pon($('rev'),'ojo','Pedir que revisen');pon($('reg'),'lista');
+addEventListener('hashchange',()=>location.hash.length>1&&carga());addEventListener('pagehide',()=>{if(est==='suena')pausa();para()});boton();verFoto();carga();
 </script></body></html>
