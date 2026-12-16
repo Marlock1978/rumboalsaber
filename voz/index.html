@@ -26,6 +26,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 select,textarea{width:100%;border:0;border-radius:18px;background:#fff;color:#2A1152;padding:14px 16px;min-height:56px}
 textarea{min-height:170px;resize:vertical;font-size:19px;line-height:1.4}
 button:disabled{opacity:.45;cursor:default}#dice{margin:-8px 0 14px}#dice:empty{display:none}.m small{display:block;font-size:14px;font-weight:400;opacity:.85}.gira svg{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}footer button{padding:0 10px}
+#con{background:#2A1152;border-radius:24px;padding:20px;margin:30px 0 16px}#con h2{margin:0;font-size:22px}#con p{margin:8px 0 14px}#con #cona{margin:12px 0 0;color:#FFD75E;font-weight:700}#con #cona:empty{display:none}#con button{width:100%;min-height:64px;border-radius:32px;font-size:19px}#con input{width:100%;border:0;border-radius:18px;background:#fff;color:#2A1152;padding:14px 16px;min-height:56px;font:inherit}
 #aviso{margin:12px 0 0;min-height:26px}
 .rec{background:#E5364B!important;color:#fff!important;animation:l 1.4s infinite}@keyframes l{50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.rec,.gira svg{animation:none}}
@@ -36,7 +37,7 @@ dialog .dos{margin-top:22px}dialog .dos button{padding:0 8px}.nota{font-size:15p
 </style></head><body>
 <div class="cab"><button id="aj" aria-label="Ajustes de voz"></button></div>
 <main>
-<section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="lista"></div>
+<section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="con" hidden><h2>Conecta este teléfono</h2><p>Copia el enlace largo que te dio Max en el chat y pulsa el botón. Solo hay que hacerlo una vez.</p><button class="oro" id="pegar">Pegar y conectar</button><label for="enl">O pégalo aquí a mano</label><input id="enl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://rumboalsaber.app/voz/…"><p id="cona" role="status"></p></div><div id="lista"></div>
 </section>
 <section id="hablar" hidden><h1>Dar una instrucción</h1><label for="para">¿Para quién?</label><select id="para"></select>
 <label for="txt">Tu mensaje</label><textarea id="txt" placeholder="Pulsa «Hablar» y aparecerá aquí"></textarea><p id="aviso" role="status"></p></section>
@@ -57,7 +58,7 @@ let ms=[],docs=[],todo=[];
 function carga(){calla();const h=new URLSearchParams(location.hash.slice(1)),alta=/^([\w-]{30,200})\.([\w-]{20,100})$/.exec(h.get('alta')||'');
  if(alta){history.replaceState(null,'',location.pathname);const ya=lee('alta');if(!ya||ya===alta[0]||confirm('Este teléfono ya está conectado. ¿Cambiar la conexión?'))dice(guarda('alta',alta[0])?'Teléfono conectado con el documento.':'Este navegador no deja guardar la conexión.')}
  ms=h.getAll('m').slice(0,18).map(x=>{const [id,q,...r]=x.split('~'),i=IDS.indexOf(id);return{i,n:N[i],q:(q||'').slice(0,400),t:r.join('~').slice(0,1500)}}).filter(m=>m.i>=0&&(m.q||m.t));
- const p=IDS.indexOf(h.get('para'));$('para').value=p>=0?p:0;pinta();vista(h.has('hablar'));if(!h.has('hablar')&&(alta||h.has('actualiza')||!ms.length))trae()}
+ const p=IDS.indexOf(h.get('para'));$('para').value=p>=0?p:0;pinta();vista(h.has('hablar'));sin(!lee('alta'));if(!h.has('hablar')&&(alta||h.has('actualiza')||!ms.length))trae()}
 function pinta(){todo=[...docs,...ms];
  $('t').textContent=todo.length>1?todo.length+' mensajes':todo.length?'Mensaje de '+todo[0].n:'Mensajes';
  $('lista').replaceChildren(...todo.map((m,k)=>{const d=document.createElement('article'),im=new Image,b=document.createElement('b'),bt=document.createElement('button');
@@ -70,9 +71,16 @@ function vista(h){if(h)calla();else para();$('oir').hidden=$('f1').hidden=h;$('h
 async function pide(o){const a=lee('alta');if(!a)throw new Error('alta');const [id,clave]=a.split('.'),c=new AbortController,t=setTimeout(()=>c.abort(),25000);
  try{const r=await (await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify({...o,clave}),signal:c.signal,credentials:'omit'})).json();if(!r||!r.ok)throw new Error(r&&r.error||'mal');return r}finally{clearTimeout(t)}}
 const falla=e=>({alta:'Falta conectar este teléfono con el documento.',clave:'La clave ya no vale. Pide a Max otro enlace.'}[e.message]||'No hay conexión con el documento. Prueba otra vez.');
+// Conectar pegando el enlace: sirve aunque el enlace se haya abierto en otro navegador.
+const sin=v=>{$('con').hidden=!v};
+async function conecta(t){const a=/([\w-]{30,200})\.([0-9a-f]{64})/.exec(String(t).replace(/\s+/g,''));if(!a){$('cona').textContent='Eso no es el enlace. Copia el enlace largo entero del chat de Max.';return}
+ const antes=lee('alta');if(!guarda('alta',a[0])){$('cona').textContent='Este navegador no deja guardar la conexión. Abre la página en Chrome.';return}
+ $('cona').textContent='Conectando…';try{await pide({accion:'leer'});$('enl').value='';$('cona').textContent='';await trae()}catch(e){if(e.message==='clave')guarda('alta',antes||'');$('cona').textContent=falla(e)}}
+$('pegar').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)return conecta(t);$('cona').textContent='No puedo leer lo copiado. Mantén el dedo en la casilla y elige «Pegar».';$('enl').focus()};
+$('enl').oninput=()=>{if($('enl').value.trim().length>60)conecta($('enl').value)};
 async function trae(){const b=$('act');b.disabled=true;b.classList.add('gira');dice('Leyendo el documento…');
- try{const r=await pide({accion:'leer'});calla();docs=(Array.isArray(r.mensajes)?r.mensajes:[]).slice(0,8).map(m=>{const n=String(m.quien||'').slice(0,40),c=/^(claude|max)\b/i.test(n)?'max':n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),i=IDS.indexOf(c);return{i,n:i>=0?N[i]:n,f:String(m.fecha||'').slice(0,20),q:'',t:String(m.texto||'').slice(0,3000)}});pinta();dice(docs.length?'Al día. Lo más nuevo está arriba.':'El documento no tiene mensajes.')}
- catch(e){dice(todo.length&&e.message==='alta'?'':falla(e))}b.disabled=false;b.classList.remove('gira')}
+ try{const r=await pide({accion:'leer'});calla();docs=(Array.isArray(r.mensajes)?r.mensajes:[]).slice(0,8).map(m=>{const n=String(m.quien||'').slice(0,40),c=/^(claude|max)\b/i.test(n)?'max':n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),i=IDS.indexOf(c);return{i,n:i>=0?N[i]:n,f:String(m.fecha||'').slice(0,20),q:'',t:String(m.texto||'').slice(0,3000)}});pinta();sin(false);dice(docs.length?'Al día. Lo más nuevo está arriba.':'El documento no tiene mensajes.')}
+ catch(e){sin(e.message==='alta'||e.message==='clave');dice(falla(e))}b.disabled=false;b.classList.remove('gira')}
 $('act').onclick=trae;
 // Escuchar: la voz del propio teléfono. Pausar guarda la frase y al seguir la repite desde el principio.
 const ss=window.speechSynthesis;let vs=[],turno=0,est='parado',cola=[],ci=0,fi=0;
@@ -117,7 +125,7 @@ $('mic').onclick=()=>{if(quiero)return para();if(!SR){av('Este navegador no pasa
 $('txt').oninput=()=>quiero||boton();
 $('env').onclick=async()=>{const x=$('txt').value.trim().slice(0,3000);if(!x){av('Aún no hay mensaje.');return}para();rec=null;const b=$('env');b.disabled=true;av('Enviando…');
  try{await pide({accion:'apuntar',para:N[$('para').value],texto:x,id:lee('id')||(guarda('id',String(Date.now())),lee('id'))});$('txt').value='';guarda('id','');av('Enviado. Ya está apuntado en el documento para '+N[$('para').value]+'.')}
- catch(e){av(falla(e)+' Tu mensaje sigue aquí.')}b.disabled=false;boton()};
+ catch(e){if(e.message==='alta'||e.message==='clave'){sin(true);vista(false);dice('Conecta el teléfono y vuelve a «Contestar»: tu mensaje sigue ahí.')}else av(falla(e)+' Tu mensaje sigue aquí.')}b.disabled=false;boton()};
 $('para').replaceChildren(...N.map((n,i)=>new Option(n,i)));pon($('stop'),'stop','Parar');pon($('act'),'act','Actualizar');pon($('ir'),'mic','Contestar');
 addEventListener('hashchange',()=>location.hash.length>1&&carga());addEventListener('pagehide',()=>{if(est==='suena')pausa();para()});boton();carga();
 </script></body></html>
