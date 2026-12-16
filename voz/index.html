@@ -29,20 +29,25 @@ button:disabled{opacity:.45;cursor:default}#dice{margin:-8px 0 14px}#dice:empty{
 #aviso{margin:12px 0 0;min-height:26px}
 .rec{background:#E5364B!important;color:#fff!important;animation:l 1.4s infinite}@keyframes l{50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.rec,.gira svg{animation:none}}
-details{margin-top:18px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.cab{display:flex;justify-content:flex-end;max-width:640px;width:100%;margin:0 auto;padding:14px 20px 0;position:absolute;left:0;right:0}.cab button{width:56px;padding:0;display:grid;place-items:center}h1{padding-right:68px}
+dialog{border:0;border-radius:28px;background:#2A1152;color:#fff;padding:22px;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}dialog::backdrop{background:rgba(20,5,45,.65)}dialog h2{margin:0;font-size:24px}
+.ran{display:grid;grid-template-columns:56px 1fr 56px;gap:12px;align-items:center}.ran button{padding:0;font-size:28px}input[type=range]{width:100%;height:48px;margin:0;accent-color:#FFD75E}output{float:right;color:#FFD75E}
+dialog .dos{margin-top:22px}dialog .dos button{padding:0 8px}.nota{font-size:15px;opacity:.85;margin:14px 0 0}
 </style></head><body>
+<div class="cab"><button id="aj" aria-label="Ajustes de voz"></button></div>
 <main>
 <section id="oir"><h1 id="t">Mensajes</h1><p id="dice" role="status"></p><div id="lista"></div>
-<details><summary>Cambiar la voz</summary><label for="voz">Voz del teléfono</label><select id="voz"></select><label for="vel">Velocidad</label><select id="vel"><option value=".85">Despacio</option><option value="1">Normal</option><option value="1.2">Rápida</option></select></details></section>
+</section>
 <section id="hablar" hidden><h1>Dar una instrucción</h1><label for="para">¿Para quién?</label><select id="para"></select>
 <label for="txt">Tu mensaje</label><textarea id="txt" placeholder="Pulsa «Hablar» y aparecerá aquí"></textarea><p id="aviso" role="status"></p></section>
 </main>
 <footer><div id="f1"><div class="dos"><button class="oro" id="play"></button><button id="stop"></button></div><div class="dos"><button id="act"></button><button id="ir"></button></div></div>
 <div id="f2" hidden><button class="oro" id="mic"></button><div class="dos"><button id="volver">Mensajes</button><button id="env">Enviar</button></div></div></footer>
+<dialog id="ajustes" aria-labelledby="ajt"><h2 id="ajt">Ajustes de voz</h2><label for="voz">Voz</label><select id="voz"></select><label for="vel">Velocidad <output id="velt" for="vel"></output></label><div class="ran"><button data-r="vel" data-d="-1" aria-label="Menos velocidad">−</button><input type="range" id="vel" min="0.6" max="1.8" step="0.1"><button data-r="vel" data-d="1" aria-label="Más velocidad">+</button></div><label for="tono">Tono <output id="tonot" for="tono"></output></label><div class="ran"><button data-r="tono" data-d="-1" aria-label="Menos tono">−</button><input type="range" id="tono" min="0.5" max="1.8" step="0.1"><button data-r="tono" data-d="1" aria-label="Más tono">+</button></div><p class="nota">Se guarda solo en este teléfono. Algunas voces no cambian de tono.</p><div class="dos"><button id="probar">Probar</button><button class="oro" id="listo">Listo</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i),IDS=['max','sol','reels','ideas','nacional','ventas','quinto','arte','maestro','libritos','centros','libro','estrella','navidad','youtube','colorear','musica','sexto'],
 N=['Max','Sol','Reels','Ideas','Nacional','Ventas','Quinto','Arte','Maestro','Libritos','Centros','Libro','Estrella','Navidad','YouTube','Colorear','Música','Sexto'],
-I={play:'M8 5v14l11-7z',pausa:'M6 5h4v14H6zM14 5h4v14h-4z',stop:'M6 6h12v12H6z',act:'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z',mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z'};
+I={aj:'M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.500 11a7.600 7.600 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1a7.600 7.600 0 0 0 1.700 1l.4 2.700h4l.4-2.700a7.600 7.600 0 0 0 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z',play:'M8 5v14l11-7z',pausa:'M6 5h4v14H6zM14 5h4v14h-4z',stop:'M6 6h12v12H6z',act:'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z',mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z'};
 const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',I[k]);s.append(p);return s},
 pon=(b,k,t)=>b.replaceChildren(ico(k),...(t?[t]:[]));
 const guarda=(k,v)=>{try{localStorage.setItem('voz:'+k,v);return true}catch{return false}},lee=k=>{try{return localStorage.getItem('voz:'+k)}catch{return null}};
@@ -74,7 +79,15 @@ const ss=window.speechSynthesis;let vs=[],turno=0,est='parado',cola=[],ci=0,fi=0
 function voces(){if(!ss)return;vs=ss.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>/es[-_]ES/i.test(b.lang)-/es[-_]ES/i.test(a.lang));
  $('voz').replaceChildren(...(vs.length?vs.map((v,i)=>new Option('Voz '+(i+1)+' · '+v.name,v.voiceURI)):[new Option('La del teléfono','')]));const g=lee('voz');if(vs.some(v=>v.voiceURI===g))$('voz').value=g}
 if(ss){voces();ss.addEventListener?.('voiceschanged',voces)}
-$('vel').value=lee('vel')||'1';$('voz').onchange=e=>guarda('voz',e.target.value);$('vel').onchange=e=>guarda('vel',e.target.value);
+// Ajustes: voz, velocidad y tono. Al abrirlos, la lectura se queda en pausa.
+const num=(v,d)=>{const n=parseFloat(v);return n>0?n:d},rot=id=>{const v=+$(id).value;$(id+'t').textContent=Math.abs(v-1)<.05?'normal':id==='vel'?(v<1?'despacio':'rápida'):(v<1?'grave':'agudo');$(id+'t').textContent+=' · '+v.toFixed(1).replace('.',',')};
+for(const id of ['vel','tono']){$(id).value=num(lee(id),1);rot(id);$(id).oninput=()=>{rot(id);guarda(id,$(id).value)}}
+$('voz').onchange=e=>guarda('voz',e.target.value);
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=$(b.dataset.r);b.dataset.d>0?x.stepUp():x.stepDown();x.oninput()});
+const frase=t=>{const u=new SpeechSynthesisUtterance(t),v=vs.find(v=>v.voiceURI===$('voz').value);if(v)u.voice=v;u.lang=v?v.lang:'es-ES';u.rate=num($('vel').value,1);u.pitch=num($('tono').value,1);return window.__u=u};
+pon($('aj'),'aj');$('aj').onclick=()=>{if(est==='suena')pausa();para();$('ajustes').showModal()};
+$('listo').onclick=()=>$('ajustes').close();$('ajustes').onclose=()=>ss&&ss.cancel();$('ajustes').onclick=e=>e.target===$('ajustes')&&$('ajustes').close();
+$('probar').onclick=()=>{if(!ss)return;ss.cancel();ss.speak(frase('Hola. Así sueno yo. ¿Te gusta esta voz?'))};
 function marca(){const k=est==='parado'?-1:cola[ci];[...$('lista').children].forEach((d,i)=>{const b=d.querySelector('button'),s=i===k&&est==='suena';d.classList.toggle('on',i===k);pon(b,s?'pausa':'play');b.setAttribute('aria-label',(s?'Pausar a ':'Escuchar a ')+todo[i].n)});
  pon($('play'),est==='suena'?'pausa':'play',est==='suena'?'Pausa':est==='pausa'?'Seguir':'Escuchar');$('play').disabled=!todo.length;$('stop').disabled=est==='parado';
  if(k>=0&&est==='suena')$('lista').children[k].scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -86,7 +99,7 @@ function toca(k){if(cola[ci]===k&&est==='suena')pausa();else if(cola[ci]===k&&es
 const frases=m=>[m.n+(m.f?' dice':'')+'.',...(m.t+' '+m.q).replace(/https?:\/\/\S+/g,'el enlace').split(/(?<=[.!?:;])\s+|\n+/)].map(x=>x.replace(/[«»*#"]/g,'').replace(/(\d)\.º/g,'$1º').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x)).flatMap(x=>x.match(/.{1,220}(?:\s|$)|.{1,220}/gs)||[]);
 async function suena(){if(!ss){dice('Este navegador no tiene voz. Abre la página en Chrome.');return}const t=++turno;est='suena';marca();
  for(;ci<cola.length;ci++,fi=0){marca();const fs=frases(todo[cola[ci]]);
-  for(;fi<fs.length;fi++){const ok=await new Promise(r=>{const u=new SpeechSynthesisUtterance(fs[fi]),v=vs.find(v=>v.voiceURI===$('voz').value);if(v)u.voice=v;u.lang=v?v.lang:'es-ES';u.rate=+$('vel').value||1;u.onend=()=>r(1);u.onerror=()=>r(0);window.__u=u;ss.speak(u)});
+  for(;fi<fs.length;fi++){const ok=await new Promise(r=>{const u=frase(fs[fi]);u.onend=()=>r(1);u.onerror=()=>r(0);ss.speak(u)});
    if(t!==turno)return;if(!ok){calla();dice('No ha sonado. Sube el volumen y pulsa otra vez.');return}}}
  calla()}
 $('play').onclick=()=>est==='suena'?pausa():est==='pausa'?suena():empieza(todo.map((_,i)=>i));$('stop').onclick=calla;
