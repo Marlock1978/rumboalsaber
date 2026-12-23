@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ee">
-<title>Rumbo al Saber · 4.º de Primaria · DEMO N14</title>
+<title>Rumbo al Saber · 4.º de Primaria · DEMO N14.1</title>
 <style>
  :root{
   --bg:#f6f3ee; --card:#ffffff; --ink:#2b2440; --dim:#4a4459; --line:#e7e2d9;
@@ -8882,7 +8882,7 @@ function screenResult(){
    ${sess.tiredPet?`<p class="penal">😴 ${t("petGotTired")}</p>`:""}
    ${sess.penalty?`<p class="penal">${t("goldLost").replace("{n}",sess.penalty)}</p>`:""}
    ${sess.loot?lootBox():sess.gGold?`<div class="row goldwin"><span>${coinHTML(56)}</span><b class="kpi">+${sess.gGold}</b></div>
-    <p style="color:#ffd166;font-weight:800">${t("goldwon").replace("{n}",sess.gGold)}</p>`:""}</div>
+    <p style="color:#7a4a00;font-weight:800">${t("goldwon").replace("{n}",sess.gGold).replace(/^(\D*1) moned[ae]s/,"$1 moneda")}</p>`:""}</div>
   ${badgeBox()}
   ${sess.boss?bossBox():""}
   ${petGotBox()}
@@ -8912,7 +8912,7 @@ function screenResultGame(){
   <div class="card"><p class="dim" style="margin:0 0 8px">${t("reward")}</p>
    <b class="kpi" style="color:var(--accent)">+${sess.gXP} XP</b>
    ${sess.gGold?`<div class="row goldwin"><span>${coinHTML(56)}</span><b class="kpi">+${sess.gGold}</b></div>
-    <p style="color:#ffd166;font-weight:800">${t("goldwon").replace("{n}",sess.gGold)}</p>`:""}</div>
+    <p style="color:#7a4a00;font-weight:800">${t("goldwon").replace("{n}",sess.gGold).replace(/^(\D*1) moned[ae]s/,"$1 moneda")}</p>`:""}</div>
   ${badgeBox()}
   ${P().mode==="adventure"?unlockedBox():""}
   <div class="row" style="margin-top:14px">
@@ -17595,7 +17595,7 @@ try{ render() }catch(e){}
  /* la demo no s'actualitza */
  try{ updCheck=function(){ updSet("", ca()?"La demo no s'actualitza: la versió completa es baixa de la botiga.":"La demo no se actualiza: la versión completa se descarga de la tienda.") } }catch(e){}
  /* nom de la versió: V.1.17 DEMO */
- vName=function(){ return "DEMO N14" };
+ vName=function(){ return "DEMO N14.1" };
  /* distintiu discret a dalt */
  const st=document.createElement("style"); st.textContent=`
   .demolock{position:fixed;inset:0;z-index:9999;background:rgba(20,16,40,.55);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -18326,7 +18326,7 @@ document.head.appendChild(css);
 </script>
 <script>
 (function(){const k=UNITS.reduce((a,u,i)=>u.area==="angles"?i:a,-1);UNITS.splice(k+1,0,...[{"id":"en_animals","e":"🦁","area":"angles","blk":"EC","n":{"ca":"Animals: els animals i on viuen","es":"Animals: los animales y dónde viven"},"game":{"id":"classify","cfg":{}},"lesson":[{"t":{"ca":"Els animals salvatges","es":"Los animales salvajes"},"x":""},{"t":{"ca":"A la granja i a casa","es":"En la granja y en casa"},"x":""},{"t":{"ca":"Les parts del cos dels animals","es":"Las partes del cuerpo de los animales"},"x":""},{"t":{"ca":"On viuen?","es":"¿Dónde viven?"},"x":""},{"t":{"ca":"Què saben fer? (can / can't)","es":"¿Qué saben hacer? (can / can't)"},"x":""},{"t":{"ca":"Més gran que… (comparar)","es":"Más grande que… (comparar)"},"x":""}],"practice":[],"challenge":[]},{"id":"en_freetime","e":"⚽","area":"angles","blk":"EC","n":{"ca":"Free time: el lleure i els esports","es":"Free time: el ocio y los deportes"},"game":{"id":"classify","cfg":{}},"lesson":[{"t":{"ca":"Les aficions","es":"Las aficiones"},"x":""},{"t":{"ca":"Els esports: play, go, do","es":"Los deportes: play, go, do"},"x":""},{"t":{"ca":"Sé fer… (I can)","es":"Sé hacer… (I can)"},"x":""},{"t":{"ca":"Què estàs fent? (-ing)","es":"¿Qué estás haciendo? (-ing)"},"x":""},{"t":{"ca":"M'encanta, m'agrada, no m'agrada","es":"Me encanta, me gusta, no me gusta"},"x":""},{"t":{"ca":"Quedar amb els amics","es":"Quedar con los amigos"},"x":""}],"practice":[],"challenge":[]},{"id":"en_festivals","e":"🎃","area":"angles","blk":"EC","n":{"ca":"Festivals: festes d'aquí i d'arreu del món","es":"Festivals: fiestas de aquí y de todo el mundo"},"game":{"id":"classify","cfg":{}},"lesson":[{"t":{"ca":"Halloween","es":"Halloween"},"x":""},{"t":{"ca":"Bonfire Night","es":"Bonfire Night"},"x":""},{"t":{"ca":"Christmas","es":"Christmas"},"x":""},{"t":{"ca":"Easter","es":"Easter"},"x":""},{"t":{"ca":"Primer, segon, tercer… (les dates)","es":"Primero, segundo, tercero… (las fechas)"},"x":""},{"t":{"ca":"Les festes d'Espanya en anglès","es":"Las fiestas de España en inglés"},"x":""}],"practice":[],"challenge":[]},{"id":"en_stories","e":"📖","area":"angles","blk":"EC","n":{"ca":"Stories: contes curts i el passat","es":"Stories: cuentos cortos y el pasado"},"game":{"id":"classify","cfg":{}},"lesson":[{"t":{"ca":"Els personatges dels contes","es":"Los personajes de los cuentos"},"x":""},{"t":{"ca":"Com comença i com acaba","es":"Cómo empieza y cómo acaba"},"x":""},{"t":{"ca":"Era, eren (was / were)","es":"Era, eran (was / were)"},"x":""},{"t":{"ca":"El passat amb -ed","es":"El pasado con -ed"},"x":""},{"t":{"ca":"Els verbs que canvien","es":"Los verbos que cambian"},"x":""},{"t":{"ca":"Un conte: el lleó i el ratolí","es":"Un cuento: el león y el ratón"},"x":""}],"practice":[],"challenge":[]}].filter(n=>!UNITS.some(u=>u.id===n.id)))})();
-/* ═══ DEMO N14 · la demo sencilla: 2 lecciones de cada asignatura (Andrés, 2026-12-22) ═══
+/* ═══ DEMO N14.1 · la demo sencilla: 2 lecciones de cada asignatura (Andrés, 2026-12-22) ═══
    Solo para la demo web (scripts/build_demo_sencilla.py). El resto de temas sale con candado y sin contenido. */
 (function(){
 const MAS={"ciencia":7,"en_hello":5,"lenguas":4,"m_numeros":8,"ca_llengues":6};                                     /* lecciones que cada tema abierto tiene de más en el curso */
